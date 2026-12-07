@@ -1,10 +1,8 @@
 import { z } from 'zod';
 
 import {
-    CreateMmParser,
     MmConfig,
     MmpUnifierConfig,
-    ProgressCallback,
     UnifierConfig,
     UnifierConfigCommon,
     VariableKindConfig,
@@ -15,14 +13,7 @@ import DiagnosticMessageForSyntaxError, {
     LabelsOrderInCompressedProof,
     ProofMode,
 } from '../yamma/server/src/mm/ConfigurationManager';
-
-const isFunction = (value: unknown) => {
-    return typeof value === 'function';
-};
-
-const isObject = (value: unknown) => {
-    return typeof value === 'object' && value !== null;
-};
+import { MmParser } from './universal';
 
 export const variableKindConfigSchema = z
     .object({
@@ -49,11 +40,13 @@ export const mmConfigSchema = z
             DiagnosticMessageForSyntaxError,
         ),
         singleThread: z.boolean(),
-        progressCallback: z.custom<ProgressCallback>(isFunction, {
-            message: 'Expected a function',
+        progressCallback: z.function({
+            input: z.tuple([z.any()]),
+            output: z.void(),
         }),
-        createMmParser: z.custom<CreateMmParser>(isFunction, {
-            message: 'Expected a function',
+        createMmParser: z.function({
+            input: z.tuple([z.any()]),
+            output: z.custom<MmParser>(),
         }),
     })
     .strict() satisfies z.ZodType<MmConfig>;
@@ -69,14 +62,8 @@ export const unifierSchema = z
         leftMarginForCompressedProof: z.number().int().nonnegative(),
         characterPerLine: z.number().int().positive(),
         getProofStripHeader: z.boolean(),
-        mmpCompressedProofCreator: z.custom<
-            MmpUnifierConfig['mmpCompressedProofCreator']
-        >(isObject, { message: 'Expected an object' }),
-        globalState: z.custom<MmpUnifierConfig['globalState']>(isObject, {
-            message: 'Expected an object',
-        }),
     })
-    .strict();
+    .strict() satisfies z.ZodType<MmpUnifierConfig>;
 
 export const unifierConfigSchema = z
     .object({
