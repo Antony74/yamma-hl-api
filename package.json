@@ -7,6 +7,7 @@
         "build": "rimraf dist && node build.js && node build-browser.js && tsc",
         "build:browser": "node build-browser.js",
         "doc": "rimraf docs && typedoc && tsx docs.ts",
+        "lint": "eslint .",
         "prepare": "node prepare.js",
         "prettier": "prettier --write .",
         "test": "vitest",
@@ -29,16 +30,20 @@
         "zod": "^4.6.7"
     },
     "devDependencies": {
+        "@eslint/js": "^10.0.1",
         "@types/node": "^26.6.5",
         "@vitest/coverage-v8": "^5.0.4",
         "concat-md": "^0.5.1",
         "esbuild": "^0.28.2",
+        "eslint": "^10.17.0",
+        "globals": "^17.15.0",
         "prettier": "^3.9.10",
         "rimraf": "^6.1.4",
         "tsx": "^4.23.15",
         "typedoc": "^0.28.20",
         "typedoc-plugin-markdown": "^4.13.1",
         "typescript": "^6.0.3",
+        "typescript-eslint": "^8.76.0",
         "vitest": "^5.0.4"
     },
     "prettier": {
