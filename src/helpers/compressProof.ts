@@ -39,7 +39,7 @@ export const upperCaseLettersFromNumber = (givenNumber: number): string[] =>
  *   4. number every step: mandatory hyps, then the labels in ( ), then the marked steps
  *   5. write each number in the A-T / U-Y letter code
  */
-export function compressProof(mmParser: MmParser, label: string): string {
+export const compressProof = (mmParser: MmParser, label: string): string => {
     // 1. split the text
     const theorem = mmParser.labelToStatementMap.get(label);
 
@@ -117,7 +117,7 @@ export function compressProof(mmParser: MmParser, label: string): string {
         [label, '$p', header].join(' '),
         ['  (', ...parenthesizedLabels, ')', letters, '$.'].join(' '),
     ].join('\n');
-}
+};
 
 //#region step 2: the proof tree
 
@@ -129,11 +129,11 @@ interface ProofTree {
 }
 
 /** a normal proof is the RPN (postfix) form of a tree: replay it with a stack */
-function buildProofTree(
+const buildProofTree = (
     proofLabels: string[],
     mmParser: MmParser,
     block: BlockStatement,
-): ProofTree {
+): ProofTree => {
     const stack: ProofTree[] = [];
     for (const label of proofLabels) {
         const statement = Verifier.getProofStatement(
@@ -158,7 +158,7 @@ function buildProofTree(
             'the proof does not leave exactly one entry on the stack',
         );
     return stack[0];
-}
+};
 //#endregion
 
 //#region step 3: steps with back-references
@@ -173,7 +173,7 @@ interface Step {
     markNumber?: number;
 }
 
-function emitSteps(tree: ProofTree, steps: Step[], seen: Map<string, Step>) {
+const emitSteps = (tree: ProofTree, steps: Step[], seen: Map<string, Step>) => {
     const earlier: Step | undefined = seen.get(tree.key);
     if (earlier != undefined) {
         // this subproof has already been written out: refer back to it
@@ -186,5 +186,5 @@ function emitSteps(tree: ProofTree, steps: Step[], seen: Map<string, Step>) {
     steps.push(step);
     // a single label (leaf) is never worth a back-reference: we just repeat the label
     if (tree.children.length > 0) seen.set(tree.key, step);
-}
+};
 //#endregion

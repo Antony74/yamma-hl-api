@@ -9,6 +9,8 @@ export default defineConfig(
     tseslint.configs.recommended,
     {
         rules: {
+            'func-style': ['error', 'expression'],
+            'prefer-arrow-callback': 'error',
             '@typescript-eslint/no-unused-vars': [
                 'error',
                 {
