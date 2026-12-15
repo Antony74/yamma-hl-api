@@ -41,7 +41,7 @@ const removeHeader = async (itemPath: string) => {
 
         const content = fullContent
             .split('#')
-            .map((s: string, index: number) => (s = index ? s : ''))
+            .map((s: string, index: number) => (index ? s : ''))
             .join('#');
 
         await fsp.writeFile(itemPath, content);

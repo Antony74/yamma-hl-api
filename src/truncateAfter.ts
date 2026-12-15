@@ -21,7 +21,7 @@ export const truncateAfter = (
 ): string => {
     const { mmParser, tokenReader } = getParserAndTokenReader(config, mmData);
 
-    let start = 0;
+    const start = 0;
     let end = mmData.length;
     let closingString = '';
     let found = false;

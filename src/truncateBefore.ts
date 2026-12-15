@@ -21,7 +21,7 @@ export const truncateBefore = (
 ): string => {
     const { mmParser, tokenReader } = getParserAndTokenReader(config, mmData);
 
-    let start = 0;
+    const start = 0;
     let end = 0;
     let closingString = '';
     let found = false;
@@ -30,6 +30,7 @@ export const truncateBefore = (
         MmParserEvents.newProvableStatement,
         (parsedArgs: AssertionParsedArgs) => {
             if (found === true) {
+                // We've already found our trunaction point in the file
             } else if (parsedArgs.labeledStatement.Label === proofId) {
                 found = true;
             } else {

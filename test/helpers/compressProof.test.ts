@@ -1,4 +1,4 @@
-import { describe, expect, it, test } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { parseMm } from '../../src/unifier';
 import { exampleFiles } from '../examples';
 import { compressProof } from '../../src/helpers/compressProof';

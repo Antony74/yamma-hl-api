@@ -128,7 +128,7 @@ export const createUnifier: CreateUnifier = (
             ) {
                 result.text = result.text.split('\n').slice(3).join('\n');
 
-                mmpParser = parseMmp(result.text, mmParser, completeConfig);
+                parseMmp(result.text, mmParser, completeConfig);
             }
 
             return unify(result.text);

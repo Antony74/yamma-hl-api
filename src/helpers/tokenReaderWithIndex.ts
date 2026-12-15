@@ -19,7 +19,7 @@ export class TokenReaderWithIndex extends TokenReader {
     Read(): MmToken | undefined {
         this.lastToken = super.Read();
 
-        if (!!this.lastToken) {
+        if (this.lastToken) {
             const value = this.lastToken.value;
 
             if (this.inComment) {

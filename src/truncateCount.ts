@@ -17,7 +17,7 @@ export const truncateCount = (
 ): string => {
     const { mmParser, tokenReader } = getParserAndTokenReader(config, mmData);
 
-    let start = 0;
+    const start = 0;
     let end = mmData.length;
     let closingString = '';
 
