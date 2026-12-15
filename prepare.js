@@ -5,8 +5,10 @@ const execCmd = (command, options) => {
     console.log(command);
 
     return new Promise((resolve, reject) => {
-        exec(command, { env: process.env, ...options }, (error, stdout) => {
+        exec(command, { env: process.env, ...options }, (error, stdout, stderr) => {
             if (error) {
+                console.log(stderr);
+                console.log(stdout);
                 reject(error);
             } else {
                 resolve(stdout);
@@ -26,9 +28,7 @@ const main = async () => {
     await execCmd(`git submodule update --init --recursive`);
     await execCmd(`npm install`, { cwd: 'yamma' });
 
-    try {
-        await execCmd(`npm run compile`, { cwd: 'yamma' });
-    } catch (_e) {}
+    await execCmd(`npx tsc -b`, { cwd: 'yamma/server' });
 };
 
 main();

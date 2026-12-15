@@ -8,6 +8,18 @@ export default defineConfig(
     eslint.configs.recommended,
     tseslint.configs.recommended,
     {
+        rules: {
+            '@typescript-eslint/no-unused-vars': [
+                'error',
+                {
+                    argsIgnorePattern: '^_',
+                    caughtErrorsIgnorePattern: '^_',
+                    varsIgnorePattern: '^_',
+                },
+            ],
+        },
+    },
+    {
         files: ['**/*.js'],
         languageOptions: { globals: globals.node },
         rules: { '@typescript-eslint/no-require-imports': 'off' },
