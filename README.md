@@ -11,12 +11,11 @@ const unifier = createUnifier(mmData);
 const result = unifier.unify(mmpData);
 ```
 
-***Y***amma's ***a*** ***M***eta***m***ath proof ***A***ssistant designed to help verify and work with mathematical proofs using a machine-processable language. [Metamath](https://us.metamath.org/index.html) is a simple and flexible computer-processable language that supports rigorously verifying, archiving, and presenting mathematical proofs.
-
+***Y***amma's _**a**_ ***M***eta***m***ath proof ***A***ssistant designed to help verify and work with mathematical proofs using a machine-processable language. [Metamath](https://us.metamath.org/index.html) is a simple and flexible computer-processable language that supports rigorously verifying, archiving, and presenting mathematical proofs.
 
 ## Alternatives
 
-[List of Metamath proof assistants](https://us.metamath.org/other.html#assistants).  There are a number of proof assistants for Metamath. Yamma and metamath-lamp are the JavaScript-focused options.  Neither is currently otherwise distributed as a standalone package.
+[List of Metamath proof assistants](https://us.metamath.org/other.html#assistants). There are a number of proof assistants for Metamath. Yamma and metamath-lamp are the JavaScript-focused options. Neither is currently otherwise distributed as a standalone package.
 
 Simple does not necessarily mean best: for some workflows, you may also want to consider the Language Server Protocol approach as recommended [here](https://groups.google.com/g/metamath/c/KyZpCm8Dhhc/m/APyqoXeQAwAJ).
 
@@ -48,7 +47,6 @@ Optional configuration overrides.
 
 A unifier instance.
 
-
 <a name="unifierdefinitionstype-aliasesunifiermd"></a>
 
 ## Type Alias: Unifier
@@ -79,7 +77,7 @@ Retrieves a proof by identifier from the current database.
 
 [`UnifierResult`](#unifierdefinitionstype-aliasesunifierresultmd)
 
-***
+---
 
 #### mmParser
 
@@ -89,7 +87,7 @@ Defined in: [unifierDefinitions.ts:33](https://github.com/Antony74/yamma-hl-api/
 
 The parsed Metamath database used by this unifier.
 
-***
+---
 
 #### unify
 
@@ -108,7 +106,6 @@ Attempts to unify a proof string against the loaded Metamath database.
 ##### Returns
 
 `Promise`\<[`UnifierResult`](#unifierdefinitionstype-aliasesunifierresultmd)\>
-
 
 <a name="truncateafterfunctionstruncateaftermd"></a>
 
@@ -146,7 +143,6 @@ Optional configuration for parsing behavior.
 
 The source text including the matched proof.
 
-
 <a name="truncatebeforefunctionstruncatebeforemd"></a>
 
 ## Function: truncateBefore()
@@ -182,7 +178,6 @@ Optional configuration for parsing behavior.
 `string`
 
 The source text up to but not including the matched proof.
-
 
 <a name="truncatecountfunctionstruncatecountmd"></a>
 
@@ -220,7 +215,6 @@ Optional configuration for parsing behavior.
 
 The truncated source text.
 
-
 <a name="unifierdefinitionstype-aliasesunifierconfigmd"></a>
 
 ## Type Alias: UnifierConfig
@@ -239,7 +233,7 @@ Optional configuration overrides for the public API.
 
 Defined in: [unifierDefinitions.ts:91](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/unifierDefinitions.ts#L91)
 
-***
+---
 
 #### mm?
 
@@ -247,14 +241,13 @@ Defined in: [unifierDefinitions.ts:91](https://github.com/Antony74/yamma-hl-api/
 
 Defined in: [unifierDefinitions.ts:92](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/unifierDefinitions.ts#L92)
 
-***
+---
 
 #### unifier?
 
 > `optional` **unifier?**: `Partial`\<[`MmpUnifierConfig`](#unifierdefinitionstype-aliasesmmpunifierconfigmd)\>
 
 Defined in: [unifierDefinitions.ts:93](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/unifierDefinitions.ts#L93)
-
 
 <a name="unifierdefinitionstype-aliasesunifierconfigcommonmd"></a>
 
@@ -274,14 +267,13 @@ Shared proof-unification settings that apply across the parser and unifier.
 
 Defined in: [unifierDefinitions.ts:74](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/unifierDefinitions.ts#L74)
 
-***
+---
 
 #### variableKindsConfig
 
 > **variableKindsConfig**: [`VariableKindConfig`](#unifierdefinitionstype-aliasesvariablekindconfigmd)[]
 
 Defined in: [unifierDefinitions.ts:75](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/unifierDefinitions.ts#L75)
-
 
 <a name="unifierdefinitionstype-aliasesunifierconfigcompletemd"></a>
 
@@ -301,7 +293,7 @@ Fully resolved API configuration with all required nested settings.
 
 Defined in: [unifierDefinitions.ts:82](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/unifierDefinitions.ts#L82)
 
-***
+---
 
 #### mm
 
@@ -309,14 +301,13 @@ Defined in: [unifierDefinitions.ts:82](https://github.com/Antony74/yamma-hl-api/
 
 Defined in: [unifierDefinitions.ts:83](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/unifierDefinitions.ts#L83)
 
-***
+---
 
 #### unifier
 
 > **unifier**: [`MmpUnifierConfig`](#unifierdefinitionstype-aliasesmmpunifierconfigmd)
 
 Defined in: [unifierDefinitions.ts:84](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/unifierDefinitions.ts#L84)
-
 
 <a name="unifierdefinitionstype-aliasesunifierresultmd"></a>
 
@@ -336,14 +327,13 @@ Final text produced by a proof unification run together with the underlying unif
 
 Defined in: [unifierDefinitions.ts:15](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/unifierDefinitions.ts#L15)
 
-***
+---
 
 #### text
 
 > **text**: `string`
 
 Defined in: [unifierDefinitions.ts:14](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/unifierDefinitions.ts#L14)
-
 
 <a name="unifierdefinitionstype-aliasesvariablekindconfigmd"></a>
 
@@ -363,7 +353,7 @@ Defines how a variable kind is represented internally and mapped to editor seman
 
 Defined in: [unifierDefinitions.ts:40](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/unifierDefinitions.ts#L40)
 
-***
+---
 
 #### lspSemantictokenType
 
@@ -371,14 +361,13 @@ Defined in: [unifierDefinitions.ts:40](https://github.com/Antony74/yamma-hl-api/
 
 Defined in: [unifierDefinitions.ts:42](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/unifierDefinitions.ts#L42)
 
-***
+---
 
 #### workingVarPrefix
 
 > **workingVarPrefix**: `string`
 
 Defined in: [unifierDefinitions.ts:41](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/unifierDefinitions.ts#L41)
-
 
 <a name="defaultconfigvariablesdefaultconfigmd"></a>
 
@@ -389,7 +378,6 @@ Defined in: [unifierDefinitions.ts:41](https://github.com/Antony74/yamma-hl-api/
 Defined in: [defaultConfig.ts:13](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/defaultConfig.ts#L13)
 
 Default configuration used by the public API when no custom settings are provided.
-
 
 <a name="unifiervariablesparsemmmd"></a>
 
@@ -417,7 +405,6 @@ Optional configuration overrides.
 
 A parsed Metamath parser ready for proof processing.
 
-
 <a name="unifierdefinitionstype-aliasesparsemmmd"></a>
 
 ## Type Alias: ParseMm
@@ -441,7 +428,6 @@ Parses a Metamath database string and returns the configured parser.
 ### Returns
 
 `MmParser`
-
 
 <a name="unifiervariablesparsemmpmd"></a>
 
@@ -475,7 +461,6 @@ Optional configuration overrides.
 
 A parsed proof script parser.
 
-
 <a name="unifierdefinitionstype-aliasesparsemmpmd"></a>
 
 ## Type Alias: ParseMmp
@@ -504,7 +489,6 @@ Parses a proof script against an existing Metamath parser instance.
 
 `MmpParser`
 
-
 <a name="unifierdefinitionstype-aliasescreatemmparsermd"></a>
 
 ## Type Alias: CreateMmParser
@@ -519,12 +503,11 @@ Function type used to construct a Metamath parser instance.
 
 #### params
 
-...`ConstructorParameters`\<*typeof* `MmParser`\>
+...`ConstructorParameters`\<_typeof_ `MmParser`\>
 
 ### Returns
 
 `MmParser`
-
 
 <a name="unifierdefinitionstype-aliasescreateunifiermd"></a>
 
@@ -550,7 +533,6 @@ Factory used to create a configured unifier bound to a Metamath database.
 
 [`Unifier`](#unifierdefinitionstype-aliasesunifiermd)
 
-
 <a name="unifierdefinitionstype-aliasesmmconfigmd"></a>
 
 ## Type Alias: MmConfig
@@ -560,7 +542,6 @@ Factory used to create a configured unifier bound to a Metamath database.
 Defined in: [unifierDefinitions.ts:53](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/unifierDefinitions.ts#L53)
 
 Configuration used when creating a Metamath parser.
-
 
 <a name="unifierdefinitionstype-aliasesmmpunifierconfigmd"></a>
 

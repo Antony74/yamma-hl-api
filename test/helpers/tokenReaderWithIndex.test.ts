@@ -64,7 +64,7 @@ describe('TokenReaderWithIndex', () => {
             tr.Read();
             tr.Read();
             expect(tr.lastIndex).toEqual(3);
-        })
+        });
     });
 
     describe('getClosingString', () => {

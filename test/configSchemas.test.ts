@@ -34,6 +34,6 @@ describe(`configSchemas`, () => {
     it(`detects a key it does not recognize`, () => {
         const result = unifierConfigSchema.safeParse({ hello: 'world' });
 
-        expectZodError(result.error).toContain(`Unrecognized key: "hello"`)
+        expectZodError(result.error).toContain(`Unrecognized key: "hello"`);
     });
 });

@@ -85,32 +85,37 @@ export const compressProof = (mmParser: MmParser, label: string): string => {
 
     // labels inside ( ): every label used, except mandatory hyps, in order of first use
     const parenthesizedLabels: string[] = [];
-    for (const step of steps)
+    for (const step of steps) {
         if (
             step.label != undefined &&
             !mandatoryHyps.includes(step.label) &&
             !parenthesizedLabels.includes(step.label)
-        )
+        ) {
             parenthesizedLabels.push(step.label);
+        }
+    }
 
     // 5. turn each step into letters
     let letters = '';
     for (const step of steps) {
         let num: number;
-        if (step.backRefTo != undefined)
+        if (step.backRefTo != undefined) {
             num =
                 mandatoryHyps.length +
                 parenthesizedLabels.length +
                 step.backRefTo.markNumber!;
-        else if (mandatoryHyps.includes(step.label!))
+        } else if (mandatoryHyps.includes(step.label!)) {
             num = mandatoryHyps.indexOf(step.label!) + 1;
-        else
+        } else {
             num =
                 mandatoryHyps.length +
                 parenthesizedLabels.indexOf(step.label!) +
                 1;
+        }
         letters += upperCaseLettersFromNumber(num).join('');
-        if (step.isMarked) letters += 'Z';
+        if (step.isMarked) {
+            letters += 'Z';
+        }
     }
 
     return [
@@ -141,7 +146,9 @@ const buildProofTree = (
             mmParser.labelToStatementMap,
             block,
         );
-        if (statement == undefined) throw new Error(`unknown label ${label}`);
+        if (statement == undefined) {
+            throw new Error(`unknown label ${label}`);
+        }
         // an assertion consumes one stack entry per mandatory hypothesis; a hypothesis consumes none
         const arity: number =
             statement instanceof AssertionStatement
@@ -153,10 +160,11 @@ const buildProofTree = (
         );
         stack.push({ label, children, key });
     }
-    if (stack.length != 1)
+    if (stack.length != 1) {
         throw new Error(
             'the proof does not leave exactly one entry on the stack',
         );
+    }
     return stack[0];
 };
 //#endregion
@@ -181,10 +189,14 @@ const emitSteps = (tree: ProofTree, steps: Step[], seen: Map<string, Step>) => {
         steps.push({ backRefTo: earlier, isMarked: false });
         return;
     }
-    for (const child of tree.children) emitSteps(child, steps, seen);
+    for (const child of tree.children) {
+        emitSteps(child, steps, seen);
+    }
     const step: Step = { label: tree.label, isMarked: false };
     steps.push(step);
     // a single label (leaf) is never worth a back-reference: we just repeat the label
-    if (tree.children.length > 0) seen.set(tree.key, step);
+    if (tree.children.length > 0) {
+        seen.set(tree.key, step);
+    }
 };
 //#endregion

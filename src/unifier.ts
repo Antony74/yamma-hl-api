@@ -43,16 +43,12 @@ export const createUnifier: CreateUnifier = (
                 count = message.count;
             }
             completeConfig.mm.progressCallback(message);
-        }
+        };
 
         if (completeConfig.mm.singleThread) {
-            mmParser.createParseNodesForAssertionsSync(
-                progressCallback,
-            );
+            mmParser.createParseNodesForAssertionsSync(progressCallback);
         } else {
-            await mmParser.createParseNodesForAssertionsAsync(
-                progressCallback,
-            );
+            await mmParser.createParseNodesForAssertionsAsync(progressCallback);
         }
 
         // Send a final progress message to indicate we are complete

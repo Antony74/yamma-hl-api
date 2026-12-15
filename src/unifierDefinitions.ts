@@ -46,7 +46,9 @@ export type VariableKindConfig = {
 /**
  * Function type used to construct a Metamath parser instance.
  */
-export type CreateMmParser = (...params: ConstructorParameters<typeof MmParser>) => MmParser;
+export type CreateMmParser = (
+    ...params: ConstructorParameters<typeof MmParser>
+) => MmParser;
 
 /**
  * Configuration used when creating a Metamath parser.

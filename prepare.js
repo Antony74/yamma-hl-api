@@ -5,15 +5,19 @@ const execCmd = (command, options) => {
     console.log(command);
 
     return new Promise((resolve, reject) => {
-        exec(command, { env: process.env, ...options }, (error, stdout, stderr) => {
-            if (error) {
-                console.log(stderr);
-                console.log(stdout);
-                reject(error);
-            } else {
-                resolve(stdout);
-            }
-        });
+        exec(
+            command,
+            { env: process.env, ...options },
+            (error, stdout, stderr) => {
+                if (error) {
+                    console.log(stderr);
+                    console.log(stdout);
+                    reject(error);
+                } else {
+                    resolve(stdout);
+                }
+            },
+        );
     });
 };
 
