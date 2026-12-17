@@ -1,25 +1,11 @@
 import { MmParser } from '../../yamma/server/src/mm/MmParser';
 import { ProvableStatement } from '../../yamma/server/src/mm/ProvableStatement';
-import { MmpCompressedProofStatementFromPackedProof } from '../../yamma/server/src/mmp/proofCompression/MmpCompressedProofStatementFromPackedProof';
 import { emitSteps } from './proofSteps';
 import { buildProofTree } from './proofTree';
+import { upperCaseLettersFromNumber } from './upperCaseLettersFromNumber';
 
 /**
- * Expose yamma's protected number-to-letters encoding. It is called on the
- * prototype because the constructor compresses a whole proof, and the encoding
- * doesn't use any instance state.
- */
-class LetterEncoder extends MmpCompressedProofStatementFromPackedProof {
-    static encode(givenNumber: number): string[] {
-        return LetterEncoder.prototype.upperCaseLettersFromNumber(givenNumber);
-    }
-}
-
-export const upperCaseLettersFromNumber = (givenNumber: number): string[] =>
-    LetterEncoder.encode(givenNumber);
-
-/**
- * A minimal, self-contained Metamath proof compressor.
+ * A minimal Metamath proof compressor.
  *
  * Input: the text of a $p statement with a normal (uncompressed) proof, e.g.
  *     th1 $p |- t = t $= tt tze tpl tt weq ... mp mp $.
