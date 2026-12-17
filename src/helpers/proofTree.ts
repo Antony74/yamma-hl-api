@@ -1,0 +1,46 @@
+import { AssertionStatement } from '../../yamma/server/src/mm/AssertionStatement';
+import { BlockStatement } from '../../yamma/server/src/mm/BlockStatement';
+import { MmParser } from '../../yamma/server/src/mm/MmParser';
+import { Verifier } from '../../yamma/server/src/mm/Verifier';
+
+export type ProofTree = {
+    label: string;
+    children: ProofTree[];
+    /** the RPN text of this whole subproof: two subtrees are the same subproof iff their keys are equal */
+    key: string;
+};
+
+/** a normal proof is the RPN (postfix) form of a tree: replay it with a stack */
+export const buildProofTree = (
+    proofLabels: string[],
+    mmParser: MmParser,
+    block: BlockStatement,
+): ProofTree => {
+    const stack: ProofTree[] = [];
+    for (const label of proofLabels) {
+        const statement = Verifier.getProofStatement(
+            label,
+            mmParser.labelToStatementMap,
+            block,
+        );
+        if (statement == undefined) {
+            throw new Error(`unknown label ${label}`);
+        }
+        // an assertion consumes one stack entry per mandatory hypothesis; a hypothesis consumes none
+        const arity: number =
+            statement instanceof AssertionStatement
+                ? statement.frame!.fHyps.length + statement.frame!.eHyps.length
+                : 0;
+        const children: ProofTree[] = stack.splice(stack.length - arity, arity);
+        const key: string = [...children.map((child) => child.key), label].join(
+            ' ',
+        );
+        stack.push({ label, children, key });
+    }
+    if (stack.length != 1) {
+        throw new Error(
+            'the proof does not leave exactly one entry on the stack',
+        );
+    }
+    return stack[0];
+};
