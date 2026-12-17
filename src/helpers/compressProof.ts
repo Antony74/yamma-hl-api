@@ -31,16 +31,9 @@ export const upperCaseLettersFromNumber = (givenNumber: number): string[] =>
  * The theorem must already be in the database read by mmParser: we need it to
  * know its mandatory hypotheses, which depend on where it sits in the database.
  *
- * The steps:
- *   1. split the text into the statement header and the proof labels
- *   2. rebuild the proof tree from the reverse Polish notation list of labels
- *   3. walk the tree again, replacing each repeated subproof with a back-reference
- *      to its first occurrence, and marking (Z) the steps that get referenced
- *   4. number every step: mandatory hyps, then the labels in ( ), then the marked steps
- *   5. write each number in the A-T / U-Y letter code
  */
 export const compressProof = (mmParser: MmParser, label: string): string => {
-    // 1. split the text
+    // split the text
     const theorem = mmParser.labelToStatementMap.get(label);
 
     if (!(theorem instanceof ProvableStatement)) {
@@ -60,21 +53,17 @@ export const compressProof = (mmParser: MmParser, label: string): string => {
         ...theorem.frame.eHyps.map((hyp) => hyp.Label),
     ];
 
-    const tokens = theorem.Content.map((token) => token.value);
-    const equalsIndex: number = tokens.indexOf('$=');
-    const header: string = tokens.slice(0, equalsIndex + 1).join(' ');
-
-    // 2. rebuild the proof tree
+    // rebuild the proof tree
     const root = buildProofTree(
         theorem.Proof,
         mmParser,
         theorem.ParentBlock,
     );
 
-    // 3. walk the tree, using back-references for repeated subproofs
+    // walk the tree, using back-references for repeated subproofs
     const steps = emitSteps(root);
 
-    // 4. number the steps
+    // number the steps
     let markCount = 0;
     for (const step of steps) {
         if (step.isMarked) {
@@ -94,7 +83,7 @@ export const compressProof = (mmParser: MmParser, label: string): string => {
         }
     }
 
-    // 5. turn each step into letters
+    // turn each step into letters
     let letters = '';
     for (const step of steps) {
         let num: number;
@@ -117,6 +106,10 @@ export const compressProof = (mmParser: MmParser, label: string): string => {
         }
     }
 
+    const tokens = theorem.Content.map((token) => token.value);
+    const equalsIndex: number = tokens.indexOf('$=');
+    const header: string = tokens.slice(0, equalsIndex + 1).join(' ');
+    
     return [
         [label, '$p', header].join(' '),
         ['  (', ...parenthesizedLabels, ')', letters, '$.'].join(' '),
