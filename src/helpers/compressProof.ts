@@ -2,7 +2,7 @@ import { BlockStatement } from '../../yamma/server/src/mm/BlockStatement';
 import { MmParser } from '../../yamma/server/src/mm/MmParser';
 import { ProvableStatement } from '../../yamma/server/src/mm/ProvableStatement';
 import { MmpCompressedProofStatementFromPackedProof } from '../../yamma/server/src/mmp/proofCompression/MmpCompressedProofStatementFromPackedProof';
-import { emitSteps, ProofStep } from './proofSteps';
+import { emitSteps } from './proofSteps';
 import { ProofTree, buildProofTree } from './proofTree';
 
 /**
@@ -72,8 +72,7 @@ export const compressProof = (mmParser: MmParser, label: string): string => {
     );
 
     // 3. walk the tree, using back-references for repeated subproofs
-    const steps: ProofStep[] = [];
-    emitSteps(root, steps, new Map<string, ProofStep>());
+    const steps = emitSteps(root);
 
     // 4. number the steps
     let markCount = 0;
