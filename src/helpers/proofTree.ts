@@ -3,9 +3,9 @@ import { BlockStatement } from '../../yamma/server/src/mm/BlockStatement';
 import { MmParser } from '../../yamma/server/src/mm/MmParser';
 import { Verifier } from '../../yamma/server/src/mm/Verifier';
 
-export type ProofTree = {
+export type ProofNode = {
     label: string;
-    children: ProofTree[];
+    children: ProofNode[];
     /** the RPN text of this whole subproof: two subtrees are the same subproof iff their keys are equal */
     key: string;
 };
@@ -15,8 +15,8 @@ export const buildProofTree = (
     proofLabels: string[],
     mmParser: MmParser,
     block: BlockStatement,
-): ProofTree => {
-    const stack: ProofTree[] = [];
+): ProofNode => {
+    const stack: ProofNode[] = [];
     for (const label of proofLabels) {
         const statement = Verifier.getProofStatement(
             label,
@@ -31,7 +31,7 @@ export const buildProofTree = (
             statement instanceof AssertionStatement
                 ? statement.frame!.fHyps.length + statement.frame!.eHyps.length
                 : 0;
-        const children: ProofTree[] = stack.splice(stack.length - arity, arity);
+        const children: ProofNode[] = stack.splice(stack.length - arity, arity);
         const key: string = [...children.map((child) => child.key), label].join(
             ' ',
         );

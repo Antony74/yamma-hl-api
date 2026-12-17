@@ -1,4 +1,4 @@
-import { ProofTree } from './proofTree';
+import { ProofNode } from './proofTree';
 
 export type ProofStep = {
     /** the label, for an ordinary step */
@@ -10,28 +10,28 @@ export type ProofStep = {
     markNumber?: number;
 };
 
-export const emitSteps = (tree: ProofTree) => {
+export const emitSteps = (tree: ProofNode) => {
     const steps: ProofStep[] = [];
     const seen: Map<string, ProofStep> = new Map<string, ProofStep>();
 
     const emitStepsRecursive = (
-        tree: ProofTree,
+        node: ProofNode,
     ) => {
-        const earlier: ProofStep | undefined = seen.get(tree.key);
+        const earlier: ProofStep | undefined = seen.get(node.key);
         if (earlier != undefined) {
             // this subproof has already been written out: refer back to it
             earlier.isMarked = true;
             steps.push({ backRefTo: earlier, isMarked: false });
             return;
         }
-        for (const child of tree.children) {
+        for (const child of node.children) {
             emitStepsRecursive(child);
         }
-        const step: ProofStep = { label: tree.label, isMarked: false };
+        const step: ProofStep = { label: node.label, isMarked: false };
         steps.push(step);
         // a single label (leaf) is never worth a back-reference: we just repeat the label
-        if (tree.children.length > 0) {
-            seen.set(tree.key, step);
+        if (node.children.length > 0) {
+            seen.set(node.key, step);
         }
     };
 

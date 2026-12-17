@@ -3,7 +3,7 @@ import { MmParser } from '../../yamma/server/src/mm/MmParser';
 import { ProvableStatement } from '../../yamma/server/src/mm/ProvableStatement';
 import { MmpCompressedProofStatementFromPackedProof } from '../../yamma/server/src/mmp/proofCompression/MmpCompressedProofStatementFromPackedProof';
 import { emitSteps } from './proofSteps';
-import { ProofTree, buildProofTree } from './proofTree';
+import { buildProofTree } from './proofTree';
 
 /**
  * Expose yamma's protected number-to-letters encoding. It is called on the
@@ -65,7 +65,7 @@ export const compressProof = (mmParser: MmParser, label: string): string => {
     const header: string = tokens.slice(0, equalsIndex + 1).join(' ');
 
     // 2. rebuild the proof tree
-    const root: ProofTree = buildProofTree(
+    const root = buildProofTree(
         theorem.Proof,
         mmParser,
         theorem.ParentBlock,
