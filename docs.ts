@@ -2,6 +2,7 @@ import path from 'path';
 import fsp from 'fs/promises';
 
 import concatMd from 'concat-md';
+import { executeCmd } from 'execute-cmd';
 
 const order = [
     'createUnifier',
@@ -23,6 +24,11 @@ const order = [
     'CreateUnifier',
     'MmConfig',
     'MmpUnifierConfig',
+    'variableKindConfigSchema',
+    'unifierConfigCommonSchema',
+    'mmConfigSchema',
+    'mmpUnifierSchema',
+    'unifierConfigSchema',
 ];
 
 const removeHeader = async (itemPath: string) => {
@@ -48,7 +54,7 @@ const removeHeader = async (itemPath: string) => {
     }
 };
 
-const main = async () => {
+const createReadMe = async () => {
     const names = new Set<string>();
 
     await removeHeader(path.join(__dirname, 'docs'));
@@ -92,6 +98,20 @@ const main = async () => {
         path.join(__dirname, 'README.md'),
         header + documentation,
     );
+};
+
+const main = async () => {
+    await executeCmd('npx rimraf docs');
+
+    // Ensure the code is correctly aligned before we create a bunch of
+    // documentation linked to specific lines
+    await executeCmd('npx prettier --write .');
+
+    await executeCmd('typedoc');
+    await createReadMe();
+
+    // The generated documentation should also be prettiered for consistency
+    await executeCmd('npx prettier --write .');
 };
 
 main();

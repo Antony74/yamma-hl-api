@@ -27,7 +27,7 @@ Simple does not necessarily mean best: for some workflows, you may also want to 
 
 > `const` **createUnifier**: [`CreateUnifier`](#unifierdefinitionstype-aliasescreateunifiermd)
 
-Defined in: [unifier.ts:27](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/unifier.ts#L27)
+Defined in: [unifier.ts:29](https://github.com/Antony74/yamma-hl-api/blob/16f7ef06e65fa67c40334ff8215a8d201a1d8615/src/unifier.ts#L29)
 
 Creates a proof unifier for the supplied Metamath database.
 
@@ -53,7 +53,7 @@ A unifier instance.
 
 > **Unifier** = `object`
 
-Defined in: [unifierDefinitions.ts:21](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/unifierDefinitions.ts#L21)
+Defined in: [unifierDefinitions.ts:22](https://github.com/Antony74/yamma-hl-api/blob/16f7ef06e65fa67c40334ff8215a8d201a1d8615/src/unifierDefinitions.ts#L22)
 
 Unified interface returned by the public API for working with a Metamath parser and proof unifier.
 
@@ -63,7 +63,7 @@ Unified interface returned by the public API for working with a Metamath parser 
 
 > **get**: (`proofId`) => [`UnifierResult`](#unifierdefinitionstype-aliasesunifierresultmd)
 
-Defined in: [unifierDefinitions.ts:29](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/unifierDefinitions.ts#L29)
+Defined in: [unifierDefinitions.ts:30](https://github.com/Antony74/yamma-hl-api/blob/16f7ef06e65fa67c40334ff8215a8d201a1d8615/src/unifierDefinitions.ts#L30)
 
 Retrieves a proof by identifier from the current database.
 
@@ -83,7 +83,7 @@ Retrieves a proof by identifier from the current database.
 
 > **mmParser**: `MmParser`
 
-Defined in: [unifierDefinitions.ts:33](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/unifierDefinitions.ts#L33)
+Defined in: [unifierDefinitions.ts:34](https://github.com/Antony74/yamma-hl-api/blob/16f7ef06e65fa67c40334ff8215a8d201a1d8615/src/unifierDefinitions.ts#L34)
 
 The parsed Metamath database used by this unifier.
 
@@ -93,7 +93,7 @@ The parsed Metamath database used by this unifier.
 
 > **unify**: (`mmpData`) => `Promise`\<[`UnifierResult`](#unifierdefinitionstype-aliasesunifierresultmd)\>
 
-Defined in: [unifierDefinitions.ts:25](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/unifierDefinitions.ts#L25)
+Defined in: [unifierDefinitions.ts:26](https://github.com/Antony74/yamma-hl-api/blob/16f7ef06e65fa67c40334ff8215a8d201a1d8615/src/unifierDefinitions.ts#L26)
 
 Attempts to unify a proof string against the loaded Metamath database.
 
@@ -113,7 +113,7 @@ Attempts to unify a proof string against the loaded Metamath database.
 
 > **truncateAfter**(`mmData`, `proofId`, `config?`): `string`
 
-Defined in: [truncateAfter.ts:17](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/truncateAfter.ts#L17)
+Defined in: [truncateAfter.ts:17](https://github.com/Antony74/yamma-hl-api/blob/16f7ef06e65fa67c40334ff8215a8d201a1d8615/src/truncateAfter.ts#L17)
 
 Returns the source text from the start of the file through the matched proof identifier.
 
@@ -149,7 +149,7 @@ The source text including the matched proof.
 
 > **truncateBefore**(`mmData`, `proofId`, `config?`): `string`
 
-Defined in: [truncateBefore.ts:17](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/truncateBefore.ts#L17)
+Defined in: [truncateBefore.ts:17](https://github.com/Antony74/yamma-hl-api/blob/16f7ef06e65fa67c40334ff8215a8d201a1d8615/src/truncateBefore.ts#L17)
 
 Returns the source text before the statement with the provided proof identifier.
 
@@ -185,7 +185,7 @@ The source text up to but not including the matched proof.
 
 > **truncateCount**(`mmData`, `count`, `config?`): `string`
 
-Defined in: [truncateCount.ts:13](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/truncateCount.ts#L13)
+Defined in: [truncateCount.ts:13](https://github.com/Antony74/yamma-hl-api/blob/16f7ef06e65fa67c40334ff8215a8d201a1d8615/src/truncateCount.ts#L13)
 
 Truncates the Metamath source after a fixed number of proof statements.
 
@@ -221,7 +221,7 @@ The truncated source text.
 
 > **UnifierConfig** = `object`
 
-Defined in: [unifierDefinitions.ts:90](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/unifierDefinitions.ts#L90)
+Defined in: [unifierDefinitions.ts:93](https://github.com/Antony74/yamma-hl-api/blob/16f7ef06e65fa67c40334ff8215a8d201a1d8615/src/unifierDefinitions.ts#L93)
 
 Optional configuration overrides for the public API.
 
@@ -231,7 +231,7 @@ Optional configuration overrides for the public API.
 
 > `optional` **common?**: `Partial`\<[`UnifierConfigCommon`](#unifierdefinitionstype-aliasesunifierconfigcommonmd)\>
 
-Defined in: [unifierDefinitions.ts:91](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/unifierDefinitions.ts#L91)
+Defined in: [unifierDefinitions.ts:94](https://github.com/Antony74/yamma-hl-api/blob/16f7ef06e65fa67c40334ff8215a8d201a1d8615/src/unifierDefinitions.ts#L94)
 
 ---
 
@@ -239,7 +239,7 @@ Defined in: [unifierDefinitions.ts:91](https://github.com/Antony74/yamma-hl-api/
 
 > `optional` **mm?**: `Partial`\<[`MmConfig`](#unifierdefinitionstype-aliasesmmconfigmd)\>
 
-Defined in: [unifierDefinitions.ts:92](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/unifierDefinitions.ts#L92)
+Defined in: [unifierDefinitions.ts:95](https://github.com/Antony74/yamma-hl-api/blob/16f7ef06e65fa67c40334ff8215a8d201a1d8615/src/unifierDefinitions.ts#L95)
 
 ---
 
@@ -247,7 +247,7 @@ Defined in: [unifierDefinitions.ts:92](https://github.com/Antony74/yamma-hl-api/
 
 > `optional` **unifier?**: `Partial`\<[`MmpUnifierConfig`](#unifierdefinitionstype-aliasesmmpunifierconfigmd)\>
 
-Defined in: [unifierDefinitions.ts:93](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/unifierDefinitions.ts#L93)
+Defined in: [unifierDefinitions.ts:96](https://github.com/Antony74/yamma-hl-api/blob/16f7ef06e65fa67c40334ff8215a8d201a1d8615/src/unifierDefinitions.ts#L96)
 
 <a name="unifierdefinitionstype-aliasesunifierconfigcommonmd"></a>
 
@@ -255,7 +255,7 @@ Defined in: [unifierDefinitions.ts:93](https://github.com/Antony74/yamma-hl-api/
 
 > **UnifierConfigCommon** = `object`
 
-Defined in: [unifierDefinitions.ts:73](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/unifierDefinitions.ts#L73)
+Defined in: [unifierDefinitions.ts:76](https://github.com/Antony74/yamma-hl-api/blob/16f7ef06e65fa67c40334ff8215a8d201a1d8615/src/unifierDefinitions.ts#L76)
 
 Shared proof-unification settings that apply across the parser and unifier.
 
@@ -265,7 +265,7 @@ Shared proof-unification settings that apply across the parser and unifier.
 
 > **proofMode**: `ProofMode`
 
-Defined in: [unifierDefinitions.ts:74](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/unifierDefinitions.ts#L74)
+Defined in: [unifierDefinitions.ts:77](https://github.com/Antony74/yamma-hl-api/blob/16f7ef06e65fa67c40334ff8215a8d201a1d8615/src/unifierDefinitions.ts#L77)
 
 ---
 
@@ -273,7 +273,7 @@ Defined in: [unifierDefinitions.ts:74](https://github.com/Antony74/yamma-hl-api/
 
 > **variableKindsConfig**: [`VariableKindConfig`](#unifierdefinitionstype-aliasesvariablekindconfigmd)[]
 
-Defined in: [unifierDefinitions.ts:75](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/unifierDefinitions.ts#L75)
+Defined in: [unifierDefinitions.ts:78](https://github.com/Antony74/yamma-hl-api/blob/16f7ef06e65fa67c40334ff8215a8d201a1d8615/src/unifierDefinitions.ts#L78)
 
 <a name="unifierdefinitionstype-aliasesunifierconfigcompletemd"></a>
 
@@ -281,7 +281,7 @@ Defined in: [unifierDefinitions.ts:75](https://github.com/Antony74/yamma-hl-api/
 
 > **UnifierConfigComplete** = `object`
 
-Defined in: [unifierDefinitions.ts:81](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/unifierDefinitions.ts#L81)
+Defined in: [unifierDefinitions.ts:84](https://github.com/Antony74/yamma-hl-api/blob/16f7ef06e65fa67c40334ff8215a8d201a1d8615/src/unifierDefinitions.ts#L84)
 
 Fully resolved API configuration with all required nested settings.
 
@@ -291,7 +291,7 @@ Fully resolved API configuration with all required nested settings.
 
 > **common**: [`UnifierConfigCommon`](#unifierdefinitionstype-aliasesunifierconfigcommonmd)
 
-Defined in: [unifierDefinitions.ts:82](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/unifierDefinitions.ts#L82)
+Defined in: [unifierDefinitions.ts:85](https://github.com/Antony74/yamma-hl-api/blob/16f7ef06e65fa67c40334ff8215a8d201a1d8615/src/unifierDefinitions.ts#L85)
 
 ---
 
@@ -299,7 +299,7 @@ Defined in: [unifierDefinitions.ts:82](https://github.com/Antony74/yamma-hl-api/
 
 > **mm**: [`MmConfig`](#unifierdefinitionstype-aliasesmmconfigmd)
 
-Defined in: [unifierDefinitions.ts:83](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/unifierDefinitions.ts#L83)
+Defined in: [unifierDefinitions.ts:86](https://github.com/Antony74/yamma-hl-api/blob/16f7ef06e65fa67c40334ff8215a8d201a1d8615/src/unifierDefinitions.ts#L86)
 
 ---
 
@@ -307,7 +307,7 @@ Defined in: [unifierDefinitions.ts:83](https://github.com/Antony74/yamma-hl-api/
 
 > **unifier**: [`MmpUnifierConfig`](#unifierdefinitionstype-aliasesmmpunifierconfigmd)
 
-Defined in: [unifierDefinitions.ts:84](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/unifierDefinitions.ts#L84)
+Defined in: [unifierDefinitions.ts:87](https://github.com/Antony74/yamma-hl-api/blob/16f7ef06e65fa67c40334ff8215a8d201a1d8615/src/unifierDefinitions.ts#L87)
 
 <a name="unifierdefinitionstype-aliasesunifierresultmd"></a>
 
@@ -315,7 +315,7 @@ Defined in: [unifierDefinitions.ts:84](https://github.com/Antony74/yamma-hl-api/
 
 > **UnifierResult** = `object`
 
-Defined in: [unifierDefinitions.ts:13](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/unifierDefinitions.ts#L13)
+Defined in: [unifierDefinitions.ts:14](https://github.com/Antony74/yamma-hl-api/blob/16f7ef06e65fa67c40334ff8215a8d201a1d8615/src/unifierDefinitions.ts#L14)
 
 Final text produced by a proof unification run together with the underlying unifier instance.
 
@@ -325,7 +325,7 @@ Final text produced by a proof unification run together with the underlying unif
 
 > **mmpUnifier**: `MmpUnifier`
 
-Defined in: [unifierDefinitions.ts:15](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/unifierDefinitions.ts#L15)
+Defined in: [unifierDefinitions.ts:16](https://github.com/Antony74/yamma-hl-api/blob/16f7ef06e65fa67c40334ff8215a8d201a1d8615/src/unifierDefinitions.ts#L16)
 
 ---
 
@@ -333,7 +333,7 @@ Defined in: [unifierDefinitions.ts:15](https://github.com/Antony74/yamma-hl-api/
 
 > **text**: `string`
 
-Defined in: [unifierDefinitions.ts:14](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/unifierDefinitions.ts#L14)
+Defined in: [unifierDefinitions.ts:15](https://github.com/Antony74/yamma-hl-api/blob/16f7ef06e65fa67c40334ff8215a8d201a1d8615/src/unifierDefinitions.ts#L15)
 
 <a name="unifierdefinitionstype-aliasesvariablekindconfigmd"></a>
 
@@ -341,7 +341,7 @@ Defined in: [unifierDefinitions.ts:14](https://github.com/Antony74/yamma-hl-api/
 
 > **VariableKindConfig** = `object`
 
-Defined in: [unifierDefinitions.ts:39](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/unifierDefinitions.ts#L39)
+Defined in: [unifierDefinitions.ts:40](https://github.com/Antony74/yamma-hl-api/blob/16f7ef06e65fa67c40334ff8215a8d201a1d8615/src/unifierDefinitions.ts#L40)
 
 Defines how a variable kind is represented internally and mapped to editor semantics.
 
@@ -351,7 +351,7 @@ Defines how a variable kind is represented internally and mapped to editor seman
 
 > **kind**: `string`
 
-Defined in: [unifierDefinitions.ts:40](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/unifierDefinitions.ts#L40)
+Defined in: [unifierDefinitions.ts:41](https://github.com/Antony74/yamma-hl-api/blob/16f7ef06e65fa67c40334ff8215a8d201a1d8615/src/unifierDefinitions.ts#L41)
 
 ---
 
@@ -359,7 +359,7 @@ Defined in: [unifierDefinitions.ts:40](https://github.com/Antony74/yamma-hl-api/
 
 > **lspSemantictokenType**: `"variable"` \| `"string"` \| `"keyword"`
 
-Defined in: [unifierDefinitions.ts:42](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/unifierDefinitions.ts#L42)
+Defined in: [unifierDefinitions.ts:43](https://github.com/Antony74/yamma-hl-api/blob/16f7ef06e65fa67c40334ff8215a8d201a1d8615/src/unifierDefinitions.ts#L43)
 
 ---
 
@@ -367,7 +367,7 @@ Defined in: [unifierDefinitions.ts:42](https://github.com/Antony74/yamma-hl-api/
 
 > **workingVarPrefix**: `string`
 
-Defined in: [unifierDefinitions.ts:41](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/unifierDefinitions.ts#L41)
+Defined in: [unifierDefinitions.ts:42](https://github.com/Antony74/yamma-hl-api/blob/16f7ef06e65fa67c40334ff8215a8d201a1d8615/src/unifierDefinitions.ts#L42)
 
 <a name="defaultconfigvariablesdefaultconfigmd"></a>
 
@@ -375,7 +375,7 @@ Defined in: [unifierDefinitions.ts:41](https://github.com/Antony74/yamma-hl-api/
 
 > `const` **defaultConfig**: [`UnifierConfigComplete`](#unifierdefinitionstype-aliasesunifierconfigcompletemd)
 
-Defined in: [defaultConfig.ts:13](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/defaultConfig.ts#L13)
+Defined in: [defaultConfig.ts:13](https://github.com/Antony74/yamma-hl-api/blob/16f7ef06e65fa67c40334ff8215a8d201a1d8615/src/defaultConfig.ts#L13)
 
 Default configuration used by the public API when no custom settings are provided.
 
@@ -385,7 +385,7 @@ Default configuration used by the public API when no custom settings are provide
 
 > `const` **parseMm**: [`ParseMm`](#unifierdefinitionstype-aliasesparsemmmd)
 
-Defined in: [unifier.ts:132](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/unifier.ts#L132)
+Defined in: [unifier.ts:146](https://github.com/Antony74/yamma-hl-api/blob/16f7ef06e65fa67c40334ff8215a8d201a1d8615/src/unifier.ts#L146)
 
 Parses a Metamath database string into a parser instance.
 
@@ -411,7 +411,7 @@ A parsed Metamath parser ready for proof processing.
 
 > **ParseMm** = (`mmData`, `config?`) => `MmParser`
 
-Defined in: [unifierDefinitions.ts:107](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/unifierDefinitions.ts#L107)
+Defined in: [unifierDefinitions.ts:110](https://github.com/Antony74/yamma-hl-api/blob/16f7ef06e65fa67c40334ff8215a8d201a1d8615/src/unifierDefinitions.ts#L110)
 
 Parses a Metamath database string and returns the configured parser.
 
@@ -435,7 +435,7 @@ Parses a Metamath database string and returns the configured parser.
 
 > `const` **parseMmp**: [`ParseMmp`](#unifierdefinitionstype-aliasesparsemmpmd)
 
-Defined in: [unifier.ts:154](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/unifier.ts#L154)
+Defined in: [unifier.ts:168](https://github.com/Antony74/yamma-hl-api/blob/16f7ef06e65fa67c40334ff8215a8d201a1d8615/src/unifier.ts#L168)
 
 Parses a proof script against a loaded Metamath database.
 
@@ -467,7 +467,7 @@ A parsed proof script parser.
 
 > **ParseMmp** = (`mmpData`, `mmParser`, `config?`) => `MmpParser`
 
-Defined in: [unifierDefinitions.ts:112](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/unifierDefinitions.ts#L112)
+Defined in: [unifierDefinitions.ts:115](https://github.com/Antony74/yamma-hl-api/blob/16f7ef06e65fa67c40334ff8215a8d201a1d8615/src/unifierDefinitions.ts#L115)
 
 Parses a proof script against an existing Metamath parser instance.
 
@@ -495,7 +495,7 @@ Parses a proof script against an existing Metamath parser instance.
 
 > **CreateMmParser** = (...`params`) => `MmParser`
 
-Defined in: [unifierDefinitions.ts:48](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/unifierDefinitions.ts#L48)
+Defined in: [unifierDefinitions.ts:49](https://github.com/Antony74/yamma-hl-api/blob/16f7ef06e65fa67c40334ff8215a8d201a1d8615/src/unifierDefinitions.ts#L49)
 
 Function type used to construct a Metamath parser instance.
 
@@ -515,7 +515,7 @@ Function type used to construct a Metamath parser instance.
 
 > **CreateUnifier** = (`mmData`, `config?`) => [`Unifier`](#unifierdefinitionstype-aliasesunifiermd)
 
-Defined in: [unifierDefinitions.ts:99](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/unifierDefinitions.ts#L99)
+Defined in: [unifierDefinitions.ts:102](https://github.com/Antony74/yamma-hl-api/blob/16f7ef06e65fa67c40334ff8215a8d201a1d8615/src/unifierDefinitions.ts#L102)
 
 Factory used to create a configured unifier bound to a Metamath database.
 
@@ -539,7 +539,7 @@ Factory used to create a configured unifier bound to a Metamath database.
 
 > **MmConfig** = `Omit`\<`IExtensionSettings` & `object`, `"variableKindsConfiguration"` \| `"proofMode"`\>
 
-Defined in: [unifierDefinitions.ts:53](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/unifierDefinitions.ts#L53)
+Defined in: [unifierDefinitions.ts:56](https://github.com/Antony74/yamma-hl-api/blob/16f7ef06e65fa67c40334ff8215a8d201a1d8615/src/unifierDefinitions.ts#L56)
 
 Configuration used when creating a Metamath parser.
 
@@ -549,6 +549,63 @@ Configuration used when creating a Metamath parser.
 
 > **MmpUnifierConfig** = `Omit`\<`MmpUnifierArgs` & `object`, `"mmpParser"` \| `"proofMode"`\>
 
-Defined in: [unifierDefinitions.ts:65](https://github.com/Antony74/yamma-hl-api/blob/d5897f8cd45926cc915dc57c573b7567a229b94f/src/unifierDefinitions.ts#L65)
+Defined in: [unifierDefinitions.ts:68](https://github.com/Antony74/yamma-hl-api/blob/16f7ef06e65fa67c40334ff8215a8d201a1d8615/src/unifierDefinitions.ts#L68)
 
 Configuration used by the proof unifier.
+
+<a name="configschemavariablesvariablekindconfigschemamd"></a>
+
+## Variable: variableKindConfigSchema
+
+> `const` **variableKindConfigSchema**: `ZodObject`\<\{ `kind`: `ZodString`; `lspSemantictokenType`: `ZodEnum`\<\{ `keyword`: `"keyword"`; `string`: `"string"`; `variable`: `"variable"`; \}\>; `workingVarPrefix`: `ZodString`; \}, `$strict`\>
+
+Defined in: [configSchema.ts:22](https://github.com/Antony74/yamma-hl-api/blob/16f7ef06e65fa67c40334ff8215a8d201a1d8615/src/configSchema.ts#L22)
+
+Zod schema that validates a [VariableKindConfig](#unifierdefinitionstype-aliasesvariablekindconfigmd): how a variable kind
+is represented internally and mapped to editor semantic token types.
+
+<a name="configschemavariablesunifierconfigcommonschemamd"></a>
+
+## Variable: unifierConfigCommonSchema
+
+> `const` **unifierConfigCommonSchema**: `ZodObject`\<\{ `proofMode`: `ZodEnum`\<_typeof_ `ProofMode`\>; `variableKindsConfig`: `ZodArray`\<`ZodObject`\<\{ `kind`: `ZodString`; `lspSemantictokenType`: `ZodEnum`\<\{ `keyword`: `"keyword"`; `string`: `"string"`; `variable`: `"variable"`; \}\>; `workingVarPrefix`: `ZodString`; \}, `$strict`\>\>; \}, `$strict`\>
+
+Defined in: [configSchema.ts:34](https://github.com/Antony74/yamma-hl-api/blob/16f7ef06e65fa67c40334ff8215a8d201a1d8615/src/configSchema.ts#L34)
+
+Zod schema that validates [UnifierConfigCommon](#unifierdefinitionstype-aliasesunifierconfigcommonmd): settings shared by
+the Metamath parser and the proof unifier.
+
+<a name="configschemavariablesmmconfigschemamd"></a>
+
+## Variable: mmConfigSchema
+
+> `const` **mmConfigSchema**: `ZodObject`\<\{ `createMmParser`: `ZodFunction`\<`ZodTuple`\<\[`ZodAny`\], `null`\>, `ZodCustom`\<`MmParser`, `MmParser`\>\>; `diagnosticMessageForSyntaxError`: `ZodEnum`\<_typeof_ `DiagnosticMessageForSyntaxError`\>; `disjVarAutomaticGeneration`: `ZodEnum`\<_typeof_ `DisjVarAutomaticGeneration`\>; `labelsOrderInCompressedProof`: `ZodEnum`\<_typeof_ `LabelsOrderInCompressedProof`\>; `maxNumberOfProblems`: `ZodNumber`; `mmFileFullPath`: `ZodString`; `progressCallback`: `ZodFunction`\<`ZodTuple`\<\[`ZodAny`\], `null`\>, `ZodVoid`\>; `singleThread`: `ZodBoolean`; \}, `$strict`\>
+
+Defined in: [configSchema.ts:45](https://github.com/Antony74/yamma-hl-api/blob/16f7ef06e65fa67c40334ff8215a8d201a1d8615/src/configSchema.ts#L45)
+
+Zod schema that validates [MmConfig](#unifierdefinitionstype-aliasesmmconfigmd): configuration used when
+creating a Metamath parser.
+
+<a name="configschemavariablesmmpunifierschemamd"></a>
+
+## Variable: mmpUnifierSchema
+
+> `const` **mmpUnifierSchema**: `ZodObject`\<\{ `characterPerLine`: `ZodNumber`; `getProofStripHeader`: `ZodBoolean`; `leftMarginForCompressedProof`: `ZodNumber`; `maxNumberOfHypothesisDispositionsForStepDerivation`: `ZodNumber`; `removeUnusedStatements`: `ZodBoolean`; `renumber`: `ZodBoolean`; \}, `$strict`\>
+
+Defined in: [configSchema.ts:70](https://github.com/Antony74/yamma-hl-api/blob/16f7ef06e65fa67c40334ff8215a8d201a1d8615/src/configSchema.ts#L70)
+
+Zod schema that validates [MmpUnifierConfig](#unifierdefinitionstype-aliasesmmpunifierconfigmd): configuration used by
+the proof unifier.
+
+<a name="configschemavariablesunifierconfigschemamd"></a>
+
+## Variable: unifierConfigSchema
+
+> `const` **unifierConfigSchema**: `ZodObject`\<\{ `common`: `ZodOptional`\<`ZodObject`\<\{ `proofMode`: `ZodOptional`\<`ZodEnum`\<_typeof_ `ProofMode`\>\>; `variableKindsConfig`: `ZodOptional`\<`ZodArray`\<`ZodObject`\<\{ `kind`: `ZodString`; `lspSemantictokenType`: `ZodEnum`\<\{ `keyword`: ...; `string`: ...; `variable`: ...; \}\>; `workingVarPrefix`: `ZodString`; \}, `$strict`\>\>\>; \}, `$strict`\>\>; `mm`: `ZodOptional`\<`ZodObject`\<\{ `createMmParser`: `ZodOptional`\<`ZodFunction`\<`ZodTuple`\<\[`ZodAny`\], `null`\>, `ZodCustom`\<`MmParser`, `MmParser`\>\>\>; `diagnosticMessageForSyntaxError`: `ZodOptional`\<`ZodEnum`\<_typeof_ `DiagnosticMessageForSyntaxError`\>\>; `disjVarAutomaticGeneration`: `ZodOptional`\<`ZodEnum`\<_typeof_ `DisjVarAutomaticGeneration`\>\>; `labelsOrderInCompressedProof`: `ZodOptional`\<`ZodEnum`\<_typeof_ `LabelsOrderInCompressedProof`\>\>; `maxNumberOfProblems`: `ZodOptional`\<`ZodNumber`\>; `mmFileFullPath`: `ZodOptional`\<`ZodString`\>; `progressCallback`: `ZodOptional`\<`ZodFunction`\<`ZodTuple`\<\[`ZodAny`\], `null`\>, `ZodVoid`\>\>; `singleThread`: `ZodOptional`\<`ZodBoolean`\>; \}, `$strict`\>\>; `unifier`: `ZodOptional`\<`ZodObject`\<\{ `characterPerLine`: `ZodOptional`\<`ZodNumber`\>; `getProofStripHeader`: `ZodOptional`\<`ZodBoolean`\>; `leftMarginForCompressedProof`: `ZodOptional`\<`ZodNumber`\>; `maxNumberOfHypothesisDispositionsForStepDerivation`: `ZodOptional`\<`ZodNumber`\>; `removeUnusedStatements`: `ZodOptional`\<`ZodBoolean`\>; `renumber`: `ZodOptional`\<`ZodBoolean`\>; \}, `$strict`\>\>; \}, `$strict`\>
+
+Defined in: [configSchema.ts:90](https://github.com/Antony74/yamma-hl-api/blob/16f7ef06e65fa67c40334ff8215a8d201a1d8615/src/configSchema.ts#L90)
+
+Zod schema that validates a user-supplied [UnifierConfig](#unifierdefinitionstype-aliasesunifierconfigmd).
+
+Every section, and every setting within a section, is optional; unknown
+keys are rejected.

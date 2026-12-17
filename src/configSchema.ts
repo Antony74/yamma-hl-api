@@ -15,6 +15,10 @@ import DiagnosticMessageForSyntaxError, {
 } from '../yamma/server/src/mm/ConfigurationManager';
 import { MmParser } from './universal';
 
+/**
+ * Zod schema that validates a {@link VariableKindConfig}: how a variable kind
+ * is represented internally and mapped to editor semantic token types.
+ */
 export const variableKindConfigSchema = z
     .object({
         kind: z.string(),
@@ -23,6 +27,10 @@ export const variableKindConfigSchema = z
     })
     .strict() satisfies z.ZodType<VariableKindConfig>;
 
+/**
+ * Zod schema that validates {@link UnifierConfigCommon}: settings shared by
+ * the Metamath parser and the proof unifier.
+ */
 export const unifierConfigCommonSchema = z
     .object({
         proofMode: z.enum(ProofMode),
@@ -30,6 +38,10 @@ export const unifierConfigCommonSchema = z
     })
     .strict() satisfies z.ZodType<UnifierConfigCommon>;
 
+/**
+ * Zod schema that validates {@link MmConfig}: configuration used when
+ * creating a Metamath parser.
+ */
 export const mmConfigSchema = z
     .object({
         mmFileFullPath: z.string(),
@@ -51,7 +63,11 @@ export const mmConfigSchema = z
     })
     .strict() satisfies z.ZodType<MmConfig>;
 
-export const unifierSchema = z
+/**
+ * Zod schema that validates {@link MmpUnifierConfig}: configuration used by
+ * the proof unifier.
+ */
+export const mmpUnifierSchema = z
     .object({
         maxNumberOfHypothesisDispositionsForStepDerivation: z
             .number()
@@ -65,10 +81,16 @@ export const unifierSchema = z
     })
     .strict() satisfies z.ZodType<MmpUnifierConfig>;
 
+/**
+ * Zod schema that validates a user-supplied {@link UnifierConfig}.
+ *
+ * Every section, and every setting within a section, is optional; unknown
+ * keys are rejected.
+ */
 export const unifierConfigSchema = z
     .object({
         common: unifierConfigCommonSchema.partial().optional(),
         mm: mmConfigSchema.partial().optional(),
-        unifier: unifierSchema.partial().optional(),
+        unifier: mmpUnifierSchema.partial().optional(),
     })
     .strict() satisfies z.ZodType<UnifierConfig>;
