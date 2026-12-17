@@ -32,7 +32,6 @@ export const upperCaseLettersFromNumber = (givenNumber: number): string[] =>
  *
  */
 export const compressProof = (mmParser: MmParser, label: string): string => {
-    // split the text
     const theorem = mmParser.labelToStatementMap.get(label);
 
     if (!(theorem instanceof ProvableStatement)) {
