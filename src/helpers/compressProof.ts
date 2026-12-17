@@ -1,5 +1,6 @@
 import { MmParser } from '../../yamma/server/src/mm/MmParser';
 import { ProvableStatement } from '../../yamma/server/src/mm/ProvableStatement';
+import { getProofHeader } from './getProofHeader';
 import { emitSteps } from './proofSteps';
 import { buildProofTree } from './proofTree';
 import { upperCaseLettersFromNumber } from './upperCaseLettersFromNumber';
@@ -82,12 +83,8 @@ export const compressProof = (mmParser: MmParser, label: string): string => {
         }
     }
 
-    const tokens = theorem.Content.map((token) => token.value);
-    const equalsIndex: number = tokens.indexOf('$=');
-    const header: string = tokens.slice(0, equalsIndex + 1).join(' ');
-
     return [
-        [label, '$p', header].join(' '),
+        getProofHeader(theorem),
         ['  (', ...parenthesizedLabels, ')', letters, '$.'].join(' '),
     ].join('\n');
 };
