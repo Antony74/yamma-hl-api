@@ -1,6 +1,7 @@
 import { AssertionStatement } from '../../yamma/server/src/mm/AssertionStatement';
 import { BlockStatement } from '../../yamma/server/src/mm/BlockStatement';
 import { MmParser } from '../../yamma/server/src/mm/MmParser';
+import { ProvableStatement } from '../../yamma/server/src/mm/ProvableStatement';
 import { Verifier } from '../../yamma/server/src/mm/Verifier';
 
 export type ProofNode = {
@@ -12,10 +13,17 @@ export type ProofNode = {
 
 /** a normal proof is the reverse Polish notation (postfix) form of a tree: replay it with a stack */
 export const buildProofTree = (
-    proofLabels: string[],
     mmParser: MmParser,
-    block: BlockStatement,
+    theorem: ProvableStatement,
 ): ProofNode => {
+    const label = theorem.Label;
+    const block = theorem.ParentBlock;
+    const proofLabels = theorem.Proof;
+
+    if (!(block instanceof BlockStatement)) {
+        throw new Error(`${label} $p parent block is not a block`);
+    }
+
     const stack: ProofNode[] = [];
     for (const label of proofLabels) {
         const statement = Verifier.getProofStatement(

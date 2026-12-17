@@ -1,4 +1,3 @@
-import { BlockStatement } from '../../yamma/server/src/mm/BlockStatement';
 import { MmParser } from '../../yamma/server/src/mm/MmParser';
 import { ProvableStatement } from '../../yamma/server/src/mm/ProvableStatement';
 import { MmpCompressedProofStatementFromPackedProof } from '../../yamma/server/src/mmp/proofCompression/MmpCompressedProofStatementFromPackedProof';
@@ -44,21 +43,13 @@ export const compressProof = (mmParser: MmParser, label: string): string => {
         throw new Error(`${label} $p statement theorem.frame undefined`);
     }
 
-    if (!(theorem.ParentBlock instanceof BlockStatement)) {
-        throw new Error(`${label} $p parent block is not a block`);
-    }
-
     const mandatoryHyps: string[] = [
         ...theorem.frame.fHyps.map((hyp) => hyp.Label),
         ...theorem.frame.eHyps.map((hyp) => hyp.Label),
     ];
 
     // rebuild the proof tree
-    const root = buildProofTree(
-        theorem.Proof,
-        mmParser,
-        theorem.ParentBlock,
-    );
+    const root = buildProofTree(mmParser, theorem);
 
     // walk the tree, using back-references for repeated subproofs
     const steps = emitSteps(root);
@@ -109,7 +100,7 @@ export const compressProof = (mmParser: MmParser, label: string): string => {
     const tokens = theorem.Content.map((token) => token.value);
     const equalsIndex: number = tokens.indexOf('$=');
     const header: string = tokens.slice(0, equalsIndex + 1).join(' ');
-    
+
     return [
         [label, '$p', header].join(' '),
         ['  (', ...parenthesizedLabels, ')', letters, '$.'].join(' '),
