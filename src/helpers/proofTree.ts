@@ -1,3 +1,4 @@
+import { CompleteHandler } from 'execute-cmd';
 import { AssertionStatement } from '../../yamma/server/src/mm/AssertionStatement';
 import { BlockStatement } from '../../yamma/server/src/mm/BlockStatement';
 import { MmParser } from '../../yamma/server/src/mm/MmParser';
@@ -15,13 +16,13 @@ export type ProofNode = {
 export const buildProofTree = (
     mmParser: MmParser,
     theorem: ProvableStatement,
+    handlerForIncompleteProof: CompleteHandler
 ): ProofNode => {
-    const label = theorem.Label;
     const block = theorem.ParentBlock;
     const proofLabels = theorem.Proof;
 
     if (!(block instanceof BlockStatement)) {
-        throw new Error(`${label} $p parent block is not a block`);
+        throw new Error(`${theorem.Label} $p parent block is not a block`);
     }
 
     const stack: ProofNode[] = [];
@@ -32,7 +33,11 @@ export const buildProofTree = (
             block,
         );
         if (statement == undefined) {
-            throw new Error(`unknown label ${label}`);
+            if (label === '?') {
+                handlerForIncompleteProof(`${theorem.Label} is incomplete (contains '?')`);
+            } else {
+                throw new Error(`unknown label ${label}`);
+            }
         }
         // an assertion consumes one stack entry per mandatory hypothesis; a hypothesis consumes none
         const arity: number =

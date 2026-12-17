@@ -1,3 +1,4 @@
+import { CompleteHandler, defaultExecuteCmdOptions } from 'execute-cmd';
 import { MmParser } from '../../yamma/server/src/mm/MmParser';
 import { ProvableStatement } from '../../yamma/server/src/mm/ProvableStatement';
 import { getProofHeader } from './getProofHeader';
@@ -18,11 +19,20 @@ import { upperCaseLettersFromNumber } from './upperCaseLettersFromNumber';
  * know its mandatory hypotheses, which depend on where it sits in the database.
  *
  */
-export const compressProof = (mmParser: MmParser, label: string): string => {
+export const compressProof = (
+    mmParser: MmParser,
+    label: string,
+    handlerForIncompleteProof: CompleteHandler = defaultExecuteCmdOptions.error,
+): string => {
     const theorem = mmParser.labelToStatementMap.get(label);
 
     if (!(theorem instanceof ProvableStatement)) {
         throw new Error(`${label} is not a $p statement in the database`);
+    }
+
+    if (theorem.hasCompressedProof) {
+        // Proof is already compressed
+        return theorem.Proof.join(' ');
     }
 
     if (theorem.frame === undefined) {
@@ -35,7 +45,7 @@ export const compressProof = (mmParser: MmParser, label: string): string => {
     ];
 
     // rebuild the proof tree
-    const root = buildProofTree(mmParser, theorem);
+    const root = buildProofTree(mmParser, theorem, handlerForIncompleteProof);
 
     // walk the tree, using back-references for repeated subproofs
     const steps = emitSteps(root);
