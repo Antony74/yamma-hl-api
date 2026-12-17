@@ -24,6 +24,22 @@ export const compressProof = (
     label: string,
     handlerForIncompleteProof: CompleteHandler = defaultExecuteCmdOptions.error,
 ): string => {
+    const { header, labels, proofLetters } = compressProofToComponents(
+        mmParser,
+        label,
+        handlerForIncompleteProof,
+    );
+
+    return [header, ['  (', labels, ')', proofLetters, '$.'].join(' ')].join(
+        '\n',
+    );
+};
+
+const compressProofToComponents = (
+    mmParser: MmParser,
+    label: string,
+    handlerForIncompleteProof: CompleteHandler = defaultExecuteCmdOptions.error,
+): { header: string; labels: string; proofLetters: string } => {
     const theorem = mmParser.labelToStatementMap.get(label);
 
     if (!(theorem instanceof ProvableStatement)) {
@@ -32,7 +48,11 @@ export const compressProof = (
 
     if (theorem.hasCompressedProof) {
         // Proof is already compressed
-        return theorem.Proof.join(' ');
+        return {
+            header: getProofHeader(theorem),
+            labels: theorem.CompressedProofLabels.join(' '),
+            proofLetters: theorem.compressedProofString,
+        };
     }
 
     if (theorem.frame === undefined) {
@@ -59,42 +79,40 @@ export const compressProof = (
     }
 
     // labels inside ( ): every label used, except mandatory hyps, in order of first use
-    const parenthesizedLabels: string[] = [];
+    const labels: string[] = [];
     for (const step of steps) {
         if (
             step.label != undefined &&
             !mandatoryHyps.includes(step.label) &&
-            !parenthesizedLabels.includes(step.label)
+            !labels.includes(step.label)
         ) {
-            parenthesizedLabels.push(step.label);
+            labels.push(step.label);
         }
     }
 
     // turn each step into letters
-    let letters = '';
+    let proofLetters = '';
     for (const step of steps) {
         let num: number;
         if (step.backRefTo != undefined) {
             num =
                 mandatoryHyps.length +
-                parenthesizedLabels.length +
+                labels.length +
                 step.backRefTo.markNumber!;
         } else if (mandatoryHyps.includes(step.label!)) {
             num = mandatoryHyps.indexOf(step.label!) + 1;
         } else {
-            num =
-                mandatoryHyps.length +
-                parenthesizedLabels.indexOf(step.label!) +
-                1;
+            num = mandatoryHyps.length + labels.indexOf(step.label!) + 1;
         }
-        letters += upperCaseLettersFromNumber(num).join('');
+        proofLetters += upperCaseLettersFromNumber(num).join('');
         if (step.isMarked) {
-            letters += 'Z';
+            proofLetters += 'Z';
         }
     }
 
-    return [
-        getProofHeader(theorem),
-        ['  (', ...parenthesizedLabels, ')', letters, '$.'].join(' '),
-    ].join('\n');
+    return {
+        header: getProofHeader(theorem),
+        labels: labels.join(' '),
+        proofLetters,
+    };
 };
