@@ -33,7 +33,7 @@ export const upperCaseLettersFromNumber = (givenNumber: number): string[] =>
  *
  * The steps:
  *   1. split the text into the statement header and the proof labels
- *   2. rebuild the proof tree from the RPN list of labels
+ *   2. rebuild the proof tree from the reverse Polish notation list of labels
  *   3. walk the tree again, replacing each repeated subproof with a back-reference
  *      to its first occurrence, and marking (Z) the steps that get referenced
  *   4. number every step: mandatory hyps, then the labels in ( ), then the marked steps

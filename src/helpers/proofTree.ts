@@ -6,11 +6,11 @@ import { Verifier } from '../../yamma/server/src/mm/Verifier';
 export type ProofNode = {
     label: string;
     children: ProofNode[];
-    /** the RPN text of this whole subproof: two subtrees are the same subproof iff their keys are equal */
+    /** the reverse Polish notation text of this whole subproof: two subtrees are the same subproof iff their keys are equal */
     key: string;
 };
 
-/** a normal proof is the RPN (postfix) form of a tree: replay it with a stack */
+/** a normal proof is the reverse Polish notation (postfix) form of a tree: replay it with a stack */
 export const buildProofTree = (
     proofLabels: string[],
     mmParser: MmParser,
@@ -31,10 +31,13 @@ export const buildProofTree = (
             statement instanceof AssertionStatement
                 ? statement.frame!.fHyps.length + statement.frame!.eHyps.length
                 : 0;
+
         const children: ProofNode[] = stack.splice(stack.length - arity, arity);
+
         const key: string = [...children.map((child) => child.key), label].join(
             ' ',
         );
+
         stack.push({ label, children, key });
     }
     if (stack.length != 1) {
