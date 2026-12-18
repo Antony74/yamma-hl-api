@@ -77,7 +77,7 @@ const compressProofToComponents = (
     const labels: string[] = [];
     for (const step of steps) {
         if (
-            step.type === 'concrete' &&
+            step.type !== 'backref' &&
             !mandatoryHyps.includes(step.label) &&
             !labels.includes(step.label)
         ) {

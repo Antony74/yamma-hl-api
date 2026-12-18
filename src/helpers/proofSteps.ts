@@ -1,19 +1,25 @@
 import { ProofNode } from './proofTree';
 import { upperCaseLettersFromNumber } from './upperCaseLettersFromNumber';
 
-export type ConcreteProofStep = {
-    type: 'concrete';
+export type UnmarkedProofStep = {
+    type: 'unmarked';
     label: string;
-    isMarked: boolean;
+};
+
+export type MarkedProofStep = {
+    type: 'marked';
+    label: string;
     markNumber: number;
 };
 
-export type ProofStep =
-    | {
-          type: 'backref';
-          backRefTo: ConcreteProofStep;
-      }
-    | ConcreteProofStep;
+export type BackrefProofStep = {
+    type: 'backref';
+    backRefTo: MarkedProofStep;
+};
+
+export type ConcreteProofStep = UnmarkedProofStep | MarkedProofStep;
+
+export type ProofStep = ConcreteProofStep | BackrefProofStep;
 
 export const buildProofSteps = (tree: ProofNode) => {
     const steps: ProofStep[] = [];
@@ -26,23 +32,24 @@ export const buildProofSteps = (tree: ProofNode) => {
         const earlier = seen.get(node.key);
         if (earlier !== undefined) {
             // this subproof has already been written out: refer back to it
-            earlier.isMarked = true;
-            steps.push({ type: 'backref', backRefTo: earlier });
+            earlier.type = 'marked';
+            steps.push({
+                type: 'backref',
+                backRefTo: earlier as MarkedProofStep,
+            });
             return;
         }
         for (const child of node.children) {
             buildProofStepsRecursive(child);
         }
 
-        const step: ConcreteProofStep = {
-            type: 'concrete',
+        const step: UnmarkedProofStep = {
+            type: 'unmarked',
             label: node.label,
-            isMarked: false,
-            markNumber: NaN,
         };
 
         steps.push(step);
-        
+
         // a single label (leaf) is never worth a back-reference: we just repeat the label
         if (node.children.length > 0) {
             seen.set(node.key, step);
@@ -54,7 +61,7 @@ export const buildProofSteps = (tree: ProofNode) => {
     // number the steps
     let markCount = 0;
     for (const step of steps) {
-        if (step.type === 'concrete' && step.isMarked) {
+        if (step.type === 'marked') {
             ++markCount;
             step.markNumber = markCount;
         }
@@ -83,7 +90,5 @@ export const getProofLetters = (
 ): string[] => {
     const letters = upperCaseLettersFromNumber(proofNumber);
 
-    return step.type === 'concrete' && step.isMarked
-        ? [...letters, 'Z']
-        : letters;
+    return step.type === 'marked' ? [...letters, 'Z'] : letters;
 };

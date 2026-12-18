@@ -19,17 +19,8 @@ describe(`getProofSteps`, () => {
         const tree = buildProofTree(mmParser, theorem, () => {});
         const steps = buildProofSteps(tree);
 
-        for (const step of steps) {
-            if (step.type === 'concrete') {
-                expect(!!step.markNumber).toEqual(step.isMarked);
-            }
-        }
-
         // isMarked has been checked, now strip it for readability
         (steps as Partial<ProofStep>[]).forEach((step) => {
-            if (step.type === 'concrete') {
-                delete step.isMarked;
-            }
             delete step.type;
         });
 
