@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { parseMm } from '../../src/unifier';
 import { exampleFiles } from '../examples';
-import { buildProofSteps } from '../../src/helpers/proofSteps';
+import { buildProofSteps, ProofStep } from '../../src/helpers/proofSteps';
 import { buildProofTree } from '../../src/helpers/proofTree';
 import { ProvableStatement } from '../../yamma/server/src/mm/ProvableStatement';
 
@@ -24,11 +24,11 @@ describe(`getProofSteps`, () => {
         }
 
         // isMarked has been checked, now strip it for readability
-        const strippedSteps = steps.map(({ label, backRefTo, markNumber }) => {
-            return { label, backRefTo, markNumber };
+        (steps as Partial<ProofStep>[]).forEach((step) => {
+            delete step.isMarked;
         });
 
-        expect(strippedSteps).toEqual([
+        expect(steps).toEqual([
             { label: 'tt' },
             { label: 'tze' },
             { label: 'tpl', markNumber: 1 },
@@ -39,12 +39,12 @@ describe(`getProofSteps`, () => {
             { label: 'weq', markNumber: 3 },
             { label: 'tt' },
             { label: 'a2', markNumber: 4 },
-            { backRefTo: { label: 'weq', isMarked: true, markNumber: 2 } },
-            { backRefTo: { label: 'weq', isMarked: true, markNumber: 2 } },
-            { backRefTo: { label: 'weq', isMarked: true, markNumber: 3 } },
+            { backRefTo: { label: 'weq', markNumber: 2 } },
+            { backRefTo: { label: 'weq', markNumber: 2 } },
+            { backRefTo: { label: 'weq', markNumber: 3 } },
             { label: 'wim' },
-            { backRefTo: { label: 'a2', isMarked: true, markNumber: 4 } },
-            { backRefTo: { label: 'tpl', isMarked: true, markNumber: 1 } },
+            { backRefTo: { label: 'a2', markNumber: 4 } },
+            { backRefTo: { label: 'tpl', markNumber: 1 } },
             { label: 'tt' },
             { label: 'tt' },
             { label: 'a1' },

@@ -1,4 +1,5 @@
 import { ProofNode } from './proofTree';
+import { upperCaseLettersFromNumber } from './upperCaseLettersFromNumber';
 
 export type ProofStep = {
     /** the label, for an ordinary step */
@@ -45,4 +46,29 @@ export const buildProofSteps = (tree: ProofNode) => {
     }
 
     return steps;
+};
+
+export const getProofNumber = (
+    step: ProofStep,
+    mandatoryHyps: string[],
+    labels: string[],
+): number => {
+    if (step.backRefTo != undefined) {
+        return (
+            mandatoryHyps.length + labels.length + step.backRefTo.markNumber!
+        );
+    } else if (mandatoryHyps.includes(step.label!)) {
+        return mandatoryHyps.indexOf(step.label!) + 1;
+    } else {
+        return mandatoryHyps.length + labels.indexOf(step.label!) + 1;
+    }
+};
+
+export const getProofLetters = (
+    step: ProofStep,
+    proofNumber: number,
+): string[] => {
+    const letters = upperCaseLettersFromNumber(proofNumber);
+
+    return step.isMarked ? [...letters, 'Z'] : letters;
 };

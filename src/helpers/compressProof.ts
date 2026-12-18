@@ -2,9 +2,12 @@ import { CompleteHandler, defaultExecuteCmdOptions } from 'execute-cmd';
 import { MmParser } from '../../yamma/server/src/mm/MmParser';
 import { ProvableStatement } from '../../yamma/server/src/mm/ProvableStatement';
 import { getProofHeader } from './getProofHeader';
-import { buildProofSteps } from './proofSteps';
+import { buildProofSteps, getProofLetters, getProofNumber } from './proofSteps';
 import { buildProofTree } from './proofTree';
-import { upperCaseLettersFromNumber } from './upperCaseLettersFromNumber';
+
+const defaultHandlerForIncompleteProof: CompleteHandler = (msg) => {
+    throw new Error(msg);
+};
 
 /**
  * A minimal Metamath proof compressor.
@@ -22,7 +25,7 @@ import { upperCaseLettersFromNumber } from './upperCaseLettersFromNumber';
 export const compressProof = (
     mmParser: MmParser,
     label: string,
-    handlerForIncompleteProof: CompleteHandler = defaultExecuteCmdOptions.error,
+    handlerForIncompleteProof: CompleteHandler = defaultHandlerForIncompleteProof,
 ): string => {
     const { header, labels, proofLetters } = compressProofToComponents(
         mmParser,
@@ -83,24 +86,10 @@ const compressProofToComponents = (
     }
 
     // turn each step into letters
-    let proofLetters = '';
-    for (const step of steps) {
-        let num: number;
-        if (step.backRefTo != undefined) {
-            num =
-                mandatoryHyps.length +
-                labels.length +
-                step.backRefTo.markNumber!;
-        } else if (mandatoryHyps.includes(step.label!)) {
-            num = mandatoryHyps.indexOf(step.label!) + 1;
-        } else {
-            num = mandatoryHyps.length + labels.indexOf(step.label!) + 1;
-        }
-        proofLetters += upperCaseLettersFromNumber(num).join('');
-        if (step.isMarked) {
-            proofLetters += 'Z';
-        }
-    }
+    const proofLetters = steps.flatMap(step => {
+        const num = getProofNumber(step, mandatoryHyps, labels);
+        return getProofLetters(step, num);
+    }).join('');
 
     return {
         header: getProofHeader(theorem),
