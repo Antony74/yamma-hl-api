@@ -17,30 +17,39 @@ describe(`getProofSteps`, () => {
         }
 
         const tree = buildProofTree(mmParser, theorem, () => {});
-        const result = buildProofSteps(tree);
+        const steps = buildProofSteps(tree);
 
-        expect(result).toEqual([
-            { label: 'tt', isMarked: false },
-            { label: 'tze', isMarked: false },
-            { label: 'tpl', isMarked: true },
-            { label: 'tt', isMarked: false },
-            { label: 'weq', isMarked: true },
-            { label: 'tt', isMarked: false },
-            { label: 'tt', isMarked: false },
-            { label: 'weq', isMarked: true },
-            { label: 'tt', isMarked: false },
-            { label: 'a2', isMarked: true },
-            { backRefTo: { label: 'weq', isMarked: true }, isMarked: false },
-            { backRefTo: { label: 'weq', isMarked: true }, isMarked: false },
-            { backRefTo: { label: 'weq', isMarked: true }, isMarked: false },
-            { label: 'wim', isMarked: false },
-            { backRefTo: { label: 'a2', isMarked: true }, isMarked: false },
-            { backRefTo: { label: 'tpl', isMarked: true }, isMarked: false },
-            { label: 'tt', isMarked: false },
-            { label: 'tt', isMarked: false },
-            { label: 'a1', isMarked: false },
-            { label: 'mp', isMarked: false },
-            { label: 'mp', isMarked: false },
+        for (const step of steps) {
+            expect(!!step.markNumber).toEqual(step.isMarked);
+        }
+
+        // isMarked has been checked, now strip it for readability
+        const strippedSteps = steps.map(({ label, backRefTo, markNumber }) => {
+            return { label, backRefTo, markNumber };
+        });
+
+        expect(strippedSteps).toEqual([
+            { label: 'tt' },
+            { label: 'tze' },
+            { label: 'tpl', markNumber: 1 },
+            { label: 'tt' },
+            { label: 'weq', markNumber: 2 },
+            { label: 'tt' },
+            { label: 'tt' },
+            { label: 'weq', markNumber: 3 },
+            { label: 'tt' },
+            { label: 'a2', markNumber: 4 },
+            { backRefTo: { label: 'weq', isMarked: true, markNumber: 2 } },
+            { backRefTo: { label: 'weq', isMarked: true, markNumber: 2 } },
+            { backRefTo: { label: 'weq', isMarked: true, markNumber: 3 } },
+            { label: 'wim' },
+            { backRefTo: { label: 'a2', isMarked: true, markNumber: 4 } },
+            { backRefTo: { label: 'tpl', isMarked: true, markNumber: 1 } },
+            { label: 'tt' },
+            { label: 'tt' },
+            { label: 'a1' },
+            { label: 'mp' },
+            { label: 'mp' },
         ]);
     });
 });

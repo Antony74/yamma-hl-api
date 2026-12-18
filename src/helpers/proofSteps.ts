@@ -14,9 +14,7 @@ export const buildProofSteps = (tree: ProofNode) => {
     const steps: ProofStep[] = [];
     const seen: Map<string, ProofStep> = new Map<string, ProofStep>();
 
-    const buildProofStepsRecursive = (
-        node: ProofNode,
-    ) => {
+    const buildProofStepsRecursive = (node: ProofNode) => {
         const earlier: ProofStep | undefined = seen.get(node.key);
         if (earlier != undefined) {
             // this subproof has already been written out: refer back to it
@@ -36,5 +34,15 @@ export const buildProofSteps = (tree: ProofNode) => {
     };
 
     buildProofStepsRecursive(tree);
+
+    // number the steps
+    let markCount = 0;
+    for (const step of steps) {
+        if (step.isMarked) {
+            ++markCount;
+            step.markNumber = markCount;
+        }
+    }
+
     return steps;
 };

@@ -70,14 +70,6 @@ const compressProofToComponents = (
     // walk the tree, using back-references for repeated subproofs
     const steps = buildProofSteps(root);
 
-    // number the steps
-    let markCount = 0;
-    for (const step of steps) {
-        if (step.isMarked) {
-            step.markNumber = ++markCount;
-        }
-    }
-
     // labels inside ( ): every label used, except mandatory hyps, in order of first use
     const labels: string[] = [];
     for (const step of steps) {
