@@ -5,7 +5,7 @@ export type ConcreteProofStep = {
     type: 'concrete';
     label: string;
     isMarked: boolean;
-    markNumber?: number;
+    markNumber: number;
 };
 
 export type ProofStep =
@@ -33,12 +33,16 @@ export const buildProofSteps = (tree: ProofNode) => {
         for (const child of node.children) {
             buildProofStepsRecursive(child);
         }
-        const step: ProofStep = {
+
+        const step: ConcreteProofStep = {
             type: 'concrete',
             label: node.label,
             isMarked: false,
+            markNumber: NaN,
         };
+
         steps.push(step);
+        
         // a single label (leaf) is never worth a back-reference: we just repeat the label
         if (node.children.length > 0) {
             seen.set(node.key, step);
@@ -65,9 +69,7 @@ export const getProofNumber = (
     labels: string[],
 ): number => {
     if (step.type === 'backref') {
-        return (
-            mandatoryHyps.length + labels.length + step.backRefTo.markNumber!
-        );
+        return mandatoryHyps.length + labels.length + step.backRefTo.markNumber;
     } else if (mandatoryHyps.includes(step.label)) {
         return mandatoryHyps.indexOf(step.label) + 1;
     } else {
