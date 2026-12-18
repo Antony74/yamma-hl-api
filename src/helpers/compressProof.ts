@@ -2,8 +2,14 @@ import { CompleteHandler, defaultExecuteCmdOptions } from 'execute-cmd';
 import { MmParser } from '../../yamma/server/src/mm/MmParser';
 import { ProvableStatement } from '../../yamma/server/src/mm/ProvableStatement';
 import { getProofHeader } from './getProofHeader';
-import { buildProofSteps, getProofLetters, getProofNumber } from './proofSteps';
 import { buildProofTree } from './proofTree';
+
+import {
+    buildProofSteps,
+    getProofLabels,
+    getProofLetters,
+    getProofNumber,
+} from './proofSteps';
 
 const defaultHandlerForIncompleteProof: CompleteHandler = (msg) => {
     throw new Error(msg);
@@ -74,16 +80,7 @@ const compressProofToComponents = (
     const steps = buildProofSteps(root);
 
     // labels inside ( ): every label used, except mandatory hyps, in order of first use
-    const labels: string[] = [];
-    for (const step of steps) {
-        if (
-            step.type !== 'backref' &&
-            !mandatoryHyps.includes(step.label) &&
-            !labels.includes(step.label)
-        ) {
-            labels.push(step.label);
-        }
-    }
+    const labels = getProofLabels(steps, mandatoryHyps);
 
     // turn each step into letters
     const proofLetters = steps

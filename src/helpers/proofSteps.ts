@@ -70,6 +70,21 @@ export const buildProofSteps = (tree: ProofNode) => {
     return steps;
 };
 
+export const getProofLabels = (steps: ProofStep[], mandatoryHyps: string[]) => {
+    const labels: string[] = [];
+    for (const step of steps) {
+        if (
+            step.type !== 'backref' &&
+            !mandatoryHyps.includes(step.label) &&
+            !labels.includes(step.label)
+        ) {
+            labels.push(step.label);
+        }
+    }
+
+    return labels;
+};
+
 export const getProofNumber = (
     step: ProofStep,
     mandatoryHyps: string[],
