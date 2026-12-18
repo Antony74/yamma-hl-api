@@ -20,12 +20,17 @@ describe(`getProofSteps`, () => {
         const steps = buildProofSteps(tree);
 
         for (const step of steps) {
-            expect(!!step.markNumber).toEqual(step.isMarked);
+            if (step.type === 'concrete') {
+                expect(!!step.markNumber).toEqual(step.isMarked);
+            }
         }
 
         // isMarked has been checked, now strip it for readability
         (steps as Partial<ProofStep>[]).forEach((step) => {
-            delete step.isMarked;
+            if (step.type === 'concrete') {
+                delete step.isMarked;
+            }
+            delete step.type;
         });
 
         expect(steps).toEqual([

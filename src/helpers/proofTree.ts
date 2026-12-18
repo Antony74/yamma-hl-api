@@ -32,7 +32,7 @@ export const buildProofTree = (
             mmParser.labelToStatementMap,
             block,
         );
-        if (statement == undefined) {
+        if (statement === undefined) {
             if (label === '?') {
                 handlerForIncompleteProof(`${theorem.Label} is incomplete (contains '?')`);
             } else {
@@ -53,7 +53,7 @@ export const buildProofTree = (
 
         stack.push({ label, children, key });
     }
-    if (stack.length != 1) {
+    if (stack.length !== 1) {
         throw new Error(
             'the proof does not leave exactly one entry on the stack',
         );

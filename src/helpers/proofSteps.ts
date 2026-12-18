@@ -1,32 +1,43 @@
 import { ProofNode } from './proofTree';
 import { upperCaseLettersFromNumber } from './upperCaseLettersFromNumber';
 
-export type ProofStep = {
-    /** the label, for an ordinary step */
-    label?: string;
-    /** the earlier step this one repeats, for a back-reference step */
-    backRefTo?: ProofStep;
-    /** true if some later step refers back to this one (it gets a Z) */
+export type ConcreteProofStep = {
+    type: 'concrete';
+    label: string;
     isMarked: boolean;
     markNumber?: number;
 };
 
+export type ProofStep =
+    | {
+          type: 'backref';
+          backRefTo: ConcreteProofStep;
+      }
+    | ConcreteProofStep;
+
 export const buildProofSteps = (tree: ProofNode) => {
     const steps: ProofStep[] = [];
-    const seen: Map<string, ProofStep> = new Map<string, ProofStep>();
+    const seen: Map<string, ConcreteProofStep> = new Map<
+        string,
+        ConcreteProofStep
+    >();
 
     const buildProofStepsRecursive = (node: ProofNode) => {
-        const earlier: ProofStep | undefined = seen.get(node.key);
-        if (earlier != undefined) {
+        const earlier = seen.get(node.key);
+        if (earlier !== undefined) {
             // this subproof has already been written out: refer back to it
             earlier.isMarked = true;
-            steps.push({ backRefTo: earlier, isMarked: false });
+            steps.push({ type: 'backref', backRefTo: earlier });
             return;
         }
         for (const child of node.children) {
             buildProofStepsRecursive(child);
         }
-        const step: ProofStep = { label: node.label, isMarked: false };
+        const step: ProofStep = {
+            type: 'concrete',
+            label: node.label,
+            isMarked: false,
+        };
         steps.push(step);
         // a single label (leaf) is never worth a back-reference: we just repeat the label
         if (node.children.length > 0) {
@@ -39,7 +50,7 @@ export const buildProofSteps = (tree: ProofNode) => {
     // number the steps
     let markCount = 0;
     for (const step of steps) {
-        if (step.isMarked) {
+        if (step.type === 'concrete' && step.isMarked) {
             ++markCount;
             step.markNumber = markCount;
         }
@@ -53,14 +64,14 @@ export const getProofNumber = (
     mandatoryHyps: string[],
     labels: string[],
 ): number => {
-    if (step.backRefTo != undefined) {
+    if (step.type === 'backref') {
         return (
             mandatoryHyps.length + labels.length + step.backRefTo.markNumber!
         );
-    } else if (mandatoryHyps.includes(step.label!)) {
-        return mandatoryHyps.indexOf(step.label!) + 1;
+    } else if (mandatoryHyps.includes(step.label)) {
+        return mandatoryHyps.indexOf(step.label) + 1;
     } else {
-        return mandatoryHyps.length + labels.indexOf(step.label!) + 1;
+        return mandatoryHyps.length + labels.indexOf(step.label) + 1;
     }
 };
 
@@ -70,5 +81,7 @@ export const getProofLetters = (
 ): string[] => {
     const letters = upperCaseLettersFromNumber(proofNumber);
 
-    return step.isMarked ? [...letters, 'Z'] : letters;
+    return step.type === 'concrete' && step.isMarked
+        ? [...letters, 'Z']
+        : letters;
 };

@@ -10,6 +10,7 @@ export default defineConfig(
     {
         rules: {
             curly: 'error',
+            eqeqeq: 'error',
             'func-style': ['error', 'expression'],
             'prefer-arrow-callback': 'error',
             '@typescript-eslint/no-unused-vars': [
