@@ -86,10 +86,12 @@ const compressProofToComponents = (
     }
 
     // turn each step into letters
-    const proofLetters = steps.flatMap(step => {
-        const num = getProofNumber(step, mandatoryHyps, labels);
-        return getProofLetters(step, num);
-    }).join('');
+    const proofLetters = steps
+        .flatMap((step) => {
+            const num = getProofNumber(step, mandatoryHyps, labels);
+            return getProofLetters(step, num);
+        })
+        .join('');
 
     return {
         header: getProofHeader(theorem),

@@ -16,7 +16,7 @@ export type ProofNode = {
 export const buildProofTree = (
     mmParser: MmParser,
     theorem: ProvableStatement,
-    handlerForIncompleteProof: CompleteHandler
+    handlerForIncompleteProof: CompleteHandler,
 ): ProofNode => {
     const block = theorem.ParentBlock;
     const proofLabels = theorem.Proof;
@@ -34,7 +34,9 @@ export const buildProofTree = (
         );
         if (statement === undefined) {
             if (label === '?') {
-                handlerForIncompleteProof(`${theorem.Label} is incomplete (contains '?')`);
+                handlerForIncompleteProof(
+                    `${theorem.Label} is incomplete (contains '?')`,
+                );
             } else {
                 throw new Error(`unknown label ${label}`);
             }
