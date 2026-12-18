@@ -23,6 +23,18 @@ export default defineConfig(
         },
     },
     {
+        files: ['**/*.ts'],
+        languageOptions: {
+            parserOptions: {
+                projectService: true,
+                tsconfigRootDir: import.meta.dirname,
+            },
+        },
+        rules: {
+            '@typescript-eslint/no-unnecessary-type-assertion': 'error',
+        },
+    },
+    {
         files: ['**/*.js'],
         languageOptions: { globals: globals.node },
         rules: { '@typescript-eslint/no-require-imports': 'off' },

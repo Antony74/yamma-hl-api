@@ -113,6 +113,6 @@
         // "skipDefaultLibCheck": true,                      /* Skip type checking .d.ts files that are included with TypeScript. */
         "skipLibCheck": true /* Skip type checking all .d.ts files. */
     },
-    "include": ["src", "yamma/server/src", "docs.ts"],
+    "include": ["src", "test", "yamma/server/src", "docs.ts"],
     "exclude": ["yamma/server/src/__test__"]
 }
