@@ -14,7 +14,7 @@ describe(`proofTree`, () => {
             throw new Error(`${label} is not a $p statement in the database`);
         }
 
-        const result = buildProofTree(mmParser, theorem);
+        const result = buildProofTree(mmParser, theorem, () => {});
 
         expect(result).toEqual({
             label: 'mp',

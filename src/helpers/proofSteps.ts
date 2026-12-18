@@ -10,11 +10,11 @@ export type ProofStep = {
     markNumber?: number;
 };
 
-export const emitSteps = (tree: ProofNode) => {
+export const buildProofSteps = (tree: ProofNode) => {
     const steps: ProofStep[] = [];
     const seen: Map<string, ProofStep> = new Map<string, ProofStep>();
 
-    const emitStepsRecursive = (
+    const buildProofStepsRecursive = (
         node: ProofNode,
     ) => {
         const earlier: ProofStep | undefined = seen.get(node.key);
@@ -25,7 +25,7 @@ export const emitSteps = (tree: ProofNode) => {
             return;
         }
         for (const child of node.children) {
-            emitStepsRecursive(child);
+            buildProofStepsRecursive(child);
         }
         const step: ProofStep = { label: node.label, isMarked: false };
         steps.push(step);
@@ -35,6 +35,6 @@ export const emitSteps = (tree: ProofNode) => {
         }
     };
 
-    emitStepsRecursive(tree);
+    buildProofStepsRecursive(tree);
     return steps;
 };

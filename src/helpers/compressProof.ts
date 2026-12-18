@@ -2,7 +2,7 @@ import { CompleteHandler, defaultExecuteCmdOptions } from 'execute-cmd';
 import { MmParser } from '../../yamma/server/src/mm/MmParser';
 import { ProvableStatement } from '../../yamma/server/src/mm/ProvableStatement';
 import { getProofHeader } from './getProofHeader';
-import { emitSteps } from './proofSteps';
+import { buildProofSteps } from './proofSteps';
 import { buildProofTree } from './proofTree';
 import { upperCaseLettersFromNumber } from './upperCaseLettersFromNumber';
 
@@ -68,7 +68,7 @@ const compressProofToComponents = (
     const root = buildProofTree(mmParser, theorem, handlerForIncompleteProof);
 
     // walk the tree, using back-references for repeated subproofs
-    const steps = emitSteps(root);
+    const steps = buildProofSteps(root);
 
     // number the steps
     let markCount = 0;
