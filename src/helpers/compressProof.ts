@@ -1,4 +1,4 @@
-import { CompleteHandler, defaultExecuteCmdOptions } from 'execute-cmd';
+import { CompleteHandler } from 'execute-cmd';
 import { MmParser } from '../../yamma/server/src/mm/MmParser';
 import { ProvableStatement } from '../../yamma/server/src/mm/ProvableStatement';
 import { getProofHeader } from './getProofHeader';
@@ -11,9 +11,7 @@ import {
     getProofNumber,
 } from './proofSteps';
 
-const defaultHandlerForIncompleteProof: CompleteHandler = (msg) => {
-    throw new Error(msg);
-};
+type ProofComponents = { header: string; labels: string; proofLetters: string };
 
 /**
  * A minimal Metamath proof compressor.
@@ -31,13 +29,19 @@ const defaultHandlerForIncompleteProof: CompleteHandler = (msg) => {
 export const compressProof = (
     mmParser: MmParser,
     label: string,
-    handlerForIncompleteProof: CompleteHandler = defaultHandlerForIncompleteProof,
-): string => {
-    const { header, labels, proofLetters } = compressProofToComponents(
+    handlerForIncompleteProof: CompleteHandler,
+): string | undefined => {
+    const components = compressProofToComponents(
         mmParser,
         label,
         handlerForIncompleteProof,
     );
+
+    if (components === undefined) {
+        return undefined;
+    }
+
+    const {header, labels, proofLetters} = components;
 
     return [header, ['  (', labels, ')', proofLetters, '$.'].join(' ')].join(
         '\n',
@@ -47,8 +51,8 @@ export const compressProof = (
 const compressProofToComponents = (
     mmParser: MmParser,
     label: string,
-    handlerForIncompleteProof: CompleteHandler = defaultExecuteCmdOptions.error,
-): { header: string; labels: string; proofLetters: string } => {
+    handlerForIncompleteProof: CompleteHandler,
+): ProofComponents | undefined => {
     const theorem = mmParser.labelToStatementMap.get(label);
 
     if (!(theorem instanceof ProvableStatement)) {
@@ -75,6 +79,10 @@ const compressProofToComponents = (
 
     // rebuild the proof tree
     const root = buildProofTree(mmParser, theorem, handlerForIncompleteProof);
+
+    if (root === undefined) {
+        return undefined;
+    }
 
     // walk the tree, using back-references for repeated subproofs
     const steps = buildProofSteps(root);

@@ -3,6 +3,7 @@ import { parseMm } from '../../src/unifier';
 import { exampleFiles } from '../examples';
 import { buildProofTree } from '../../src/helpers/proofTree';
 import { ProvableStatement } from '../../yamma/server/src/mm/ProvableStatement';
+import { MmParser } from '../../yamma/server/src/mm/MmParser';
 
 describe(`proofTree`, () => {
     it(`can compress demo0.mm th1`, () => {
@@ -159,5 +160,15 @@ describe(`proofTree`, () => {
             ],
             key: 'tt tze tpl tt weq tt tt weq tt a2 tt tze tpl tt weq tt tze tpl tt weq tt tt weq wim tt a2 tt tze tpl tt tt a1 mp mp',
         });
+    });
+
+    it(`throws if parent block is not defined`, () => {
+        expect(() =>
+            buildProofTree(
+                {} as MmParser,
+                { Label: 'th1' } as ProvableStatement,
+                () => {},
+            ),
+        ).toThrow(`th1 $p parent block is not a block`);
     });
 });
