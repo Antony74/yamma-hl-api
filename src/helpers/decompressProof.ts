@@ -1,0 +1,103 @@
+import { AssertionStatement } from '../../yamma/server/src/mm/AssertionStatement';
+import { LabeledStatement } from '../../yamma/server/src/mm/LabeledStatement';
+import { MmParser } from '../../yamma/server/src/mm/MmParser';
+import { ProvableStatement } from '../../yamma/server/src/mm/ProvableStatement';
+import { ZIStatement, ZRStatement } from '../../yamma/server/src/mm/Statements';
+import { ProofCompressor } from '../../yamma/server/src/mmp/ProofCompressor';
+import { getProofHeader } from './getProofHeader';
+
+/**
+ * A minimal Metamath proof decompressor: the converse of compressProof.
+ *
+ * Input: the label of a $p statement with a compressed proof, e.g.
+ *     th1 $p |- t = t $=
+ *       ( tze tpl weq a2 wim a1 mp ) ABCZADZAADZAEZJJKFLIAAGHH $.
+ * Output: the same statement with a normal (uncompressed) proof, e.g.
+ *     th1 $p |- t = t $=
+ *       tt tze tpl tt weq tt tt weq tt a2 ... mp mp $.
+ *
+ * Yamma decodes the letters into a list of statements, in which a 'Z' is a
+ * ZIStatement (mark the subproof just completed) and a back-reference is a
+ * ZRStatement (repeat a marked subproof). We expand the back-references in
+ * full, which is what a normal proof requires.
+ */
+export const decompressProof = (mmParser: MmParser, label: string): string => {
+    const theorem = mmParser.labelToStatementMap.get(label);
+
+    if (!(theorem instanceof ProvableStatement)) {
+        throw new Error(`${label} is not a $p statement in the database`);
+    }
+
+    if (!theorem.hasCompressedProof) {
+        // Proof is already decompressed
+        return formatProof(getProofHeader(theorem), theorem.Proof);
+    }
+
+    if (theorem.frame === undefined) {
+        throw new Error(`${label} $p statement theorem.frame undefined`);
+    }
+
+    // Diagnostic comes from vscode-languageserver, which is yamma's dependency rather than ours
+    const diagnostics: ConstructorParameters<typeof ProofCompressor>[0] = [];
+    const proofCompressor = new ProofCompressor(diagnostics);
+    const statements = proofCompressor.DecompressProof(
+        theorem,
+        mmParser.labelToStatementMap,
+    );
+
+    if (proofCompressor.failed) {
+        const messages = diagnostics.map((d) => d.message).join('; ');
+        throw new Error(
+            `the proof of ${label} cannot be decompressed${messages ? `: ${messages}` : ''}`,
+        );
+    }
+
+    // replay the proof with a stack, each entry being the labels of a subproof
+    const stack: string[][] = [];
+    const marked: string[][] = [];
+
+    for (const statement of statements) {
+        if (statement instanceof ZIStatement) {
+            marked.push(stack[stack.length - 1]);
+        } else if (statement instanceof ZRStatement) {
+            stack.push(marked[statement.referencedZ]);
+        } else if (statement instanceof LabeledStatement) {
+            // an assertion consumes one stack entry per mandatory hypothesis; a hypothesis consumes none
+            const arity: number =
+                statement instanceof AssertionStatement
+                    ? statement.frame!.fHyps.length +
+                      statement.frame!.eHyps.length
+                    : 0;
+
+            const children = stack.splice(stack.length - arity, arity);
+            stack.push([...children.flat(), statement.Label]);
+        } else {
+            throw new Error(`unexpected statement in the proof of ${label}`);
+        }
+    }
+
+    if (stack.length !== 1) {
+        throw new Error(
+            'the proof does not leave exactly one entry on the stack',
+        );
+    }
+
+    return formatProof(getProofHeader(theorem), stack[0]);
+};
+
+/** wrap the proof labels in the same style as metamath.exe: indented by two, at most 76 columns */
+const formatProof = (header: string, labels: string[]): string => {
+    const lines: string[] = [header];
+    let line = ' ';
+
+    for (const token of [...labels, '$.']) {
+        if (line.length + 1 + token.length > 76) {
+            lines.push(line);
+            line = ' ';
+        }
+        line += ' ' + token;
+    }
+    lines.push(line);
+
+    return lines.join('\n');
+};
