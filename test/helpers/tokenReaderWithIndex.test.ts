@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
-import { MmToken } from '../../../yamma/server/src/grammar/MmLexer';
+import { MmToken } from '../../yamma/server/src/grammar/MmLexer';
 
 import {
     logToken,
     TokenReaderWithIndex,
-} from '../../../src/helpers/truncate/tokenReaderWithIndex';
+} from '../../src/helpers/tokenReaderWithIndex';
 
 const tokenize = (tokens: string) => {
     const mmTokens: MmToken[] = [];

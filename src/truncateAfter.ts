@@ -3,7 +3,7 @@ import {
     AssertionParsedArgs,
 } from '../yamma/server/src/mm/MmParser';
 
-import { getParserAndTokenReader } from './helpers/truncate/getParserAndTokenReader';
+import { getParserAndTokenReader } from './helpers/getParserAndTokenReader';
 import { UnifierConfig } from './unifierDefinitions';
 
 /**
