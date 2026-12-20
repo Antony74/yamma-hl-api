@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { parseMm } from '../../src/unifier';
-import { exampleFiles } from '../examples';
-import { buildProofTree } from '../../src/helpers/proofTree';
-import { ProvableStatement } from '../../yamma/server/src/mm/ProvableStatement';
-import { MmParser } from '../../yamma/server/src/mm/MmParser';
+import { parseMm } from '../../../src/unifier';
+import { exampleFiles } from '../../examples';
+import { buildProofTree } from '../../../src/helpers/compress/proofTree';
+import { ProvableStatement } from '../../../yamma/server/src/mm/ProvableStatement';
+import { MmParser } from '../../../yamma/server/src/mm/MmParser';
 
 describe(`proofTree`, () => {
     it(`can compress demo0.mm th1`, () => {

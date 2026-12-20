@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { parseMm } from '../../src/unifier';
-import { exampleFiles } from '../examples';
-import { decompressProof } from '../../src/helpers/decompressProof';
-import { ProvableStatement } from '../../src';
+import { parseMm } from '../../../src/unifier';
+import { exampleFiles } from '../../examples';
+import { decompressProof } from '../../../src/helpers/decompress/decompressProof';
+import { ProvableStatement } from '../../../src';
 
 const normalProof = [
     'th1 $p |- t = t $=',

@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
-import { parseMm } from '../../src/unifier';
-import { exampleFiles } from '../examples';
-import { compressProof } from '../../src/helpers/compressProof';
-import { ProvableStatement } from '../../src';
+import { parseMm } from '../../../src/unifier';
+import { exampleFiles } from '../../examples';
+import { compressProof } from '../../../src/helpers/compress/compressProof';
+import { ProvableStatement } from '../../../src';
 
 const compressedProof = [
     'th1 $p |- t = t $=',

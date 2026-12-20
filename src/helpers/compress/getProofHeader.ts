@@ -1,4 +1,4 @@
-import { ProvableStatement } from '../../yamma/server/src/mm/ProvableStatement';
+import { ProvableStatement } from '../../../yamma/server/src/mm/ProvableStatement';
 
 export const getProofHeader = (theorem: ProvableStatement) => {
     const tokens = theorem.Content.map((token) => token.value);

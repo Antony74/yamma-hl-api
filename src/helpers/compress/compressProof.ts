@@ -1,6 +1,6 @@
 import { CompleteHandler } from 'execute-cmd';
-import { MmParser } from '../../yamma/server/src/mm/MmParser';
-import { ProvableStatement } from '../../yamma/server/src/mm/ProvableStatement';
+import { MmParser } from '../../../yamma/server/src/mm/MmParser';
+import { ProvableStatement } from '../../../yamma/server/src/mm/ProvableStatement';
 import { getProofHeader } from './getProofHeader';
 import { buildProofTree } from './proofTree';
 
