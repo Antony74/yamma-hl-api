@@ -5,7 +5,7 @@ import { exampleFiles } from './examples';
 import { compressProof } from '../src/helpers/compressOrDecompress/compress/compressProof';
 import { decompressProof } from '../src/helpers/compressOrDecompress/decompress/decompressProof';
 
-describe.skip('compressOrDecompressProofs', () => {
+describe('compressOrDecompressProofs', () => {
     it(`can compress a proof`, () => {
         const result = compressOrDecompressProofs(
             compressProof,

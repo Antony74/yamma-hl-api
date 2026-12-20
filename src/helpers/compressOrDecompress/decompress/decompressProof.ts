@@ -48,7 +48,7 @@ export const formatNormalProof = (
 ) => {
     return [
         ' '.repeat(indent) + header,
-        formatLabels([...labels, '$.'], indent, maxLineLength),
+        ...formatLabels([...labels, '$.'], indent + 2, maxLineLength),
     ].join('\n');
 };
 

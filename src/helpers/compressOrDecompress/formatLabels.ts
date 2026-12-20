@@ -4,23 +4,19 @@ export const formatLabels = (
     maxLineLength: number,
 ): string[] => {
     const lines: string[] = [];
-    let line: string[] = [];
 
-    const indentString = ' '.repeat(indent + 1);
-
-    const addLine = () => {
-        lines.push([indentString, ...line].join(' '));
-    };
+    const indentString = ' '.repeat(indent - 1);
+    let line = indentString;
 
     for (const token of labels) {
         if (line.length + 1 + token.length > maxLineLength) {
-            addLine();
-            line = [];
+            lines.push(line);
+            line = indentString;
         }
-        line.push(token);
+        line += ' ' + token;
     }
 
-    addLine();
+    lines.push(line);
 
     return lines;
 };

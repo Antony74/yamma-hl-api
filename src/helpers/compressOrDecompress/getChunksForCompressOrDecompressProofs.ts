@@ -27,7 +27,7 @@ export const getChunksForCompressOrDecompressProofs = (
                 ? proofsToReplace[index + 1].start
                 : mmData.length;
 
-        const indent = start - mmData.lastIndexOf('\n', start) + 1;
+        const indent = start - mmData.lastIndexOf('\n', start) - 1;
 
         const result = fn(
             mmParser,

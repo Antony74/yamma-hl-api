@@ -59,7 +59,7 @@ export const formatCompressedProof = (
 ) => {
     const lines: string[] = [
         ' '.repeat(indent) + header,
-        ...formatLabels(['(', labels, ')'], indent, maxLineLength),
+        ...formatLabels(['(', labels, ')'], indent + 2, maxLineLength),
     ];
 
     const take = (amount: number) => {
