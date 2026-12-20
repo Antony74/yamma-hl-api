@@ -7,7 +7,7 @@ import {
     ZRStatement,
 } from '../../../yamma/server/src/mm/Statements';
 import { ProofCompressor } from '../../../yamma/server/src/mmp/ProofCompressor';
-import { getProofHeader } from '../compress/getProofHeader';
+import { getProofHeader } from '../getProofHeader';
 
 type NormalProofComponents = { header: string; labels: string[] };
 
