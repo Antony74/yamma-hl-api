@@ -1,9 +1,9 @@
 import { CompleteHandler } from 'execute-cmd';
-import { AssertionStatement } from '../../../yamma/server/src/mm/AssertionStatement';
-import { BlockStatement } from '../../../yamma/server/src/mm/BlockStatement';
-import { MmParser } from '../../../yamma/server/src/mm/MmParser';
-import { ProvableStatement } from '../../../yamma/server/src/mm/ProvableStatement';
-import { Verifier } from '../../../yamma/server/src/mm/Verifier';
+import { AssertionStatement } from '../../../../yamma/server/src/mm/AssertionStatement';
+import { BlockStatement } from '../../../../yamma/server/src/mm/BlockStatement';
+import { MmParser } from '../../../../yamma/server/src/mm/MmParser';
+import { ProvableStatement } from '../../../../yamma/server/src/mm/ProvableStatement';
+import { Verifier } from '../../../../yamma/server/src/mm/Verifier';
 
 export type ProofNode = {
     label: string;

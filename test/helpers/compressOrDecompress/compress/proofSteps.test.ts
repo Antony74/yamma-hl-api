@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { parseMm } from '../../../src/unifier';
-import { exampleFiles } from '../../examples';
+import { parseMm } from '../../../../src/unifier';
+import { exampleFiles } from '../../../examples';
 import {
     buildProofSteps,
     ProofStep,
-} from '../../../src/helpers/compress/proofSteps';
-import { buildProofTree } from '../../../src/helpers/compress/proofTree';
-import { ProvableStatement } from '../../../yamma/server/src/mm/ProvableStatement';
+} from '../../../../src/helpers/compressOrDecompress/compress/proofSteps';
+import { buildProofTree } from '../../../../src/helpers/compressOrDecompress/compress/proofTree';
+import { ProvableStatement } from '../../../../yamma/server/src/mm/ProvableStatement';
 
 describe(`getProofSteps`, () => {
     it(`can get proof steps for demo0.mm th1`, () => {

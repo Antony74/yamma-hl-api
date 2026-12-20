@@ -1,4 +1,4 @@
-import { Unifier } from '../unifierDefinitions';
+import { Unifier } from '../../unifierDefinitions';
 import { ProofToReplace } from './parseForCompressOrDecompressProofs';
 
 export const getChunksForCompressOrDecompressProofs = (

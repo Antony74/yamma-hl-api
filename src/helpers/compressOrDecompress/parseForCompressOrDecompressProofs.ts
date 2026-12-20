@@ -2,9 +2,9 @@ import {
     MmParser,
     MmParserEvents,
     AssertionParsedArgs,
-} from '../../yamma/server/src/mm/MmParser';
+} from '../../../yamma/server/src/mm/MmParser';
 
-import { TokenReaderWithIndex } from './tokenReaderWithIndex';
+import { TokenReaderWithIndex } from '../tokenReaderWithIndex';
 
 export type ProofToReplace = { label: string; start: number; end: number };
 

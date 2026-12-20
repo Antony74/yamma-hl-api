@@ -3,8 +3,8 @@ import { getParserAndTokenReader } from './helpers/getParserAndTokenReader';
 import { applyDefaultsToConfig } from './helpers/config';
 import { ProofMode } from '../yamma/server/src/mm/ConfigurationManager';
 import { createUnifier } from './unifier';
-import { getChunksForCompressOrDecompressProofs } from './helpers/getChunksForCompressOrDecompressProofs';
-import { parseForCompressOrDecompressProofs } from './helpers/parseForCompressOrDecompressProofs';
+import { getChunksForCompressOrDecompressProofs } from './helpers/compressOrDecompress/getChunksForCompressOrDecompressProofs';
+import { parseForCompressOrDecompressProofs } from './helpers/compressOrDecompress/parseForCompressOrDecompressProofs';
 
 export const compressOrDecompressProofs = (
     command: 'compress' | 'decompress',

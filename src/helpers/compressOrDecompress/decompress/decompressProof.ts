@@ -1,13 +1,13 @@
-import { AssertionStatement } from '../../../yamma/server/src/mm/AssertionStatement';
-import { LabeledStatement } from '../../../yamma/server/src/mm/LabeledStatement';
-import { MmParser } from '../../../yamma/server/src/mm/MmParser';
-import { ProvableStatement } from '../../../yamma/server/src/mm/ProvableStatement';
+import { AssertionStatement } from '../../../../yamma/server/src/mm/AssertionStatement';
+import { LabeledStatement } from '../../../../yamma/server/src/mm/LabeledStatement';
+import { MmParser } from '../../../../yamma/server/src/mm/MmParser';
+import { ProvableStatement } from '../../../../yamma/server/src/mm/ProvableStatement';
 import {
     ZIStatement,
     ZRStatement,
-} from '../../../yamma/server/src/mm/Statements';
-import { ProofCompressor } from '../../../yamma/server/src/mmp/ProofCompressor';
-import { getProofHeader } from '../getProofHeader';
+} from '../../../../yamma/server/src/mm/Statements';
+import { ProofCompressor } from '../../../../yamma/server/src/mmp/ProofCompressor';
+import { getProofHeader } from '../../getProofHeader';
 
 type NormalProofComponents = { header: string; labels: string[] };
 

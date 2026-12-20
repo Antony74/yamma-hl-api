@@ -1,4 +1,4 @@
-import { MmpCompressedProofStatementFromPackedProof } from '../../../yamma/server/src/mmp/proofCompression/MmpCompressedProofStatementFromPackedProof';
+import { MmpCompressedProofStatementFromPackedProof } from '../../../../yamma/server/src/mmp/proofCompression/MmpCompressedProofStatementFromPackedProof';
 
 /**
  * Expose yamma's protected number-to-letters encoding. It is called on the
