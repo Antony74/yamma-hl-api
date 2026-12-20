@@ -10,6 +10,7 @@ import {
     getProofLetters,
     getProofNumber,
 } from './proofSteps';
+import { CompressOrDecompressFunction } from '../compressOrDecompressFunction';
 
 type CompressedProofComponents = {
     header: string;
@@ -30,7 +31,7 @@ type CompressedProofComponents = {
  * know its mandatory hypotheses, which depend on where it sits in the database.
  *
  */
-export const compressProof = (
+export const compressProof: CompressOrDecompressFunction = (
     mmParser: MmParser,
     label: string,
     handlerForIncompleteProof: CompleteHandler,

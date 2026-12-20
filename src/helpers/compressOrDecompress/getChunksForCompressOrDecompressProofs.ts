@@ -1,8 +1,9 @@
 import { Unifier } from '../../unifierDefinitions';
+import { CompressOrDecompressFunction } from './compressOrDecompressFunction';
 import { ProofToReplace } from './parseForCompressOrDecompressProofs';
 
 export const getChunksForCompressOrDecompressProofs = (
-    command: 'compress' | 'decompress',
+    fn: CompressOrDecompressFunction,
     mmData: string,
     proofsToReplace: ProofToReplace[],
     unifier: Unifier,
