@@ -17,7 +17,7 @@ describe(`getProofSteps`, () => {
         }
 
         const tree = buildProofTree(mmParser, theorem, () => {});
-        const steps = buildProofSteps(tree);
+        const steps = buildProofSteps(tree!);
 
         // isMarked has been checked, now strip it for readability
         (steps as Partial<ProofStep>[]).forEach((step) => {

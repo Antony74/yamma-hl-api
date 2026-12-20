@@ -6,6 +6,8 @@ import { ZIStatement, ZRStatement } from '../../yamma/server/src/mm/Statements';
 import { ProofCompressor } from '../../yamma/server/src/mmp/ProofCompressor';
 import { getProofHeader } from './getProofHeader';
 
+type NormalProofComponents = { header: string; labels: string[] };
+
 /**
  * A minimal Metamath proof decompressor: the converse of compressProof.
  *
@@ -22,6 +24,15 @@ import { getProofHeader } from './getProofHeader';
  * full, which is what a normal proof requires.
  */
 export const decompressProof = (mmParser: MmParser, label: string): string => {
+    const { header, labels } = decompressProofToComponents(mmParser, label);
+
+    return [header, [' ', ...labels, '$.'].join(' ')].join('\n');
+};
+
+export const decompressProofToComponents = (
+    mmParser: MmParser,
+    label: string,
+): NormalProofComponents => {
     const theorem = mmParser.labelToStatementMap.get(label);
 
     if (!(theorem instanceof ProvableStatement)) {
@@ -30,7 +41,7 @@ export const decompressProof = (mmParser: MmParser, label: string): string => {
 
     if (!theorem.hasCompressedProof) {
         // Proof is already decompressed
-        return formatProof(getProofHeader(theorem), theorem.Proof);
+        return { header: getProofHeader(theorem), labels: theorem.Proof };
     }
 
     if (theorem.frame === undefined) {
@@ -82,22 +93,5 @@ export const decompressProof = (mmParser: MmParser, label: string): string => {
         );
     }
 
-    return formatProof(getProofHeader(theorem), stack[0]);
-};
-
-/** wrap the proof labels in the same style as metamath.exe: indented by two, at most 76 columns */
-const formatProof = (header: string, labels: string[]): string => {
-    const lines: string[] = [header];
-    let line = ' ';
-
-    for (const token of [...labels, '$.']) {
-        if (line.length + 1 + token.length > 76) {
-            lines.push(line);
-            line = ' ';
-        }
-        line += ' ' + token;
-    }
-    lines.push(line);
-
-    return lines.join('\n');
+    return { header: getProofHeader(theorem), labels: stack[0] };
 };

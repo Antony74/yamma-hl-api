@@ -11,7 +11,11 @@ import {
     getProofNumber,
 } from './proofSteps';
 
-type ProofComponents = { header: string; labels: string; proofLetters: string };
+type CompressedProofComponents = {
+    header: string;
+    labels: string;
+    proofLetters: string;
+};
 
 /**
  * A minimal Metamath proof compressor.
@@ -41,18 +45,18 @@ export const compressProof = (
         return undefined;
     }
 
-    const {header, labels, proofLetters} = components;
+    const { header, labels, proofLetters } = components;
 
     return [header, ['  (', labels, ')', proofLetters, '$.'].join(' ')].join(
         '\n',
     );
 };
 
-const compressProofToComponents = (
+export const compressProofToComponents = (
     mmParser: MmParser,
     label: string,
     handlerForIncompleteProof: CompleteHandler,
-): ProofComponents | undefined => {
+): CompressedProofComponents | undefined => {
     const theorem = mmParser.labelToStatementMap.get(label);
 
     if (!(theorem instanceof ProvableStatement)) {
