@@ -11,6 +11,7 @@ import {
     getProofNumber,
 } from './proofSteps';
 import { CompressOrDecompressFunction } from '../compressOrDecompressFunction';
+import { formatLabels } from '../formatLabels';
 
 type CompressedProofComponents = {
     header: string;
@@ -34,6 +35,8 @@ type CompressedProofComponents = {
 export const compressProof: CompressOrDecompressFunction = (
     mmParser: MmParser,
     label: string,
+    indent: number,
+    maxLineLength: number,
     handlerForIncompleteProof: CompleteHandler,
 ): string | undefined => {
     const components = compressProofToComponents(
@@ -46,11 +49,47 @@ export const compressProof: CompressOrDecompressFunction = (
         return undefined;
     }
 
-    const { header, labels, proofLetters } = components;
+    return formatCompressedProof(components, indent, maxLineLength);
+};
 
-    return [header, ['  (', labels, ')', proofLetters, '$.'].join(' ')].join(
-        '\n',
-    );
+export const formatCompressedProof = (
+    { header, labels, proofLetters }: CompressedProofComponents,
+    indent: number,
+    maxLineLength: number,
+) => {
+    const lines: string[] = [
+        ' '.repeat(indent) + header,
+        ...formatLabels(['(', labels, ')'], indent, maxLineLength),
+    ];
+
+    const take = (amount: number) => {
+        const result = proofLetters.substring(0, amount);
+        proofLetters = proofLetters.substring(amount);
+        return result;
+    };
+
+    const lastLineLength = lines[lines.length - 1].length;
+
+    if (lastLineLength <= maxLineLength - 1) {
+        lines[lines.length - 1] += ' ' + take(maxLineLength - lastLineLength);
+    }
+
+    const indentString = ' '.repeat(indent + 2);
+
+    while (proofLetters.length) {
+        lines.push(
+            indentString +
+                take(Math.max(maxLineLength - indentString.length, 5)),
+        );
+    }
+
+    if (lines[lines.length - 1].length > maxLineLength - 3) {
+        lines.push('');
+    }
+
+    lines[lines.length - 1] += ' $.';
+
+    return lines.join('\n');
 };
 
 export const compressProofToComponents = (

@@ -8,6 +8,8 @@ import {
 } from '../../../../yamma/server/src/mm/Statements';
 import { ProofCompressor } from '../../../../yamma/server/src/mmp/ProofCompressor';
 import { getProofHeader } from '../../getProofHeader';
+import { CompressOrDecompressFunction } from '../compressOrDecompressFunction';
+import { formatLabels } from '../formatLabels';
 
 type NormalProofComponents = { header: string; labels: string[] };
 
@@ -26,10 +28,28 @@ type NormalProofComponents = { header: string; labels: string[] };
  * ZRStatement (repeat a marked subproof). We expand the back-references in
  * full, which is what a normal proof requires.
  */
-export const decompressProof = (mmParser: MmParser, label: string): string => {
-    const { header, labels } = decompressProofToComponents(mmParser, label);
+export const decompressProof = (
+    mmParser: MmParser,
+    label: string,
+    indent: number,
+    maxLineLength: number,
+): string => {
+    const components = decompressProofToComponents(mmParser, label);
 
-    return [header, [' ', ...labels, '$.'].join(' ')].join('\n');
+    return formatNormalProof(components, indent, maxLineLength);
+};
+
+decompressProof satisfies CompressOrDecompressFunction;
+
+export const formatNormalProof = (
+    { header, labels }: NormalProofComponents,
+    indent: number,
+    maxLineLength: number,
+) => {
+    return [
+        ' '.repeat(indent) + header,
+        formatLabels([...labels, '$.'], indent, maxLineLength),
+    ].join('\n');
 };
 
 export const decompressProofToComponents = (

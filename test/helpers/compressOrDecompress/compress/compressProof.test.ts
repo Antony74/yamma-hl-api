@@ -9,16 +9,30 @@ const compressedProof = [
     '  ( tze tpl weq a2 wim a1 mp ) ABCZADZAADZAEZJJKFLIAAGHH $.',
 ].join('\n');
 
+const maxLineLength = 76;
+
 describe(`compressProof`, () => {
     it(`can compress demo0.mm th1`, () => {
         const mmParser = parseMm(exampleFiles['example.mm']);
-        const result = compressProof(mmParser, 'th1', () => {});
+        const result = compressProof(
+            mmParser,
+            'th1',
+            0,
+            maxLineLength,
+            () => {},
+        );
         expect(result).toEqual(compressedProof);
     });
 
     it(`sensibly handles a proof that is already compressed`, () => {
         const mmParser = parseMm(exampleFiles['example-compressed.mm']);
-        const result = compressProof(mmParser, 'th1', () => {});
+        const result = compressProof(
+            mmParser,
+            'th1',
+            0,
+            maxLineLength,
+            () => {},
+        );
         expect(result).toEqual(compressedProof);
     });
 
@@ -32,7 +46,13 @@ describe(`compressProof`, () => {
                 'th1 $p |- t = t $= ? $.',
         );
 
-        const result = compressProof(mmParser, 'th1', handler);
+        const result = compressProof(
+            mmParser,
+            'th1',
+            0,
+            maxLineLength,
+            handler,
+        );
         expect(result).toEqual(undefined);
         expect(handler).toHaveBeenCalledWith(
             `th1 is incomplete (contains '?')`,
@@ -41,9 +61,9 @@ describe(`compressProof`, () => {
 
     it(`throws if it can't find the proof`, () => {
         const mmParser = parseMm(exampleFiles['example.mm']);
-        expect(() => compressProof(mmParser, 'thz', () => {})).toThrow(
-            'thz is not a $p statement in the database',
-        );
+        expect(() =>
+            compressProof(mmParser, 'thz', 0, maxLineLength, () => {}),
+        ).toThrow('thz is not a $p statement in the database');
     });
 
     it(`throws if the theorem's frame is undefined`, () => {
@@ -56,8 +76,8 @@ describe(`compressProof`, () => {
 
         theorem.frame = undefined;
 
-        expect(() => compressProof(mmParser, label, () => {})).toThrow(
-            'th1 $p statement theorem.frame undefined',
-        );
+        expect(() =>
+            compressProof(mmParser, label, 0, maxLineLength, () => {}),
+        ).toThrow('th1 $p statement theorem.frame undefined');
     });
 });

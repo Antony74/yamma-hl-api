@@ -30,6 +30,7 @@ export const defaultConfig: UnifierConfigComplete = {
                 lspSemantictokenType: 'keyword',
             },
         ],
+        maxLineLength: 76,
     },
     mm: {
         maxNumberOfProblems: 100,

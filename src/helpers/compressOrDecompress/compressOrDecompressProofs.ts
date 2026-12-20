@@ -1,7 +1,6 @@
 import { UnifierConfig } from '../../unifierDefinitions';
 import { getParserAndTokenReader } from '../getParserAndTokenReader';
 import { applyDefaultsToConfig } from '../config';
-import { createUnifier } from '../../unifier';
 import { getChunksForCompressOrDecompressProofs } from './getChunksForCompressOrDecompressProofs';
 import { parseForCompressOrDecompressProofs } from './parseForCompressOrDecompressProofs';
 import { CompressOrDecompressFunction } from './compressOrDecompressFunction';
@@ -27,13 +26,11 @@ export const compressOrDecompressProofs = (
         all,
     );
 
-    const unifier = createUnifier(mmParser, completeConfig);
-
     const chunks = getChunksForCompressOrDecompressProofs(
         fn,
+        mmParser,
         mmData,
         proofsToReplace,
-        unifier,
         completeConfig,
     );
 

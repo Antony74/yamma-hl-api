@@ -84,6 +84,7 @@ export type MmpUnifierConfig = Omit<
 export type UnifierConfigCommon = {
     proofMode: ProofMode;
     variableKindsConfig: VariableKindConfig[];
+    maxLineLength: number;
 };
 
 /**

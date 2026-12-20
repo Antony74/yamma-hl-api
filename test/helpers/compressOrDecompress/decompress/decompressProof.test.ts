@@ -9,24 +9,26 @@ const normalProof = [
     '  tt tze tpl tt weq tt tt weq tt a2 tt tze tpl tt weq tt tze tpl tt weq tt tt weq wim tt a2 tt tze tpl tt tt a1 mp mp $.',
 ].join('\n');
 
+const maxLineLength = 76;
+
 describe(`decompressProof`, () => {
     it(`can decompress th1`, () => {
         const mmParser = parseMm(exampleFiles['example-compressed.mm']);
-        const result = decompressProof(mmParser, 'th1');
+        const result = decompressProof(mmParser, 'th1', 0, maxLineLength);
         expect(result).toEqual(normalProof);
     });
 
     it(`sensibly handles a proof that is already decompressed`, () => {
         const mmParser = parseMm(exampleFiles['example.mm']);
-        const result = decompressProof(mmParser, 'th1');
+        const result = decompressProof(mmParser, 'th1', 0, maxLineLength);
         expect(result).toEqual(normalProof);
     });
 
     it(`throws if it can't find the proof`, () => {
         const mmParser = parseMm(exampleFiles['example-compressed.mm']);
-        expect(() => decompressProof(mmParser, 'thz')).toThrow(
-            'thz is not a $p statement in the database',
-        );
+        expect(() =>
+            decompressProof(mmParser, 'thz', 0, maxLineLength),
+        ).toThrow('thz is not a $p statement in the database');
     });
 
     it(`throws if the theorem's frame is undefined`, () => {
@@ -35,9 +37,9 @@ describe(`decompressProof`, () => {
             'th1',
         ) as ProvableStatement;
         theorem.frame = undefined;
-        expect(() => decompressProof(mmParser, 'th1')).toThrow(
-            'th1 $p statement theorem.frame undefined',
-        );
+        expect(() =>
+            decompressProof(mmParser, 'th1', 0, maxLineLength),
+        ).toThrow('th1 $p statement theorem.frame undefined');
     });
 
     it(`throws if the compressed proof is corrupt`, () => {
@@ -46,8 +48,8 @@ describe(`decompressProof`, () => {
             exampleFiles['example-compressed.mm'].slice(0, index) +
                 'th1 $p |- t = t $= ( tze ) ABCZYZ $.',
         );
-        expect(() => decompressProof(mmParser, 'th1')).toThrow(
-            'the proof of th1 cannot be decompressed',
-        );
+        expect(() =>
+            decompressProof(mmParser, 'th1', 0, maxLineLength),
+        ).toThrow('the proof of th1 cannot be decompressed');
     });
 });

@@ -35,6 +35,7 @@ export const unifierConfigCommonSchema = z
     .object({
         proofMode: z.enum(ProofMode),
         variableKindsConfig: z.array(variableKindConfigSchema),
+        maxLineLength: z.number().int().nonnegative(),
     })
     .strict() satisfies z.ZodType<UnifierConfigCommon>;
 

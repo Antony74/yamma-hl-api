@@ -1,12 +1,13 @@
-import { Unifier, UnifierConfigComplete } from '../../unifierDefinitions';
+import { UnifierConfigComplete } from '../../unifierDefinitions';
+import { MmParser } from '../../universal';
 import { CompressOrDecompressFunction } from './compressOrDecompressFunction';
 import { ProofToReplace } from './parseForCompressOrDecompressProofs';
 
 export const getChunksForCompressOrDecompressProofs = (
     fn: CompressOrDecompressFunction,
+    mmParser: MmParser,
     mmData: string,
     proofsToReplace: ProofToReplace[],
-    unifier: Unifier, // Deprecate
     config: UnifierConfigComplete,
 ): string[] => {
     const chunks: string[] = [];
@@ -26,36 +27,21 @@ export const getChunksForCompressOrDecompressProofs = (
                 ? proofsToReplace[index + 1].start
                 : mmData.length;
 
-        const result = unifier.get(label);
+        const indent = start - mmData.lastIndexOf('\n', start) + 1;
 
-        const mmpProof = result.mmpUnifier.uProof;
-        const textForFormula = mmpProof?.lastMmpProofStep?.textForFormula;
-        let proofStatement = mmpProof?.proofStatement?.toText().trim();
+        const result = fn(
+            mmParser,
+            label,
+            indent,
+            config.common.maxLineLength,
+            (msg) => {
+                throw new Error(msg);
+            },
+        );
 
-        if (
-            mmpProof &&
-            mmpProof.isProofComplete &&
-            textForFormula &&
-            proofStatement
-        ) {
+        if (result) {
             config.mm.progressCallback({ kind: 'compression', label });
-
-            const proofDefinition = `${label} $p ${textForFormula}`;
-
-            const indent = start - mmData.lastIndexOf('\n', start) + 1;
-
-            if (proofStatement.startsWith('$= ')) {
-                proofStatement = '$=\n' + proofStatement.slice(3).trim();
-            }
-
-            proofStatement = proofStatement
-                .split('\n')
-                .map((s) => s.trim())
-                .join('\n' + ' '.repeat(indent));
-
-            chunks.push(proofDefinition);
-            chunks.push(' ');
-            chunks.push(proofStatement);
+            chunks.push(result);
         } else {
             chunks.push(mmData.substring(start, end));
         }
