@@ -6,7 +6,6 @@ import { MmParser } from '../yamma/server/src/mm/MmParser';
 import { MmpParser } from '../yamma/server/src/mmp/MmpParser';
 import { MmpUnifier, MmpUnifierArgs } from '../yamma/server/src/mmp/MmpUnifier';
 import { ProgressCallback } from '../yamma/server/src/parseNodesCreatorThread/ParseNodesCreator';
-export { ProgressCallback };
 
 /**
  * Final text produced by a proof unification run together with the underlying unifier instance.
@@ -50,12 +49,14 @@ export type CreateMmParser = (
     ...params: ConstructorParameters<typeof MmParser>
 ) => MmParser;
 
-type CompressionCallback = {
+export type CompressionProgress = {
     kind: 'compression';
     label: string;
 };
 
-export type ApiProgressCallback = ProgressCallback | CompressionCallback;
+export type ApiProgressCallback = (
+    message: Parameters<ProgressCallback>[0] | CompressionProgress,
+) => void;
 
 /**
  * Configuration used when creating a Metamath parser.

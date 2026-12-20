@@ -9,6 +9,7 @@ import {
 } from './helpers/config';
 
 import {
+    ApiProgressCallback,
     CreateUnifier,
     ParseMm,
     ParseMmp,
@@ -16,8 +17,6 @@ import {
     UnifierConfig,
     UnifierResult,
 } from './unifierDefinitions';
-
-import { ProgressCallback } from '../yamma/server/src/parseNodesCreatorThread/ParseNodesCreator';
 
 /**
  * Creates a proof unifier for the supplied Metamath database.
@@ -38,7 +37,7 @@ export const createUnifier: CreateUnifier = (
     const deepParse = async () => {
         let count = 1;
 
-        const progressCallback: ProgressCallback = (message) => {
+        const progressCallback: ApiProgressCallback = (message) => {
             if (message.kind === 'progress') {
                 count = message.count;
             }

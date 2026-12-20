@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createUnifier, parseMm, parseMmp } from '../src/unifier';
 import { exampleFiles } from './examples';
 import { whitespaceTolerantIsEqual } from './whitespaceTolerantIsEqual';
-import { ProgressCallback } from '../yamma/server/src/parseNodesCreatorThread/ParseNodesCreator';
+import { ApiProgressCallback } from '../src/unifierDefinitions';
 
 describe(`yamma-unifier`, () => {
     it(`can unify`, async () => {
@@ -12,7 +12,7 @@ describe(`yamma-unifier`, () => {
     });
 
     it(`can unify twice (with only one deepParse)`, async () => {
-        const messages: Parameters<ProgressCallback>[] = [];
+        const messages: Parameters<ApiProgressCallback>[] = [];
         const unifier = createUnifier(exampleFiles['example.mm'], {
             mm: {
                 progressCallback: (message) => {
