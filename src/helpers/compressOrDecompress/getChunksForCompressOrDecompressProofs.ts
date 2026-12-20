@@ -1,4 +1,4 @@
-import { Unifier } from '../../unifierDefinitions';
+import { Unifier, UnifierConfigComplete } from '../../unifierDefinitions';
 import { CompressOrDecompressFunction } from './compressOrDecompressFunction';
 import { ProofToReplace } from './parseForCompressOrDecompressProofs';
 
@@ -6,8 +6,8 @@ export const getChunksForCompressOrDecompressProofs = (
     fn: CompressOrDecompressFunction,
     mmData: string,
     proofsToReplace: ProofToReplace[],
-    unifier: Unifier,
-    actionCallback: (label: string) => void = () => {},
+    unifier: Unifier, // Deprecate
+    config: UnifierConfigComplete,
 ): string[] => {
     const chunks: string[] = [];
 
@@ -38,7 +38,7 @@ export const getChunksForCompressOrDecompressProofs = (
             textForFormula &&
             proofStatement
         ) {
-            actionCallback(label);
+            config.mm.progressCallback({ kind: 'compression', label });
 
             const proofDefinition = `${label} $p ${textForFormula}`;
 

@@ -1,5 +1,5 @@
-import { CompleteHandler } from "execute-cmd";
-import { MmParser } from "../../../yamma/server/src/mm/MmParser";
+import { CompleteHandler } from 'execute-cmd';
+import { MmParser } from '../../../yamma/server/src/mm/MmParser';
 
 export type CompressOrDecompressFunction = (
     mmParser: MmParser,
