@@ -50,12 +50,19 @@ export type CreateMmParser = (
     ...params: ConstructorParameters<typeof MmParser>
 ) => MmParser;
 
+type CompressionCallback = {
+    kind: 'compression';
+    label: string;
+};
+
+export type ApiProgressCallback = ProgressCallback | CompressionCallback;
+
 /**
  * Configuration used when creating a Metamath parser.
  */
 export type MmConfig = Omit<
     IExtensionSettings & {
-        progressCallback: ProgressCallback;
+        progressCallback: ApiProgressCallback;
         singleThread: boolean;
         createMmParser: CreateMmParser;
     },
