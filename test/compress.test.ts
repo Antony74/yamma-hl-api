@@ -14,6 +14,16 @@ describe('compress', () => {
         expect(result).toEqual(exampleFiles['example-compressed1.mm']);
     });
 
+    it(`can compress more than one proof`, () => {
+        const result = compress(
+            exampleFiles['example.mm'],
+            [],
+            true,
+        );
+
+        expect(result).toEqual(exampleFiles['example-compressed.mm']);
+    });
+
     it(`throws if it can't find proof`, () => {
         expect(() =>
             compress(

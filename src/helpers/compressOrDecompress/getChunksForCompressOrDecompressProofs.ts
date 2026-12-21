@@ -29,14 +29,9 @@ export const getChunksForCompressOrDecompressProofs = (
 
         const indent = start - mmData.lastIndexOf('\n', start) - 1;
 
-        const result = fn(
-            mmParser,
-            label,
-            indent,
-            config.compress,
-        );
+        const result = fn(mmParser, label, indent, config.compress);
 
-        if (result) {
+          if (result) {
             config.mm.progressCallback({ kind: 'compression', label });
             chunks.push(result);
         } else {
