@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import {
+    CompressConfig,
     MmConfig,
     MmpUnifierConfig,
     UnifierConfig,
@@ -64,6 +65,16 @@ export const mmConfigSchema = z
     })
     .strict() satisfies z.ZodType<MmConfig>;
 
+export const compressConfigSchema = z
+    .object({
+        maxLineLength: z.number().int().nonnegative(),
+        handlerForIncompleteProof: z.function({
+            input: z.tuple([z.any()]),
+            output: z.void(),
+        }),
+    })
+    .strict() satisfies z.ZodType<CompressConfig>;
+
 /**
  * Zod schema that validates {@link MmpUnifierConfig}: configuration used by
  * the proof unifier.
@@ -91,6 +102,7 @@ export const mmpUnifierSchema = z
 export const unifierConfigSchema = z
     .object({
         common: unifierConfigCommonSchema.partial().optional(),
+        compress: compressConfigSchema.partial().optional(),
         mm: mmConfigSchema.partial().optional(),
         unifier: mmpUnifierSchema.partial().optional(),
     })

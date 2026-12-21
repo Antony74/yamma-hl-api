@@ -12,6 +12,7 @@ import {
 } from './proofSteps';
 import { CompressOrDecompressFunction } from '../compressOrDecompressFunction';
 import { formatLabels } from '../formatLabels';
+import { CompressCompleteConfig } from '../../../unifierDefinitions';
 
 type CompressedProofComponents = {
     header: string;
@@ -36,8 +37,7 @@ export const compressProof: CompressOrDecompressFunction = (
     mmParser: MmParser,
     label: string,
     indent: number,
-    maxLineLength: number,
-    handlerForIncompleteProof: CompleteHandler,
+    { maxLineLength, handlerForIncompleteProof }: CompressCompleteConfig,
 ): string | undefined => {
     const components = compressProofToComponents(
         mmParser,

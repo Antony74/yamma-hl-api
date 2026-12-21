@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { parseMm } from '../../../../src/unifier';
 import { exampleFiles } from '../../../examples';
 import { decompressProof } from '../../../../src/helpers/compressOrDecompress/decompress/decompressProof';
-import { ProvableStatement } from '../../../../src';
+import { defaultConfig, ProvableStatement } from '../../../../src';
 
 const normalProof = [
     'th1 $p |- t = t $=',
@@ -10,25 +10,33 @@ const normalProof = [
     '  tt weq wim tt a2 tt tze tpl tt tt a1 mp mp $.',
 ].join('\n');
 
-const maxLineLength = 76;
-
 describe(`decompressProof`, () => {
     it(`can decompress th1`, () => {
         const mmParser = parseMm(exampleFiles['example-compressed.mm']);
-        const result = decompressProof(mmParser, 'th1', 0, maxLineLength);
+        const result = decompressProof(
+            mmParser,
+            'th1',
+            0,
+            defaultConfig.compress,
+        );
         expect(result).toEqual(normalProof);
     });
 
     it(`sensibly handles a proof that is already decompressed`, () => {
         const mmParser = parseMm(exampleFiles['example.mm']);
-        const result = decompressProof(mmParser, 'th1', 0, maxLineLength);
+        const result = decompressProof(
+            mmParser,
+            'th1',
+            0,
+            defaultConfig.compress,
+        );
         expect(result).toEqual(normalProof);
     });
 
     it(`throws if it can't find the proof`, () => {
         const mmParser = parseMm(exampleFiles['example-compressed.mm']);
         expect(() =>
-            decompressProof(mmParser, 'thz', 0, maxLineLength),
+            decompressProof(mmParser, 'thz', 0, defaultConfig.compress),
         ).toThrow('thz is not a $p statement in the database');
     });
 
@@ -39,7 +47,7 @@ describe(`decompressProof`, () => {
         ) as ProvableStatement;
         theorem.frame = undefined;
         expect(() =>
-            decompressProof(mmParser, 'th1', 0, maxLineLength),
+            decompressProof(mmParser, 'th1', 0, defaultConfig.compress),
         ).toThrow('th1 $p statement theorem.frame undefined');
     });
 
@@ -50,7 +58,7 @@ describe(`decompressProof`, () => {
                 'th1 $p |- t = t $= ( tze ) ABCZYZ $.',
         );
         expect(() =>
-            decompressProof(mmParser, 'th1', 0, maxLineLength),
+            decompressProof(mmParser, 'th1', 0, defaultConfig.compress),
         ).toThrow('the proof of th1 cannot be decompressed');
     });
 });

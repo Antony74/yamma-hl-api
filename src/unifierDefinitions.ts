@@ -1,3 +1,4 @@
+import { CompleteHandler, Handler } from 'execute-cmd';
 import {
     IExtensionSettings,
     ProofMode,
@@ -84,7 +85,16 @@ export type MmpUnifierConfig = Omit<
 export type UnifierConfigCommon = {
     proofMode: ProofMode;
     variableKindsConfig: VariableKindConfig[];
+};
+
+export type CompressConfig = {
     maxLineLength: number;
+    handlerForIncompleteProof: Handler;
+};
+
+export type CompressCompleteConfig = {
+    maxLineLength: number;
+    handlerForIncompleteProof: CompleteHandler;
 };
 
 /**
@@ -92,6 +102,7 @@ export type UnifierConfigCommon = {
  */
 export type UnifierConfigComplete = {
     common: UnifierConfigCommon;
+    compress: CompressCompleteConfig;
     mm: MmConfig;
     unifier: MmpUnifierConfig;
 };
@@ -101,6 +112,7 @@ export type UnifierConfigComplete = {
  */
 export type UnifierConfig = {
     common?: Partial<UnifierConfigCommon>;
+    compress?: Partial<CompressConfig>;
     mm?: Partial<MmConfig>;
     unifier?: Partial<MmpUnifierConfig>;
 };

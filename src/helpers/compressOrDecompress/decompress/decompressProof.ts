@@ -7,6 +7,7 @@ import {
     ZRStatement,
 } from '../../../../yamma/server/src/mm/Statements';
 import { ProofCompressor } from '../../../../yamma/server/src/mmp/ProofCompressor';
+import { CompressCompleteConfig } from '../../../unifierDefinitions';
 import { getProofHeader } from '../../getProofHeader';
 import { CompressOrDecompressFunction } from '../compressOrDecompressFunction';
 import { formatLabels } from '../formatLabels';
@@ -32,7 +33,7 @@ export const decompressProof = (
     mmParser: MmParser,
     label: string,
     indent: number,
-    maxLineLength: number,
+    { maxLineLength }: CompressCompleteConfig,
 ): string => {
     const components = decompressProofToComponents(mmParser, label);
 

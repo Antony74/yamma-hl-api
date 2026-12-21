@@ -7,6 +7,7 @@ import {
 
 import { UnifierConfig, UnifierConfigComplete } from '../unifierDefinitions';
 import { defaultConfig } from '../defaultConfig';
+import { mapHandler } from 'execute-cmd/dist/src/handlers';
 
 export const applyDefaultsToConfig = (
     config?: UnifierConfig,
@@ -14,6 +15,16 @@ export const applyDefaultsToConfig = (
     return config
         ? {
               common: { ...defaultConfig.common, ...config.common },
+              compress: {
+                  maxLineLength:
+                      config.compress?.maxLineLength ??
+                      defaultConfig.compress.maxLineLength,
+                  handlerForIncompleteProof: mapHandler(
+                      config.compress?.handlerForIncompleteProof,
+                      defaultConfig.compress.handlerForIncompleteProof,
+                      console.warn,
+                  ),
+              },
               mm: { ...defaultConfig.mm, ...config.mm },
               unifier: { ...defaultConfig.unifier, ...config.unifier },
           }

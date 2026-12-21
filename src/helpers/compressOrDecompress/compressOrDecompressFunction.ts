@@ -1,10 +1,9 @@
-import { CompleteHandler } from 'execute-cmd';
 import { MmParser } from '../../../yamma/server/src/mm/MmParser';
+import { CompressCompleteConfig } from '../../unifierDefinitions';
 
 export type CompressOrDecompressFunction = (
     mmParser: MmParser,
     label: string,
     indent: number,
-    maxLineLength: number,
-    handlerForIncompleteProof: CompleteHandler,
+    compressConfig: CompressCompleteConfig,
 ) => string | undefined;

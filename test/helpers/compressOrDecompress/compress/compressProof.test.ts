@@ -2,14 +2,12 @@ import { describe, expect, it, vi } from 'vitest';
 import { parseMm } from '../../../../src/unifier';
 import { exampleFiles } from '../../../examples';
 import { compressProof } from '../../../../src/helpers/compressOrDecompress/compress/compressProof';
-import { ProvableStatement } from '../../../../src';
+import { defaultConfig, ProvableStatement } from '../../../../src';
 
 const compressedProof = [
     'th1 $p |- t = t $=',
     '  ( tze tpl weq a2 wim a1 mp ) ABCZADZAADZAEZJJKFLIAAGHH $.',
 ].join('\n');
-
-const maxLineLength = 76;
 
 describe(`compressProof`, () => {
     it(`can compress demo0.mm th1`, () => {
@@ -18,8 +16,7 @@ describe(`compressProof`, () => {
             mmParser,
             'th1',
             0,
-            maxLineLength,
-            () => {},
+            defaultConfig.compress,
         );
         expect(result).toEqual(compressedProof);
     });
@@ -30,8 +27,7 @@ describe(`compressProof`, () => {
             mmParser,
             'th1',
             0,
-            maxLineLength,
-            () => {},
+            defaultConfig.compress,
         );
         expect(result).toEqual(compressedProof);
     });
@@ -46,13 +42,10 @@ describe(`compressProof`, () => {
                 'th1 $p |- t = t $= ? $.',
         );
 
-        const result = compressProof(
-            mmParser,
-            'th1',
-            0,
-            maxLineLength,
-            handler,
-        );
+        const result = compressProof(mmParser, 'th1', 0, {
+            ...defaultConfig.compress,
+            handlerForIncompleteProof: handler,
+        });
         expect(result).toEqual(undefined);
         expect(handler).toHaveBeenCalledWith(
             `th1 is incomplete (contains '?')`,
@@ -62,7 +55,7 @@ describe(`compressProof`, () => {
     it(`throws if it can't find the proof`, () => {
         const mmParser = parseMm(exampleFiles['example.mm']);
         expect(() =>
-            compressProof(mmParser, 'thz', 0, maxLineLength, () => {}),
+            compressProof(mmParser, 'thz', 0, defaultConfig.compress),
         ).toThrow('thz is not a $p statement in the database');
     });
 
@@ -77,7 +70,7 @@ describe(`compressProof`, () => {
         theorem.frame = undefined;
 
         expect(() =>
-            compressProof(mmParser, label, 0, maxLineLength, () => {}),
+            compressProof(mmParser, label, 0, defaultConfig.compress),
         ).toThrow('th1 $p statement theorem.frame undefined');
     });
 });

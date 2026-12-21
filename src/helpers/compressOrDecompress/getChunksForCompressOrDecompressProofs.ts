@@ -33,10 +33,7 @@ export const getChunksForCompressOrDecompressProofs = (
             mmParser,
             label,
             indent,
-            config.common.maxLineLength,
-            (msg) => {
-                throw new Error(msg);
-            },
+            config.compress,
         );
 
         if (result) {
