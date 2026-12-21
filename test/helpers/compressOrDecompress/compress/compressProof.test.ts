@@ -35,12 +35,9 @@ describe(`compressProof`, () => {
     it(`calls the handler and returns undefined if the proof is incomplete`, () => {
         const handler = vi.fn();
 
-        const index = exampleFiles['example.mm'].indexOf('th1');
 
         const mmParser = parseMm(
-            exampleFiles['example.mm'].slice(0, index) +
-                'th1 $p |- t = t $= ? $.',
-        );
+            exampleFiles['example-incomplete.mm']);
 
         const result = compressProof(mmParser, 'th1', 0, {
             ...defaultConfig.compress,

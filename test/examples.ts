@@ -34,6 +34,8 @@ const th1Compressed = [
     `  ( tze tpl weq a2 wim a1 mp ) ABCZADZAADZAEZJJKFLIAAGHH $.`,
 ];
 
+const th1Incomplete = ['th1 $p |- t = t $=', '  ? $.'];
+
 const th2Normal = [
     'th2 $p |- t = t $=',
     '  tt tze tpl tt weq tt tt weq tt a2 tt tze tpl tt weq tt tze tpl tt weq tt',
@@ -59,6 +61,8 @@ export const exampleFiles = {
         ...th1Compressed,
         ...th2Normal,
     ].join('\n'),
+
+    'example-incomplete.mm': [...exampleMM, ...th1Incomplete].join('\n'),
 
     'example-truncated.mm': [...exampleMM, ...th1Normal, ``].join('\n'),
 
