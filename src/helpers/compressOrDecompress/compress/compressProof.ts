@@ -16,7 +16,7 @@ import { CompressCompleteConfig } from '../../../unifierDefinitions';
 
 type CompressedProofComponents = {
     header: string;
-    labels: string;
+    labels: string[];
     proofLetters: string;
 };
 
@@ -59,7 +59,7 @@ export const formatCompressedProof = (
 ) => {
     const lines: string[] = [
         ' '.repeat(indent) + header,
-        ...formatLabels(['(', labels, ')'], indent + 2, maxLineLength),
+        ...formatLabels(['(', ...labels, ')'], indent + 2, maxLineLength),
     ];
 
     const take = (amount: number) => {
@@ -71,7 +71,7 @@ export const formatCompressedProof = (
     const lastLineLength = lines[lines.length - 1].length;
 
     if (lastLineLength <= maxLineLength - 1) {
-        lines[lines.length - 1] += ' ' + take(maxLineLength - lastLineLength);
+        lines[lines.length - 1] += ' ' + take(maxLineLength - lastLineLength - 1);
     }
 
     const indentString = ' '.repeat(indent + 2);
@@ -107,7 +107,7 @@ export const compressProofToComponents = (
         // Proof is already compressed
         return {
             header: getProofHeader(theorem),
-            labels: theorem.CompressedProofLabels.join(' '),
+            labels: theorem.CompressedProofLabels,
             proofLetters: theorem.compressedProofString,
         };
     }
@@ -144,7 +144,7 @@ export const compressProofToComponents = (
 
     return {
         header: getProofHeader(theorem),
-        labels: labels.join(' '),
+        labels: labels,
         proofLetters,
     };
 };

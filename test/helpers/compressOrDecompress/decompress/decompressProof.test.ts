@@ -6,8 +6,8 @@ import { defaultConfig, ProvableStatement } from '../../../../src';
 
 const normalProof = [
     'th1 $p |- t = t $=',
-    '  tt tze tpl tt weq tt tt weq tt a2 tt tze tpl tt weq tt tze tpl tt weq tt',
-    '  tt weq wim tt a2 tt tze tpl tt tt a1 mp mp $.',
+    '  tt tze tpl tt weq tt tt weq tt a2 tt tze tpl tt weq tt tze tpl tt weq tt tt',
+    '  weq wim tt a2 tt tze tpl tt tt a1 mp mp $.',
 ].join('\n');
 
 describe(`decompressProof`, () => {

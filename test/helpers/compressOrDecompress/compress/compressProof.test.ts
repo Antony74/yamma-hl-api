@@ -1,8 +1,12 @@
 import { describe, expect, it, vi } from 'vitest';
 import { parseMm } from '../../../../src/unifier';
 import { exampleFiles } from '../../../examples';
-import { compressProof } from '../../../../src/helpers/compressOrDecompress/compress/compressProof';
 import { defaultConfig, ProvableStatement } from '../../../../src';
+
+import {
+    compressProof,
+    formatCompressedProof,
+} from '../../../../src/helpers/compressOrDecompress/compress/compressProof';
 
 const compressedProof = [
     'th1 $p |- t = t $=',
@@ -35,9 +39,7 @@ describe(`compressProof`, () => {
     it(`calls the handler and returns undefined if the proof is incomplete`, () => {
         const handler = vi.fn();
 
-
-        const mmParser = parseMm(
-            exampleFiles['example-incomplete.mm']);
+        const mmParser = parseMm(exampleFiles['example-incomplete.mm']);
 
         const result = compressProof(mmParser, 'th1', 0, {
             ...defaultConfig.compress,
@@ -69,5 +71,57 @@ describe(`compressProof`, () => {
         expect(() =>
             compressProof(mmParser, label, 0, defaultConfig.compress),
         ).toThrow('th1 $p statement theorem.frame undefined');
+    });
+});
+
+describe(`formatCompressedProof`, () => {
+    it(`splits long proofs over multiple lines`, () => {
+        // cSpell:disable
+        const header = [
+            `suprzub $p |- ( ( A C_ ZZ /\\ E. x e. ZZ A. y e. A y <_ x /\\ B e. A ) ->`,
+            `                    B <_ sup ( A , RR , < ) ) $=`,
+        ].join('\n');
+
+        const labels = [
+            `vz cz wss cv cle wbr wral wrex wcel w3a cr clt csup sseldd syl3anc wn`,
+            `simp1 zssre sstrdi simp3 c0 wne ne0d simp2 suprzcl2 wor ltso wi wa zsupss`,
+            `a1i ssrexv sylc supub mpd nltled`,
+        ];
+
+        const proofLetters = [
+            `CFGZBHZAHZIJBCKAFLZDCMZNZDCOPQZVFCODVF`,
+            `CFOVAVDVEUAZUBUCZVAVDVEUDZRVFCOVGVIVFVACUEUFZVDVGCMVHVFCDVJUGZVAVDVEUHZAB`,
+            `CUISRVFVEVGDPJTVJVFABEOCDPOPUJVFUKUOVFCOGVCVBPJTBCKVBVCPJVBEHPJECLULBOKUM`,
+            `ZACLZVNAOLVIVFVAVKVDVOVHVLVMABECOUNSVNACOUPUQURUSUT`,
+        ];
+        // cSpell:enable
+
+        const result = formatCompressedProof(
+            {
+                header,
+                labels: labels.join(' ').split(' '),
+                proofLetters: proofLetters.join(''),
+            },
+            4,
+            defaultConfig.compress.maxLineLength,
+        );
+
+        const indentSubsequent = (lines: string[]) => {
+            return lines.map((line, index) => {
+                return index ? '      ' + line : line;
+            });
+        };
+
+        expect(result).toEqual(
+            [
+                '    ',
+                header,
+                '\n      ( ',
+                indentSubsequent(labels).join('\n'),
+                ' ) ',
+                indentSubsequent(proofLetters).join('\n'),
+                ' $.',
+            ].join(''),
+        );
     });
 });

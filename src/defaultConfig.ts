@@ -32,7 +32,7 @@ export const defaultConfig: UnifierConfigComplete = {
         ],
     },
     compress: {
-        maxLineLength: 76,
+        maxLineLength: 79,
         handlerForIncompleteProof: (msg) => {
             throw new Error(msg);
         },
