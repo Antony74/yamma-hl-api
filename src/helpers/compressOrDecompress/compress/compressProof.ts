@@ -70,9 +70,7 @@ export const formatCompressedProof = (
 
     const lastLineLength = lines[lines.length - 1].length;
 
-    if (lastLineLength <= maxLineLength - 1) {
-        lines[lines.length - 1] += ' ' + take(maxLineLength - lastLineLength - 1);
-    }
+    lines[lines.length - 1] += ' ' + take(maxLineLength - lastLineLength - 1);
 
     const indentString = ' '.repeat(indent + 2);
 
@@ -83,13 +81,9 @@ export const formatCompressedProof = (
         );
     }
 
-    if (lines[lines.length - 1].length > maxLineLength - 3) {
-        lines.push('');
-    }
+    const qed = formatLabels([lines.pop()!.trim(), '$.'], indent + 2, maxLineLength);
 
-    lines[lines.length - 1] += ' $.';
-
-    return lines.join('\n');
+    return [...lines, ...qed].join('\n');
 };
 
 export const compressProofToComponents = (
