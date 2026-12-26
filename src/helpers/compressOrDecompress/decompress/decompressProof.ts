@@ -166,7 +166,7 @@ export const checkFloatingHyps = (theorem: ProvableStatement, frame: Frame) => {
     if (problems.length) {
         throw new Error(
             [
-                `The proof of ${theorem.Label} cannot be decompressed: `,
+                `The proof of ${theorem.Label} cannot be decompressed:`,
                 ...problems,
             ].join('\n'),
         );

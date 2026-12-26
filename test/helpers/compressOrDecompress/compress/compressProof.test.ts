@@ -83,8 +83,10 @@ describe(`compressProof`, () => {
         );
         expect(result).toEqual(
             [
+                // cSpell:disable
                 'mp2 $p |- ch $=',
                 `  ( wi ax-mp ) BCEABCGDFHH $.`,
+                // cSpell:enable
             ].join('\n'),
         );
     });

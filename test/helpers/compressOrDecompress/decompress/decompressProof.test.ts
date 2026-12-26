@@ -80,12 +80,53 @@ describe(`decompressProof`, () => {
 
     it(`throws if the proof is empty`, () => {
         const index = exampleFiles['example-compressed.mm'].indexOf('th1');
+
         const mmParser = parseMm(
             exampleFiles['example-compressed.mm'].slice(0, index) +
                 'th1 $p |- t = t $= ( ) $.',
         );
+
         expect(() =>
             decompressProof(mmParser, 'th1', 0, defaultConfig.compress),
         ).toThrow('the proof does not leave exactly one entry on the stack');
+    });
+
+    it(`throws is there is an unknown label`, () => {
+        const mmParser = parseMm(
+            [
+                // cSpell:disable
+                '$c -> ( ) |- wff $.',
+                '$v ph $.',
+                '$v ps $.',
+                'wph $f wff ph $.',
+                'wps $f wff ps $.',
+                'wi $a wff ( ph -> ps ) $.',
+                '',
+                '${',
+                '  min $e |- ph $.',
+                '  maj $e |- ( ph -> ps ) $.',
+                '  ax-mp $a |- ps $.',
+                '$}',
+                '',
+                '${',
+                `  mp2.1 $e |- ph $.`,
+                `  mp2.2 $e |- ps $.`,
+                `  mp2.3 $e |- ( ph -> ( ps -> ch ) ) $.`,
+                `  mp2 $p |- ch $=`,
+                `    ( wi ax-mp ) BCEABCGDFHH $.`,
+                '$}',
+                // cSpell:enable
+            ].join('\n'),
+        );
+
+        expect(() =>
+            decompressProof(mmParser, 'mp2', 0, defaultConfig.compress),
+        ).toThrow(
+            [
+                'The proof of mp2 cannot be decompressed:',
+                'Unknown label ch found in mp2',
+                'Unknown label ch found in mp2.3',
+            ].join('\n'),
+        );
     });
 });
