@@ -72,6 +72,22 @@ describe(`compressProof`, () => {
             compressProof(mmParser, label, 0, defaultConfig.compress),
         ).toThrow('th1 $p statement theorem.frame undefined');
     });
+
+    it(`can compress a theorem with floating hypotheses (mp2)`, () => {
+        const mmParser = parseMm(exampleFiles['example-mp2-normal.mm']);
+        const result = compressProof(
+            mmParser,
+            'mp2',
+            0,
+            defaultConfig.compress,
+        );
+        expect(result).toEqual(
+            [
+                'mp2 $p |- ch $=',
+                `  ( wi ax-mp ) BCEABCGDFHH $.`,
+            ].join('\n'),
+        );
+    });
 });
 
 describe(`formatCompressedProof`, () => {

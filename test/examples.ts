@@ -49,7 +49,7 @@ const th2Compressed = [
     `  ( tze tpl weq a2 wim a1 mp ) ABCZADZAADZAEZJJKFLIAAGHH $.`,
 ];
 
-const mp2Compressed = [
+const mp2Preamble = [
     '$c -> ( ) |- wff $.',
     '$v ph $.',
     '$v ps $.',
@@ -65,12 +65,25 @@ const mp2Compressed = [
     '  ax-mp $a |- ps $.',
     '$}',
     '',
+];
+
+const mp2Compressed = [
     '${',
     `  mp2.1 $e |- ph $.`,
     `  mp2.2 $e |- ps $.`,
     `  mp2.3 $e |- ( ph -> ( ps -> ch ) ) $.`,
     `  mp2 $p |- ch $=`,
     `    ( wi ax-mp ) BCEABCGDFHH $.`,
+    '$}',
+];
+
+const mp2Normal = [
+    '${',
+    `  mp2.1 $e |- ph $.`,
+    `  mp2.2 $e |- ps $.`,
+    `  mp2.3 $e |- ( ph -> ( ps -> ch ) ) $.`,
+    '  mp2 $p |- ch $=',
+    '    wps wch mp2.2 wph wps wch wi mp2.1 mp2.3 ax-mp ax-mp $.',
     '$}',
 ];
 
@@ -90,11 +103,9 @@ export const exampleFiles = {
     ].join('\n'),
 
     'example-incomplete.mm': [...exampleMM, ...th1Incomplete].join('\n'),
-
-    'example-mp2-compressed.mm': mp2Compressed.join('\n'),
-
+    'example-mp2-compressed.mm': [...mp2Preamble, ...mp2Compressed].join('\n'),
+    'example-mp2-normal.mm': [...mp2Preamble, ...mp2Normal].join('\n'),
     'example-truncated.mm': [...exampleMM, ...th1Normal, ``].join('\n'),
-
     'example.mm': [...exampleMM, ...th1Normal, ...th2Normal].join('\n'),
 
     'ununified.mmp': [
