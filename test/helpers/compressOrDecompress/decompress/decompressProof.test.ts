@@ -77,4 +77,15 @@ describe(`decompressProof`, () => {
             ].join('\n'),
         );
     });
+
+    it(`throws if the proof is empty`, () => {
+        const index = exampleFiles['example-compressed.mm'].indexOf('th1');
+        const mmParser = parseMm(
+            exampleFiles['example-compressed.mm'].slice(0, index) +
+                'th1 $p |- t = t $= ( ) $.',
+        );
+        expect(() =>
+            decompressProof(mmParser, 'th1', 0, defaultConfig.compress),
+        ).toThrow('the proof does not leave exactly one entry on the stack');
+    });
 });

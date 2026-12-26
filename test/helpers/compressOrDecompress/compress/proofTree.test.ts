@@ -174,7 +174,7 @@ describe(`proofTree`, () => {
         ).toThrow(`th1 $p parent block is not a block`);
     });
 
-    it(`throws if there is no proof`, () => {
+    it(`throws if the proof is empty`, () => {
         expect(() =>
             buildProofTree(
                 {} as MmParser,
