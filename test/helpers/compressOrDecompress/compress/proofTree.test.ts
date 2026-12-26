@@ -4,6 +4,8 @@ import { exampleFiles } from '../../../examples';
 import { buildProofTree } from '../../../../src/helpers/compressOrDecompress/compress/proofTree';
 import { ProvableStatement } from '../../../../yamma/server/src/mm/ProvableStatement';
 import { MmParser } from '../../../../yamma/server/src/mm/MmParser';
+import { defaultConfig } from '../../../../src';
+import { BlockStatement } from '../../../../yamma/server/src/mm/BlockStatement';
 
 describe(`proofTree`, () => {
     it(`can compress demo0.mm th1`, () => {
@@ -170,5 +172,31 @@ describe(`proofTree`, () => {
                 () => {},
             ),
         ).toThrow(`th1 $p parent block is not a block`);
+    });
+
+    it(`throws if there is no proof`, () => {
+        expect(() =>
+            buildProofTree(
+                {} as MmParser,
+                {
+                    ParentBlock: new BlockStatement(),
+                    Proof: [] as ProvableStatement['Proof'],
+                } as ProvableStatement,
+                defaultConfig.compress.handlerForIncompleteProof,
+            ),
+        ).toThrow('the proof does not leave exactly one entry on the stack');
+    });
+
+    it(`throws if label is not defined`, () => {
+        expect(() =>
+            buildProofTree(
+                { labelToStatementMap: new Map() } as MmParser,
+                {
+                    ParentBlock: new BlockStatement(),
+                    Proof: ['uh'] as ProvableStatement['Proof'],
+                } as ProvableStatement,
+                defaultConfig.compress.handlerForIncompleteProof,
+            ),
+        ).toThrow('unknown label uh');
     });
 });
