@@ -1,4 +1,6 @@
 import { AssertionStatement } from '../../../../yamma/server/src/mm/AssertionStatement';
+import type { BlockStatement } from '../../../../yamma/server/src/mm/BlockStatement';
+import type { Frame } from '../../../../yamma/server/src/mm/Frame';
 import { LabeledStatement } from '../../../../yamma/server/src/mm/LabeledStatement';
 import { MmParser } from '../../../../yamma/server/src/mm/MmParser';
 import { ProvableStatement } from '../../../../yamma/server/src/mm/ProvableStatement';
@@ -72,6 +74,8 @@ export const decompressProofToComponents = (
         throw new Error(`${label} $p statement theorem.frame undefined`);
     }
 
+    checkFloatingHyps(theorem, theorem.frame);
+
     // Diagnostic comes from vscode-languageserver, which is yamma's dependency rather than ours
     const diagnostics: ConstructorParameters<typeof ProofCompressor>[0] = [];
     const proofCompressor = new ProofCompressor(diagnostics);
@@ -118,4 +122,51 @@ export const decompressProofToComponents = (
     }
 
     return { header: getProofHeader(theorem), labels: stack[0] };
+};
+
+/**
+ * The letters of a compressed proof number the mandatory hypotheses first ($f then $e),
+ * so if a variable is missing its $f hypothesis every later letter means the wrong thing,
+ * and yamma can only tell us that decompression failed.  Check up front instead: every
+ * symbol in the theorem and its $e hypotheses must be a constant or a variable with a $f.
+ */
+const checkFloatingHyps = (theorem: ProvableStatement, frame: Frame) => {
+    const variablesWithFHyps = new Set(
+        frame.fHyps.map((fHyp) => fHyp.Variable),
+    );
+
+    const isConstant = (symbol: string): boolean => {
+        for (
+            let block: BlockStatement | undefined = theorem.ParentBlock;
+            block !== undefined;
+            block = block.ParentBlock
+        ) {
+            if (block.c.has(symbol)) {
+                return true;
+            }
+        }
+        return false;
+    };
+
+    const problems: string[] = [theorem, ...frame.eHyps].flatMap(
+        (statement) => {
+            const unknowns = [...new Set(statement.formula)].filter(
+                (symbol) =>
+                    !isConstant(symbol) && !variablesWithFHyps.has(symbol),
+            );
+            return unknowns.map(
+                (unknown) =>
+                    `Unknown label ${unknown} found in ${statement.Label}`,
+            );
+        },
+    );
+
+    if (problems.length) {
+        throw new Error(
+            [
+                `The proof of ${theorem.Label} cannot be decompressed: `,
+                ...problems,
+            ].join('\n'),
+        );
+    }
 };
