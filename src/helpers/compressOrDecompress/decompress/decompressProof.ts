@@ -74,8 +74,6 @@ export const decompressProofToComponents = (
         throw new Error(`${label} $p statement theorem.frame undefined`);
     }
 
-    checkFloatingHyps(theorem, theorem.frame);
-
     // Diagnostic comes from vscode-languageserver, which is yamma's dependency rather than ours
     const diagnostics: ConstructorParameters<typeof ProofCompressor>[0] = [];
     const proofCompressor = new ProofCompressor(diagnostics);
@@ -85,6 +83,10 @@ export const decompressProofToComponents = (
     );
 
     if (proofCompressor.failed) {
+        if (diagnostics.length === 0) {
+            checkFloatingHyps(theorem, theorem.frame);
+        }
+
         const messages = diagnostics.map((d) => d.message).join('; ');
         throw new Error(
             `the proof of ${label} cannot be decompressed${messages ? `: ${messages}` : ''}`,
@@ -130,7 +132,7 @@ export const decompressProofToComponents = (
  * and yamma can only tell us that decompression failed.  Check up front instead: every
  * symbol in the theorem and its $e hypotheses must be a constant or a variable with a $f.
  */
-const checkFloatingHyps = (theorem: ProvableStatement, frame: Frame) => {
+export const checkFloatingHyps = (theorem: ProvableStatement, frame: Frame) => {
     const variablesWithFHyps = new Set(
         frame.fHyps.map((fHyp) => fHyp.Variable),
     );
