@@ -1,6 +1,8 @@
 import fsp from 'fs/promises';
 import path from 'path';
 
+// cSpell:disable
+
 const exampleMM = [
     '$c 0 + = -> ( ) term wff |- $.',
     '$v t r s P Q $.',
@@ -47,6 +49,22 @@ const th2Compressed = [
     `  ( tze tpl weq a2 wim a1 mp ) ABCZADZAADZAEZJJKFLIAAGHH $.`,
 ];
 
+const mp2Compressed = [
+    '${',
+    '  min $e |- ph $.',
+    '  maj $e |- ( ph -> ps ) $.',
+    '  ax-mp $a |- ps $.',
+    '$}',
+    '',
+    '${',
+    `  mp2.1 $e |- ph $.`,
+    `  mp2.2 $e |- ps $.`,
+    `  mp2.3 $e |- ( ph -> ( ps -> ch ) ) $.`,
+    `  mp2 $p |- ch $=`,
+    `    ( wi ax-mp ) BCEABCGDFHH $.`,
+    '$}',
+];
+
 export const exampleFiles = {
     'bad1.mm': '$(',
 
@@ -63,6 +81,8 @@ export const exampleFiles = {
     ].join('\n'),
 
     'example-incomplete.mm': [...exampleMM, ...th1Incomplete].join('\n'),
+
+    'example-mp2-compressed.mm': mp2Compressed.join('\n'),
 
     'example-truncated.mm': [...exampleMM, ...th1Normal, ``].join('\n'),
 

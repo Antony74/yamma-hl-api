@@ -61,4 +61,14 @@ describe(`decompressProof`, () => {
             decompressProof(mmParser, 'th1', 0, defaultConfig.compress),
         ).toThrow('the proof of th1 cannot be decompressed');
     });
+
+    it(`can decompress a theorem with floating hypotheses (mp2)`, () => {
+        const mmParser = parseMm(exampleFiles['example-mp2-compressed.mm']);
+        decompressProof(
+            mmParser,
+            'mp2',
+            2,
+            defaultConfig.compress,
+        );
+    });
 });
