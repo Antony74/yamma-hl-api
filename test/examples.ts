@@ -50,6 +50,19 @@ const th2Compressed = [
 ];
 
 const mp2Compressed = [
+    '$c -> $.',
+    '$c ( $.',
+    '$c ) $.',
+    '$c |- $.',
+    '$c wff $.',
+    '$v ph $.',
+    '$v ps $.',
+    '$v ch $.',
+    'wph $f wff ph $.',
+    'wps $f wff ps $.',
+    'wch $f wff ch $.',
+    'wi $a wff ( ph -> ps ) $.',
+    '',
     '${',
     '  min $e |- ph $.',
     '  maj $e |- ( ph -> ps ) $.',
