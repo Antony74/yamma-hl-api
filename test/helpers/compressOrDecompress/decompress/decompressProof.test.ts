@@ -129,4 +129,26 @@ describe(`decompressProof`, () => {
             ].join('\n'),
         );
     });
+
+    it(`throws if DecompressProof reports an error`, () => {
+        const mmParser = parseMm(
+            [
+                // cSpell:disable
+                '${',
+                `  mp2.1 $e |- ph $.`,
+                `  mp2.2 $e |- ps $.`,
+                `  mp2.3 $e |- ( ph -> ( ps -> ch ) ) $.`,
+                `  mp2 $p |- ch $=`,
+                `    ( wi ax-mp ) BCEABCGDFHH $.`,
+                '$}',
+                // cSpell:enable
+            ].join('\n'),
+        );
+
+        expect(() =>
+            decompressProof(mmParser, 'mp2', 0, defaultConfig.compress),
+        ).toThrow(
+            `the proof of mp2 cannot be decompressed: Theorem mp2 : 'ax-mp' is not the label of an assertion or optional hypothesis`,
+        );
+    });
 });
