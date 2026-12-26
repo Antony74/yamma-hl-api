@@ -1,8 +1,17 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { parseMm } from '../../../../src/unifier';
 import { exampleFiles } from '../../../examples';
 import { decompressProof } from '../../../../src/helpers/compressOrDecompress/decompress/decompressProof';
-import { defaultConfig, ProvableStatement } from '../../../../src';
+import { defaultConfig } from '../../../../src';
+import { ProofCompressor } from '../../../../yamma/server/src/mmp/ProofCompressor';
+import { BlockStatement } from '../../../../yamma/server/src/mm/BlockStatement';
+import { MmToken } from '../../../../yamma/server/src/grammar/MmLexer';
+import { MmParser } from '../../../../yamma/server/src/mm/MmParser';
+import { ProvableStatement } from '../../../../yamma/server/src/mm/ProvableStatement';
+import { LabeledStatement } from '../../../../yamma/server/src/mm/LabeledStatement';
+import { Statement } from '../../../../yamma/server/src/mm/Statements';
+import { splitToTokensDefault } from '../../../../yamma/server/src/mm/Utils';
+import { Frame } from '../../../../yamma/server/src/mm/Frame';
 
 const normalProof = [
     'th1 $p |- t = t $=',
@@ -53,10 +62,14 @@ describe(`decompressProof`, () => {
 
     it(`throws if the compressed proof is corrupt`, () => {
         const index = exampleFiles['example-compressed.mm'].indexOf('th1');
+
+        // cSpell:disable
         const mmParser = parseMm(
             exampleFiles['example-compressed.mm'].slice(0, index) +
                 'th1 $p |- t = t $= ( tze ) ABCZYZ $.',
         );
+        // cSpell:enable
+
         expect(() =>
             decompressProof(mmParser, 'th1', 0, defaultConfig.compress),
         ).toThrow('the proof of th1 cannot be decompressed');
@@ -150,5 +163,43 @@ describe(`decompressProof`, () => {
         ).toThrow(
             `the proof of mp2 cannot be decompressed: Theorem mp2 : 'ax-mp' is not the label of an assertion or optional hypothesis`,
         );
+    });
+
+    it(`throws if it encounters a non-statement`, () => {
+        vi.spyOn(
+            ProofCompressor.prototype,
+            'DecompressProof',
+        ).mockImplementation(() => {
+            return ['not a statement' as unknown as Statement];
+        });
+
+        // cSpell:disable
+        const content: MmToken[] = splitToTokensDefault(
+            '|- ch $= ( wi ax-mp ) BCEABCGDFHH XDFE UIERA',
+        );
+        // cSpell:enable
+
+        const theorem = new ProvableStatement(
+            {} as MmToken,
+            content,
+            new BlockStatement(),
+        );
+
+        theorem.frame = new Frame(theorem);
+
+        expect(() =>
+            decompressProof(
+                {
+                    labelToStatementMap: new Map<string, LabeledStatement>([
+                        ['mp2', theorem],
+                    ]),
+                } as MmParser,
+                'mp2',
+                0,
+                defaultConfig.compress,
+            ),
+        ).toThrow(`unexpected statement in the proof of mp2`);
+
+        vi.restoreAllMocks();
     });
 });
