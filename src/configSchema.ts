@@ -36,7 +36,6 @@ export const unifierConfigCommonSchema = z
     .object({
         proofMode: z.enum(ProofMode),
         variableKindsConfig: z.array(variableKindConfigSchema),
-        maxLineLength: z.number().int().nonnegative(),
     })
     .strict() satisfies z.ZodType<UnifierConfigCommon>;
 
@@ -65,6 +64,10 @@ export const mmConfigSchema = z
     })
     .strict() satisfies z.ZodType<MmConfig>;
 
+/**
+ * Zod schema that validates {@link CompressConfig}: configuration used when
+ * compressing and decompressing proofs.
+ */
 export const compressConfigSchema = z
     .object({
         maxLineLength: z.number().int().nonnegative(),
