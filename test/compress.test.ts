@@ -5,21 +5,13 @@ import { compress } from '../src/compress';
 
 describe('compress', () => {
     it(`can compress a proof`, () => {
-        const result = compress(
-            exampleFiles['example.mm'],
-            ['th1'],
-            false,
-        );
+        const result = compress(exampleFiles['example.mm'], ['th1'], false);
 
         expect(result).toEqual(exampleFiles['example-compressed1.mm']);
     });
 
     it(`can compress more than one proof`, () => {
-        const result = compress(
-            exampleFiles['example.mm'],
-            [],
-            true,
-        );
+        const result = compress(exampleFiles['example.mm'], [], true);
 
         expect(result).toEqual(exampleFiles['example-compressed.mm']);
     });

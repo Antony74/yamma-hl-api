@@ -1,21 +1,26 @@
 import path from 'path';
 import fsp from 'fs/promises';
 
-import concatMd from 'concat-md';
 import { executeCmd } from 'execute-cmd';
 
 const order = [
     'createUnifier',
     'Unifier',
+    'compress',
+    'decompress',
     'truncateAfter',
     'truncateBefore',
     'truncateCount',
     'UnifierConfig',
-    'UnifierConfigCommon',
     'UnifierConfigComplete',
+    'defaultConfig',
+    'UnifierConfigCommon',
+    'CompressConfig',
+    'CompressCompleteConfig',
     'UnifierResult',
     'VariableKindConfig',
-    'defaultConfig',
+    'CompressionProgress',
+    'ApiProgressCallback',
     'parseMm',
     'ParseMm',
     'parseMmp',
@@ -28,6 +33,7 @@ const order = [
     'unifierConfigCommonSchema',
     'mmConfigSchema',
     'mmpUnifierSchema',
+    'compressConfigSchema',
     'unifierConfigSchema',
 ];
 
@@ -54,6 +60,57 @@ const removeHeader = async (itemPath: string) => {
     }
 };
 
+// The anchor by which a documentation file can be linked to in the README
+const getAnchor = (relativePath: string) =>
+    relativePath.toLowerCase().replace(/[^\w-]/g, '');
+
+/**
+ * Concatenates the generated markdown files into a single string, moving their
+ * titles down a level and pointing the links between them at anchors
+ */
+const concatDocs = async (
+    dir: string,
+    sorter: (a: string, b: string) => number,
+): Promise<string> => {
+    const filenames = (await fsp.readdir(dir, { recursive: true }))
+        .filter(
+            (filename) =>
+                filename.endsWith('.md') &&
+                path.basename(filename) !== 'README.md' &&
+                filename.split(path.sep)[0] !== 'helpers',
+        )
+        .sort(sorter);
+
+    const sections = filenames.map(async (filename) => {
+        const content = await fsp.readFile(path.join(dir, filename), {
+            encoding: 'utf-8',
+        });
+
+        const body = content
+            .replace(/^#+/gm, '$&#')
+            .replace(/\]\(([^)\s]+)\)/g, (match, link: string) => {
+                if (link.startsWith('http')) {
+                    return match;
+                }
+
+                const [file, hash] = link.split('#');
+                if (hash) {
+                    return `](#${hash})`;
+                }
+
+                const target = path.join(path.dirname(filename), file);
+                // Links to anything omitted from the README are left empty
+                return filenames.includes(target)
+                    ? `](#${getAnchor(target)})`
+                    : ']()';
+            });
+
+        return `\n<a name="${getAnchor(filename)}"></a>\n\n${body}`;
+    });
+
+    return (await Promise.all(sections)).join('\n');
+};
+
 const createReadMe = async () => {
     const names = new Set<string>();
 
@@ -71,16 +128,10 @@ const createReadMe = async () => {
         return index;
     };
 
-    const documentation = await concatMd(path.join(__dirname, 'docs'), {
-        decreaseTitleLevels: true,
-        startTitleLevelAt: 2,
-        ignore: ['**/README.md', 'helpers/**'],
-        sorter: (a, b) => {
-            const aIndex = processItem(a);
-            const bIndex = processItem(b);
-            return aIndex - bIndex;
-        },
-    });
+    const documentation = await concatDocs(
+        path.join(__dirname, 'docs'),
+        (a, b) => processItem(a) - processItem(b),
+    );
 
     const arrNames = Array.from(names);
     console.log(JSON.stringify(arrNames, null, 4));
@@ -107,7 +158,7 @@ const main = async () => {
     // documentation linked to specific lines
     await executeCmd('npx prettier --write .');
 
-    await executeCmd('typedoc');
+    await executeCmd('typedoc', { warn: 'console' });
     await createReadMe();
 
     // The generated documentation should also be prettiered for consistency

@@ -31,7 +31,7 @@ export const getChunksForCompressOrDecompressProofs = (
 
         const result = fn(mmParser, label, indent, config.compress);
 
-          if (result) {
+        if (result) {
             config.mm.progressCallback({ kind: 'compression', label });
             chunks.push(result);
         } else {

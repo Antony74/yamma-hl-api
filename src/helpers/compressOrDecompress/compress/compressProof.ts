@@ -81,7 +81,11 @@ export const formatCompressedProof = (
         );
     }
 
-    const qed = formatLabels([lines.pop()!.trim(), '$.'], indent + 2, maxLineLength);
+    const qed = formatLabels(
+        [lines.pop()!.trim(), '$.'],
+        indent + 2,
+        maxLineLength,
+    );
 
     return [...lines, ...qed].join('\n');
 };
