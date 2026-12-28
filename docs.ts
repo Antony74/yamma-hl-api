@@ -76,8 +76,7 @@ const concatDocs = async (
         .filter(
             (filename) =>
                 filename.endsWith('.md') &&
-                path.basename(filename) !== 'README.md' &&
-                filename.split(path.sep)[0] !== 'helpers',
+                path.basename(filename) !== 'README.md',
         )
         .sort(sorter);
 
