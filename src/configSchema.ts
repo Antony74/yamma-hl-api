@@ -68,10 +68,13 @@ export const mmConfigSchema = z
 export const compressConfigSchema = z
     .object({
         maxLineLength: z.number().int().nonnegative(),
-        handlerForIncompleteProof: z.function({
-            input: z.tuple([z.any()]),
-            output: z.void(),
-        }),
+        handlerForIncompleteProof: z.union([
+            z.enum(['throw', 'console', 'ignore']),
+            z.function({
+                input: z.tuple([z.any()]),
+                output: z.void(),
+            }),
+        ]),
     })
     .strict() satisfies z.ZodType<CompressConfig>;
 

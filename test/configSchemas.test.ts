@@ -31,6 +31,27 @@ describe(`configSchemas`, () => {
         );
     });
 
+    it.each(['throw', 'console', 'ignore', () => {}])(
+        `validates handlerForIncompleteProof %s`,
+        (handlerForIncompleteProof) => {
+            const result = unifierConfigSchema.safeParse({
+                compress: { handlerForIncompleteProof },
+            });
+
+            expect(result.success).toEqual(true);
+        },
+    );
+
+    it(`detects handlerForIncompleteProof not a recognized handler`, () => {
+        const result = unifierConfigSchema.safeParse({
+            compress: { handlerForIncompleteProof: 'explode' },
+        });
+
+        expectZodError(result.error).toContain(
+            'compress.handlerForIncompleteProof',
+        );
+    });
+
     it(`detects a key it does not recognize`, () => {
         const result = unifierConfigSchema.safeParse({ hello: 'world' });
 

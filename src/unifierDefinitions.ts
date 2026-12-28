@@ -50,11 +50,21 @@ export type CreateMmParser = (
     ...params: ConstructorParameters<typeof MmParser>
 ) => MmParser;
 
+/**
+ * Progress message sent each time a proof has been compressed or decompressed.
+ */
 export type CompressionProgress = {
     kind: 'compression';
+    /**
+     * The label of the proof.
+     */
     label: string;
 };
 
+/**
+ * Function type which receives progress and log messages from the parser, and progress messages from
+ * compression and decompression. The `kind` property tells them apart.
+ */
 export type ApiProgressCallback = (
     message: Parameters<ProgressCallback>[0] | CompressionProgress,
 ) => void;
@@ -87,13 +97,34 @@ export type UnifierConfigCommon = {
     variableKindsConfig: VariableKindConfig[];
 };
 
+/**
+ * Configuration used when compressing and decompressing proofs.
+ */
 export type CompressConfig = {
+    /**
+     * The line length to wrap proofs at. Lines can still exceed this where a label is too long to fit.
+     */
     maxLineLength: number;
+    /**
+     * What to do when asked to compress an incomplete proof (one containing '?'): `'throw'` an error,
+     * `'console'` to log a warning, `'ignore'` it, or a function to call with the message.
+     * Unless an error is thrown, the proof is left unchanged. Not used when decompressing.
+     */
     handlerForIncompleteProof: Handler;
 };
 
+/**
+ * Fully resolved form of `CompressConfig`, in which the handler is always a function.
+ */
 export type CompressCompleteConfig = {
+    /**
+     * The line length to wrap proofs at. Lines can still exceed this where a label is too long to fit.
+     */
     maxLineLength: number;
+    /**
+     * Called with a message when asked to compress an incomplete proof (one containing '?').
+     * Unless it throws an error, the proof is left unchanged. Not used when decompressing.
+     */
     handlerForIncompleteProof: CompleteHandler;
 };
 
