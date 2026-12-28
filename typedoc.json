@@ -1,5 +1,5 @@
 {
-    "entryPoints": ["src/*"],
+    "entryPoints": ["src/*.ts"],
     "entryPointStrategy": "expand",
     "exclude": ["yamma/**"],
     "excludeExternals": true,
