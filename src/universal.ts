@@ -1,7 +1,5 @@
-export * from '../yamma/server/src/mm/MmParser';
-export * from '../yamma/server/src/mm/ProvableStatement';
-export * from '../yamma/server/src/mmp/MmpParser';
-export * from '../yamma/server/src/parseNodesCreatorThread/ParseNodesCreator';
+export { MmParser } from '../yamma/server/src/mm/MmParser';
+export { MmpParser } from '../yamma/server/src/mmp/MmpParser';
 
 export * from './compress';
 export * from './decompress';

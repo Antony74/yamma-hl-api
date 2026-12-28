@@ -1,17 +1,20 @@
 import { describe, expect, it, vi } from 'vitest';
 import { parseMm } from '../../../../src/unifier';
 import { exampleFiles } from '../../../examples';
-import { defaultConfig, ProvableStatement } from '../../../../src';
+import { defaultConfig } from '../../../../src';
 
 import {
     compressProof,
     formatCompressedProof,
 } from '../../../../src/helpers/compressOrDecompress/compress/compressProof';
+import { ProvableStatement } from '../../../../yamma/server/src/mm/ProvableStatement';
 
+// cSpell:disable
 const compressedProof = [
     'th1 $p |- t = t $=',
     '  ( tze tpl weq a2 wim a1 mp ) ABCZADZAADZAEZJJKFLIAAGHH $.',
 ].join('\n');
+// cSpell:enable
 
 describe(`compressProof`, () => {
     it(`can compress demo0.mm th1`, () => {
