@@ -1,6 +1,6 @@
 {
     "name": "yamma-hl-api",
-    "version": "1.0.2",
+    "version": "1.1.0",
     "main": "dist/index.js",
     "browser": "dist/index.browser.mjs",
     "files": [
@@ -25,7 +25,16 @@
         "type": "git",
         "url": "git+https://github.com/Antony74/yamma-hl-api.git"
     },
-    "keywords": [],
+    "keywords": [
+        "metamath",
+        "yamma",
+        "theorem-proving",
+        "formal-verification",
+        "formal-proof",
+        "mathematics",
+        "unification",
+        "unifier"
+    ],
     "author": "Antony74",
     "license": "MIT",
     "bugs": {
