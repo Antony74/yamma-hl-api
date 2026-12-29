@@ -85,7 +85,7 @@ describe(`decompressProof`, () => {
         );
         expect(result).toEqual(
             [
-                '  mp2 $p |- ch $=',
+                'mp2 $p |- ch $=',
                 '    wps wch mp2.2 wph wps wch wi mp2.1 mp2.3 ax-mp ax-mp $.',
             ].join('\n'),
         );
