@@ -51,7 +51,7 @@ export class TokenReaderWithIndex extends TokenReader {
         return this.lastToken;
     }
 
-    get lastIndex(): number {
+    advanceToAndGetLastTokenIndex(): number {
         const lastTokenLine = this.lastToken?.line ?? 0;
         const lastTokenColumn = this.lastToken?.column ?? 0;
 

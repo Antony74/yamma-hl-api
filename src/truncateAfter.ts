@@ -30,7 +30,9 @@ export const truncateAfter = (
         MmParserEvents.newProvableStatement,
         (parsedArgs: AssertionParsedArgs) => {
             if (parsedArgs.labeledStatement.Label === proofId) {
-                end = tokenReader.lastIndex + tokenReader.lastTokenLength;
+                end =
+                    tokenReader.advanceToAndGetLastTokenIndex() +
+                    tokenReader.lastTokenLength;
                 closingString = tokenReader.getClosingString();
                 found = true;
             }

@@ -50,11 +50,11 @@ describe('TokenReaderWithIndex', () => {
         });
     });
 
-    describe('getLastIndex', () => {
+    describe('advanceToAndGetLastTokenIndex', () => {
         it('initially returns zero', () => {
             const mmData = '';
             const tr = new TokenReaderWithIndex(mmData, []);
-            expect(tr.lastIndex).toEqual(0);
+            expect(tr.advanceToAndGetLastTokenIndex()).toEqual(0);
         });
 
         it('ignores carriage returns', () => {
@@ -63,7 +63,7 @@ describe('TokenReaderWithIndex', () => {
             const tr = new TokenReaderWithIndex('\r' + mmData, tokens);
             tr.Read();
             tr.Read();
-            expect(tr.lastIndex).toEqual(3);
+            expect(tr.advanceToAndGetLastTokenIndex()).toEqual(3);
         });
     });
 

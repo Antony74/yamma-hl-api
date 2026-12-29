@@ -25,7 +25,7 @@ export const parseForCompressOrDecompressProofs = (
     let lastLabelStart: number;
 
     mmParser.on(MmParserEvents.newLabel, () => {
-        lastLabelStart = tokenReader.lastIndex;
+        lastLabelStart = tokenReader.advanceToAndGetLastTokenIndex();
     });
 
     mmParser.on(
@@ -34,7 +34,9 @@ export const parseForCompressOrDecompressProofs = (
             const label = assertionArgs.labeledStatement.Label;
             if (all || proofsFound[label] !== undefined) {
                 const start = lastLabelStart;
-                const end = tokenReader.lastIndex + tokenReader.lastTokenLength;
+                const end =
+                    tokenReader.advanceToAndGetLastTokenIndex() +
+                    tokenReader.lastTokenLength;
 
                 proofsToReplace.push({ label, start, end });
                 proofsFound[label] = true;

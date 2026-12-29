@@ -34,7 +34,10 @@ export const truncateBefore = (
             } else if (parsedArgs.labeledStatement.Label === proofId) {
                 found = true;
             } else {
-                end = tokenReader.lastIndex + tokenReader.lastTokenLength;
+                end =
+                    tokenReader.advanceToAndGetLastTokenIndex() +
+                    tokenReader.lastTokenLength;
+
                 closingString = tokenReader.getClosingString();
             }
         },
