@@ -52,10 +52,12 @@ export class TokenReaderWithIndex extends TokenReader {
     }
 
     get lastIndex(): number {
+        const lastTokenLine = this.lastToken?.line ?? 0;
+        const lastTokenColumn = this.lastToken?.column ?? 0;
+
         while (
-            this.line < (this.lastToken?.line ?? 0) ||
-            (this.line === (this.lastToken?.line ?? 0) &&
-                this.column < (this.lastToken?.column ?? 0))
+            this.line < lastTokenLine ||
+            (this.line === lastTokenLine && this.column < lastTokenColumn)
         ) {
             switch (this.mmData[this.index]) {
                 case '\r':
