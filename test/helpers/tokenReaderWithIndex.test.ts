@@ -10,7 +10,12 @@ const tokenize = (tokens: string) => {
     const mmTokens: MmToken[] = [];
     let length = 0;
     for (const token of tokens.split(' ')) {
+        if (length) {
+            ++length;
+        }
+
         mmTokens.push(new MmToken(token, 0, length));
+
         length += token.length;
     }
     return mmTokens;
@@ -63,7 +68,7 @@ describe('TokenReaderWithIndex', () => {
             const tr = new TokenReaderWithIndex('\r' + mmData, tokens);
             tr.Read();
             tr.Read();
-            expect(tr.advanceToAndGetLastTokenIndex()).toEqual(3);
+            expect(tr.advanceToAndGetLastTokenIndex()).toEqual(4);
         });
     });
 
@@ -84,6 +89,30 @@ describe('TokenReaderWithIndex', () => {
             const tr = new TokenReaderWithIndex(mmData, tokens);
             tr.Read();
             expect(tr.getClosingString()).toEqual('\n  $}\n');
+        });
+    });
+
+    describe('indexOfLastDollarsEquals', () => {
+        it('returns the index of $= correctly', () => {
+            const mmData = 'mp2 $p ch $= ? $.';
+            const tokens = tokenize(mmData);
+
+            const tr = new TokenReaderWithIndex(mmData, tokens);
+
+            expect(tr.indexOfLastDollarsEquals).toEqual(-1);
+
+            while (tr.Read()) {
+                // do nothing
+            }
+
+            expect(tr.indexOfLastDollarsEquals).toEqual(10);
+
+            expect(
+                mmData.slice(
+                    tr.indexOfLastDollarsEquals,
+                    tr.indexOfLastDollarsEquals + 2,
+                ),
+            ).toEqual('$=');
         });
     });
 });

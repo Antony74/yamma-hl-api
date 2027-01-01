@@ -2,12 +2,13 @@ import { MmToken } from '../../yamma/server/src/grammar/MmLexer';
 import { TokenReader } from '../../yamma/server/src/mm/TokenReader';
 
 export class TokenReaderWithIndex extends TokenReader {
-    lastToken: MmToken | undefined;
-    private index = 0;
-    private line = 0;
-    private column = 0;
-    private inComment = false;
-    private scopeDepth = 0;
+    private _lastToken: MmToken | undefined;
+    private _index = 0;
+    private _line = 0;
+    private _column = 0;
+    private _inComment = false;
+    private _scopeDepth = 0;
+    private _indexOfLastDollarsEquals = -1;
 
     constructor(
         public readonly mmData: string,
@@ -17,14 +18,14 @@ export class TokenReaderWithIndex extends TokenReader {
     }
 
     Read(): MmToken | undefined {
-        this.lastToken = super.Read();
+        this._lastToken = super.Read();
 
-        if (this.lastToken) {
-            const value = this.lastToken.value;
+        if (this._lastToken) {
+            const value = this._lastToken.value;
 
-            if (this.inComment) {
+            if (this._inComment) {
                 if (value === '$)') {
-                    this.inComment = false;
+                    this._inComment = false;
                 } else if (value.includes('$(')) {
                     throw new Error('Characters $( found in a comment');
                 } else if (value.includes('$)')) {
@@ -33,69 +34,77 @@ export class TokenReaderWithIndex extends TokenReader {
             } else {
                 switch (value) {
                     case '$(':
-                        this.inComment = true;
+                        this._inComment = true;
                         break;
                     case '${':
-                        ++this.scopeDepth;
+                        ++this._scopeDepth;
                         break;
                     case '$}':
-                        --this.scopeDepth;
-                        if (this.scopeDepth < 0) {
+                        --this._scopeDepth;
+                        if (this._scopeDepth < 0) {
                             throw new Error('$} without corresponding ${');
                         }
+                        break;
+                    case '$=':
+                        this._indexOfLastDollarsEquals =
+                            this.advanceToAndGetLastTokenIndex();
                         break;
                 }
             }
         }
 
-        return this.lastToken;
+        return this._lastToken;
     }
 
     advanceToAndGetLastTokenIndex(): number {
-        const lastTokenLine = this.lastToken?.line ?? 0;
-        const lastTokenColumn = this.lastToken?.column ?? 0;
+        const lastTokenLine = this._lastToken?.line ?? 0;
+        const lastTokenColumn = this._lastToken?.column ?? 0;
 
         while (
-            this.line < lastTokenLine ||
-            (this.line === lastTokenLine && this.column < lastTokenColumn)
+            this._line < lastTokenLine ||
+            (this._line === lastTokenLine && this._column < lastTokenColumn)
         ) {
-            switch (this.mmData[this.index]) {
+            switch (this.mmData[this._index]) {
                 case '\r':
                     break;
 
                 case '\n':
-                    ++this.line;
-                    this.column = 0;
+                    ++this._line;
+                    this._column = 0;
                     break;
 
                 default:
-                    ++this.column;
+                    ++this._column;
             }
-            ++this.index;
+            ++this._index;
         }
 
-        return this.index;
+        return this._index;
     }
 
     get lastTokenLength(): number {
-        return this.lastToken?.value.length ?? 0;
+        return this._lastToken?.value.length ?? 0;
     }
 
     getClosingString(): string {
         const lines: string[] = [''];
 
-        if (this.inComment) {
+        if (this._inComment) {
             // Would be trivial to close, but this should not be needed to truncate about a particular proof
             throw new Error(`getClosingString called while in comment`);
         }
 
-        for (let index = this.scopeDepth; index > 0; --index) {
+        for (let index = this._scopeDepth; index > 0; --index) {
             lines.push('  '.repeat(index) + '$}');
         }
 
         lines.push('');
 
         return lines.join('\n');
+    }
+
+    get indexOfLastDollarsEquals() {
+        return this._indexOfLastDollarsEquals;
     }
 }
 
