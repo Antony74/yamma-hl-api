@@ -99,14 +99,13 @@ describe('TokenReaderWithIndex', () => {
 
             const tr = new TokenReaderWithIndex(mmData, tokens);
 
-            expect(tr.lastDollarsEquals).toEqual(undefined);
+            expect(tr.lastDollarsEqualsIndex).toEqual(undefined);
 
             while (tr.Read()) {
                 // do nothing
             }
 
-            const indexOfLastDollarsEquals =
-                tr.lastDollarsEquals?.index;
+            const indexOfLastDollarsEquals = tr.lastDollarsEqualsIndex;
 
             expect(indexOfLastDollarsEquals).toEqual(10);
 

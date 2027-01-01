@@ -21,7 +21,8 @@ export const getChunksForCompressOrDecompressProofs = (
     );
 
     for (let index = 0; index < proofsToReplace.length; ++index) {
-        const { label, start, end, dollarsEquals } = proofsToReplace[index];
+        const { label, start, end, dollarsEqualsIndex } =
+            proofsToReplace[index];
 
         const nextStart =
             index + 1 < proofsToReplace.length
@@ -32,12 +33,7 @@ export const getChunksForCompressOrDecompressProofs = (
 
         let result: string | undefined;
 
-        chunks.push(
-            mmData.substring(
-                start,
-                dollarsEquals.index + dollarsEquals.token.value.length,
-            ),
-        );
+        chunks.push(mmData.substring(start, dollarsEqualsIndex + 2));
 
         chunks.push('\n');
 
@@ -51,12 +47,7 @@ export const getChunksForCompressOrDecompressProofs = (
             config.mm.progressCallback({ kind: 'compression', label });
             chunks.push(result);
         } else {
-            chunks.push(
-                mmData.substring(
-                    dollarsEquals.index + dollarsEquals.token.value.length + 1,
-                    end,
-                ),
-            );
+            chunks.push(mmData.substring(dollarsEqualsIndex + 3, end));
         }
 
         chunks.push(mmData.substring(end, nextStart));

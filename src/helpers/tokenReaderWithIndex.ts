@@ -1,8 +1,6 @@
 import { MmToken } from '../../yamma/server/src/grammar/MmLexer';
 import { TokenReader } from '../../yamma/server/src/mm/TokenReader';
 
-export type SpecialToken = { token: MmToken; index: number };
-
 export class TokenReaderWithIndex extends TokenReader {
     private _lastToken: MmToken | undefined;
     private _index = 0;
@@ -10,8 +8,7 @@ export class TokenReaderWithIndex extends TokenReader {
     private _column = 0;
     private _inComment = false;
     private _scopeDepth = 0;
-    private _lastDollarsEquals: SpecialToken | undefined;
-    private _lastCloseBracket: SpecialToken | undefined;
+    private _lastDollarsEqualsIndex: number | undefined;
 
     constructor(
         public readonly _mmData: string,
@@ -49,16 +46,8 @@ export class TokenReaderWithIndex extends TokenReader {
                         }
                         break;
                     case '$=':
-                        this._lastDollarsEquals = {
-                            token: this._lastToken,
-                            index: this.advanceToAndGetLastTokenIndex(),
-                        };
-                        break;
-                    case ')':
-                        this._lastCloseBracket = {
-                            token: this._lastToken,
-                            index: this.advanceToAndGetLastTokenIndex(),
-                        };
+                        this._lastDollarsEqualsIndex =
+                            this.advanceToAndGetLastTokenIndex();
                         break;
                 }
             }
@@ -114,12 +103,8 @@ export class TokenReaderWithIndex extends TokenReader {
         return lines.join('\n');
     }
 
-    get lastDollarsEquals() {
-        return this._lastDollarsEquals;
-    }
-
-    get lastCloseBracket() {
-        return this._lastCloseBracket;
+    get lastDollarsEqualsIndex() {
+        return this._lastDollarsEqualsIndex;
     }
 }
 
