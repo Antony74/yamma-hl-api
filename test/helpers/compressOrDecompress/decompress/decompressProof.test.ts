@@ -39,7 +39,7 @@ describe(`decompressProof`, () => {
             0,
             defaultConfig.compress,
         );
-        expect(result).toEqual(normalProof);
+        expect(result).toEqual(undefined);
     });
 
     it(`throws if it can't find the proof`, () => {

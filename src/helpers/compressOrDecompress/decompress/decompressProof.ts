@@ -36,10 +36,12 @@ export const decompressProof = (
     label: string,
     indent: number,
     { maxLineLength }: CompressCompleteConfig,
-): string => {
+): string | undefined => {
     const components = decompressProofToComponents(mmParser, label);
 
-    return formatNormalProof(components, indent, maxLineLength);
+    return components
+        ? formatNormalProof(components, indent, maxLineLength)
+        : undefined;
 };
 
 decompressProof satisfies CompressOrDecompressFunction;
@@ -58,7 +60,7 @@ export const formatNormalProof = (
 export const decompressProofToComponents = (
     mmParser: MmParser,
     label: string,
-): NormalProofComponents => {
+): NormalProofComponents | undefined => {
     const theorem = mmParser.labelToStatementMap.get(label);
 
     if (!(theorem instanceof ProvableStatement)) {
@@ -67,7 +69,7 @@ export const decompressProofToComponents = (
 
     if (!theorem.hasCompressedProof) {
         // Proof is already decompressed
-        return { header: getProofHeader(theorem), labels: theorem.Proof };
+        return undefined;
     }
 
     if (theorem.frame === undefined) {

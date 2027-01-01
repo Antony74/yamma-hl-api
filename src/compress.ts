@@ -5,7 +5,7 @@ import { UnifierConfig } from './unifierDefinitions';
 /**
  * Rewrites proofs in the Metamath source in compressed format.
  *
- * Proofs which are already compressed keep their existing labels and letters, but are laid out afresh.
+ * Proofs which are already compressed are unchanged.
  * By default an incomplete proof (one containing '?') throws an error. If `compress.handlerForIncompleteProof`
  * is configured not to throw, incomplete proofs are left unchanged.
  *

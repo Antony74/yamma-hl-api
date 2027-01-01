@@ -5,7 +5,7 @@ import { UnifierConfig } from './unifierDefinitions';
 /**
  * Rewrites compressed proofs in the Metamath source in normal (uncompressed) format.
  *
- * Proofs which are already in normal format keep their existing labels, but are laid out afresh.
+ * Proofs which are already in normal format are unchanged.
  * Throws an error if a proof cannot be decompressed.
  *
  * @param mmData The source text containing the proofs.

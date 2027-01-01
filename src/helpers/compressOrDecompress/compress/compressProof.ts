@@ -103,11 +103,7 @@ export const compressProofToComponents = (
 
     if (theorem.hasCompressedProof) {
         // Proof is already compressed
-        return {
-            header: getProofHeader(theorem),
-            labels: theorem.CompressedProofLabels,
-            proofLetters: theorem.compressedProofString,
-        };
+        return undefined;
     }
 
     if (theorem.frame === undefined) {

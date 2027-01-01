@@ -36,7 +36,7 @@ describe(`compressProof`, () => {
             0,
             defaultConfig.compress,
         );
-        expect(result).toEqual(compressedProof);
+        expect(result).toEqual(undefined);
     });
 
     it(`calls the handler and returns undefined if the proof is incomplete`, () => {
