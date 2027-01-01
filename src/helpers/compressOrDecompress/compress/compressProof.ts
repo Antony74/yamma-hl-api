@@ -56,7 +56,7 @@ export const formatCompressedProof = (
     maxLineLength: number,
 ) => {
     const lines: string[] = [
-        ...formatLabels(['(', ...labels, ')'], 0, indent + 2, maxLineLength),
+        ...formatLabels(['(', ...labels, ')'], indent + 2, maxLineLength),
     ];
     const take = (amount: number) => {
         const result = proofLetters.substring(0, amount);
@@ -79,7 +79,6 @@ export const formatCompressedProof = (
 
     const qed = formatLabels(
         [lines.pop()!.trim(), '$.'],
-        0,
         indent + 2,
         maxLineLength,
     );

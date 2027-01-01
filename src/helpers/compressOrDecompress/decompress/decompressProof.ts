@@ -48,7 +48,7 @@ export const formatNormalProof = (
     maxLineLength: number,
 ) => {
     const result = [
-        ...formatLabels([...labels, '$.'], 0, indent + 2, maxLineLength),
+        ...formatLabels([...labels, '$.'], indent + 2, maxLineLength),
     ].join('\n');
 
     return result;

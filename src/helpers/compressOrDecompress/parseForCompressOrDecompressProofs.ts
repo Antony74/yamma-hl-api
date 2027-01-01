@@ -43,11 +43,7 @@ export const parseForCompressOrDecompressProofs = (
                     tokenReader.advanceToAndGetLastTokenIndex() +
                     tokenReader.lastTokenLength;
 
-                const dollarsEqualsIndex = tokenReader.lastDollarsEqualsIndex;
-
-                if (!dollarsEqualsIndex) {
-                    throw new Error(`token $= not found in ${label}`);
-                }
+                const dollarsEqualsIndex = tokenReader.lastDollarsEqualsIndex!;
 
                 proofsToReplace.push({
                     label,
