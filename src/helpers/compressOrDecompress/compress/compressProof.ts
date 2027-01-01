@@ -1,7 +1,6 @@
 import { CompleteHandler } from 'execute-cmd';
 import { MmParser } from '../../../../yamma/server/src/mm/MmParser';
 import { ProvableStatement } from '../../../../yamma/server/src/mm/ProvableStatement';
-import { getProofHeader } from '../../getProofHeader';
 import { buildProofTree } from './proofTree';
 
 import {
@@ -10,15 +9,15 @@ import {
     getProofLetters,
     getProofNumber,
 } from './proofSteps';
-import { CompressOrDecompressFunction } from '../compressOrDecompressFunction';
 import { formatLabels } from '../formatLabels';
 import { CompressCompleteConfig } from '../../../unifierDefinitions';
 
 type CompressedProofComponents = {
-    header: string;
     labels: string[];
     proofLetters: string;
 };
+
+// cSpell:disable
 
 /**
  * A minimal Metamath proof compressor.
@@ -33,7 +32,8 @@ type CompressedProofComponents = {
  * know its mandatory hypotheses, which depend on where it sits in the database.
  *
  */
-export const compressProof: CompressOrDecompressFunction = (
+export const compressProof = (
+    // cSpell:enable
     mmParser: MmParser,
     label: string,
     indent: number,
@@ -45,23 +45,19 @@ export const compressProof: CompressOrDecompressFunction = (
         handlerForIncompleteProof,
     );
 
-    if (components === undefined) {
-        return undefined;
-    }
-
-    return formatCompressedProof(components, indent, maxLineLength);
+    return components
+        ? formatCompressedProof(components, indent, maxLineLength)
+        : undefined;
 };
 
 export const formatCompressedProof = (
-    { header, labels, proofLetters }: CompressedProofComponents,
+    { labels, proofLetters }: CompressedProofComponents,
     indent: number,
     maxLineLength: number,
 ) => {
     const lines: string[] = [
-        ' '.repeat(indent) + header,
-        ...formatLabels(['(', ...labels, ')'], indent + 2, maxLineLength),
+        ...formatLabels(['(', ...labels, ')'], 0, indent + 2, maxLineLength),
     ];
-
     const take = (amount: number) => {
         const result = proofLetters.substring(0, amount);
         proofLetters = proofLetters.substring(amount);
@@ -83,6 +79,7 @@ export const formatCompressedProof = (
 
     const qed = formatLabels(
         [lines.pop()!.trim(), '$.'],
+        0,
         indent + 2,
         maxLineLength,
     );
@@ -136,9 +133,5 @@ export const compressProofToComponents = (
         })
         .join('');
 
-    return {
-        header: getProofHeader(theorem),
-        labels: labels,
-        proofLetters,
-    };
+    return { labels, proofLetters };
 };

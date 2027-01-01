@@ -14,7 +14,6 @@ import { splitToTokensDefault } from '../../../../yamma/server/src/mm/Utils';
 import { Frame } from '../../../../yamma/server/src/mm/Frame';
 
 const normalProof = [
-    'th1 $p |- t = t $=',
     '  tt tze tpl tt weq tt tt weq tt a2 tt tze tpl tt weq tt tze tpl tt weq tt tt',
     '  weq wim tt a2 tt tze tpl tt tt a1 mp mp $.',
 ].join('\n');
@@ -84,10 +83,7 @@ describe(`decompressProof`, () => {
             defaultConfig.compress,
         );
         expect(result).toEqual(
-            [
-                'mp2 $p |- ch $=',
-                '    wps wch mp2.2 wph wps wch wi mp2.1 mp2.3 ax-mp ax-mp $.',
-            ].join('\n'),
+            '    wps wch mp2.2 wph wps wch wi mp2.1 mp2.3 ax-mp ax-mp $.',
         );
     });
 

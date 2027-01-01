@@ -3,10 +3,9 @@ import { getParserAndTokenReader } from '../getParserAndTokenReader';
 import { applyDefaultsToConfig } from '../config';
 import { getChunksForCompressOrDecompressProofs } from './getChunksForCompressOrDecompressProofs';
 import { parseForCompressOrDecompressProofs } from './parseForCompressOrDecompressProofs';
-import { CompressOrDecompressFunction } from './compressOrDecompressFunction';
 
 export const compressOrDecompressProofs = (
-    fn: CompressOrDecompressFunction,
+    command: 'compress' | 'decompress',
     mmData: string,
     proofIds: string[],
     all: boolean,
@@ -27,7 +26,7 @@ export const compressOrDecompressProofs = (
     );
 
     const chunks = getChunksForCompressOrDecompressProofs(
-        fn,
+        command,
         mmParser,
         mmData,
         proofsToReplace,

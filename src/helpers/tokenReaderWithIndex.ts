@@ -1,6 +1,8 @@
 import { MmToken } from '../../yamma/server/src/grammar/MmLexer';
 import { TokenReader } from '../../yamma/server/src/mm/TokenReader';
 
+export type SpecialToken = { token: MmToken; index: number };
+
 export class TokenReaderWithIndex extends TokenReader {
     private _lastToken: MmToken | undefined;
     private _index = 0;
@@ -8,10 +10,11 @@ export class TokenReaderWithIndex extends TokenReader {
     private _column = 0;
     private _inComment = false;
     private _scopeDepth = 0;
-    private _indexOfLastDollarsEquals = -1;
+    private _lastDollarsEquals: SpecialToken | undefined;
+    private _lastCloseBracket: SpecialToken | undefined;
 
     constructor(
-        public readonly mmData: string,
+        public readonly _mmData: string,
         tokens: MmToken[],
     ) {
         super(tokens);
@@ -46,8 +49,16 @@ export class TokenReaderWithIndex extends TokenReader {
                         }
                         break;
                     case '$=':
-                        this._indexOfLastDollarsEquals =
-                            this.advanceToAndGetLastTokenIndex();
+                        this._lastDollarsEquals = {
+                            token: this._lastToken,
+                            index: this.advanceToAndGetLastTokenIndex(),
+                        };
+                        break;
+                    case ')':
+                        this._lastCloseBracket = {
+                            token: this._lastToken,
+                            index: this.advanceToAndGetLastTokenIndex(),
+                        };
                         break;
                 }
             }
@@ -64,7 +75,7 @@ export class TokenReaderWithIndex extends TokenReader {
             this._line < lastTokenLine ||
             (this._line === lastTokenLine && this._column < lastTokenColumn)
         ) {
-            switch (this.mmData[this._index]) {
+            switch (this._mmData[this._index]) {
                 case '\r':
                     break;
 
@@ -103,8 +114,12 @@ export class TokenReaderWithIndex extends TokenReader {
         return lines.join('\n');
     }
 
-    get indexOfLastDollarsEquals() {
-        return this._indexOfLastDollarsEquals;
+    get lastDollarsEquals() {
+        return this._lastDollarsEquals;
+    }
+
+    get lastCloseBracket() {
+        return this._lastCloseBracket;
     }
 }
 

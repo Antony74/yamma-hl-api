@@ -92,25 +92,28 @@ describe('TokenReaderWithIndex', () => {
         });
     });
 
-    describe('indexOfLastDollarsEquals', () => {
+    describe('lastFollowingDollarsEquals', () => {
         it('returns the index of $= correctly', () => {
             const mmData = 'mp2 $p ch $= ? $.';
             const tokens = tokenize(mmData);
 
             const tr = new TokenReaderWithIndex(mmData, tokens);
 
-            expect(tr.indexOfLastDollarsEquals).toEqual(-1);
+            expect(tr.lastDollarsEquals).toEqual(undefined);
 
             while (tr.Read()) {
                 // do nothing
             }
 
-            expect(tr.indexOfLastDollarsEquals).toEqual(10);
+            const indexOfLastDollarsEquals =
+                tr.lastDollarsEquals?.index;
+
+            expect(indexOfLastDollarsEquals).toEqual(10);
 
             expect(
                 mmData.slice(
-                    tr.indexOfLastDollarsEquals,
-                    tr.indexOfLastDollarsEquals + 2,
+                    indexOfLastDollarsEquals,
+                    indexOfLastDollarsEquals! + 2,
                 ),
             ).toEqual('$=');
         });

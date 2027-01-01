@@ -1,4 +1,3 @@
-import { decompressProof } from './helpers/compressOrDecompress/decompress/decompressProof';
 import { compressOrDecompressProofs } from './helpers/compressOrDecompress/compressOrDecompressProofs';
 import { UnifierConfig } from './unifierDefinitions';
 
@@ -21,7 +20,7 @@ export const decompress = (
     config?: UnifierConfig,
 ): string => {
     return compressOrDecompressProofs(
-        decompressProof,
+        'decompress',
         mmData,
         proofIds,
         all,

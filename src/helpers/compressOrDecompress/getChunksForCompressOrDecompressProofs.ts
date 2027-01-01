@@ -1,10 +1,11 @@
+import { MmParser } from '../../../yamma/server/src/mm/MmParser';
 import { UnifierConfigComplete } from '../../unifierDefinitions';
-import { MmParser } from '../../universal';
-import { CompressOrDecompressFunction } from './compressOrDecompressFunction';
+import { compressProof } from './compress/compressProof';
+import { decompressProof } from './decompress/decompressProof';
 import { ProofToReplace } from './parseForCompressOrDecompressProofs';
 
 export const getChunksForCompressOrDecompressProofs = (
-    fn: CompressOrDecompressFunction,
+    command: 'compress' | 'decompress',
     mmParser: MmParser,
     mmData: string,
     proofsToReplace: ProofToReplace[],
@@ -20,7 +21,7 @@ export const getChunksForCompressOrDecompressProofs = (
     );
 
     for (let index = 0; index < proofsToReplace.length; ++index) {
-        const { label, start, end } = proofsToReplace[index];
+        const { label, start, end, dollarsEquals } = proofsToReplace[index];
 
         const nextStart =
             index + 1 < proofsToReplace.length
@@ -29,13 +30,33 @@ export const getChunksForCompressOrDecompressProofs = (
 
         const indent = start - mmData.lastIndexOf('\n', start) - 1;
 
-        const result = fn(mmParser, label, indent, config.compress);
+        let result: string | undefined;
+
+        chunks.push(
+            mmData.substring(
+                start,
+                dollarsEquals.index + dollarsEquals.token.value.length,
+            ),
+        );
+
+        chunks.push('\n');
+
+        if (command === 'compress') {
+            result = compressProof(mmParser, label, indent, config.compress);
+        } else {
+            result = decompressProof(mmParser, label, indent, config.compress);
+        }
 
         if (result) {
             config.mm.progressCallback({ kind: 'compression', label });
             chunks.push(result);
         } else {
-            chunks.push(mmData.substring(start, end));
+            chunks.push(
+                mmData.substring(
+                    dollarsEquals.index + dollarsEquals.token.value.length + 1,
+                    end,
+                ),
+            );
         }
 
         chunks.push(mmData.substring(end, nextStart));

@@ -10,10 +10,8 @@ import {
 import { ProvableStatement } from '../../../../yamma/server/src/mm/ProvableStatement';
 
 // cSpell:disable
-const compressedProof = [
-    'th1 $p |- t = t $=',
-    '  ( tze tpl weq a2 wim a1 mp ) ABCZADZAADZAEZJJKFLIAAGHH $.',
-].join('\n');
+const compressedProof =
+    '  ( tze tpl weq a2 wim a1 mp ) ABCZADZAADZAEZJJKFLIAAGHH $.';
 // cSpell:enable
 
 describe(`compressProof`, () => {
@@ -78,19 +76,17 @@ describe(`compressProof`, () => {
 
     it(`can compress a theorem with floating hypotheses (mp2)`, () => {
         const mmParser = parseMm(exampleFiles['example-mp2-normal.mm']);
+
         const result = compressProof(
             mmParser,
             'mp2',
             0,
             defaultConfig.compress,
         );
+
         expect(result).toEqual(
-            [
-                // cSpell:disable
-                'mp2 $p |- ch $=',
-                `  ( wi ax-mp ) BCEABCGDFHH $.`,
-                // cSpell:enable
-            ].join('\n'),
+            // cSpell:disable-next-line
+            `  ( wi ax-mp ) BCEABCGDFHH $.`,
         );
     });
 });
@@ -98,11 +94,6 @@ describe(`compressProof`, () => {
 describe(`formatCompressedProof`, () => {
     it(`splits long proofs over multiple lines`, () => {
         // cSpell:disable
-        const header = [
-            `suprzub $p |- ( ( A C_ ZZ /\\ E. x e. ZZ A. y e. A y <_ x /\\ B e. A ) ->`,
-            `                    B <_ sup ( A , RR , < ) ) $=`,
-        ].join('\n');
-
         const labels = [
             `vz cz wss cv cle wbr wral wrex wcel w3a cr clt csup sseldd syl3anc wn`,
             `simp1 zssre sstrdi simp3 c0 wne ne0d simp2 suprzcl2 wor ltso wi wa zsupss`,
@@ -119,30 +110,28 @@ describe(`formatCompressedProof`, () => {
 
         const result = formatCompressedProof(
             {
-                header,
                 labels: labels.join(' ').split(' '),
                 proofLetters: proofLetters.join(''),
             },
+            // cSpell:disable-next-line
             4,
             defaultConfig.compress.maxLineLength,
         );
 
         const indentSubsequent = (lines: string[]) => {
             return lines.map((line, index) => {
-                return index ? '      ' + line : line;
+                return index ? '      ' + line : ' ' + line;
             });
         };
 
-        expect(result).toEqual(
-            [
-                '    ',
-                header,
-                '\n      ( ',
-                indentSubsequent(labels).join('\n'),
-                ' ) ',
-                indentSubsequent(proofLetters).join('\n'),
-                ' $.',
-            ].join(''),
-        );
+        const expected = [
+            '      (',
+            indentSubsequent(labels).join('\n'),
+            ' )',
+            indentSubsequent(proofLetters).join('\n'),
+            ' $.',
+        ].join('');
+
+        expect(result).toEqual(expected);
     });
 });

@@ -4,9 +4,15 @@ import {
     AssertionParsedArgs,
 } from '../../../yamma/server/src/mm/MmParser';
 
-import { TokenReaderWithIndex } from '../tokenReaderWithIndex';
+import { SpecialToken, TokenReaderWithIndex } from '../tokenReaderWithIndex';
 
-export type ProofToReplace = { label: string; start: number; end: number };
+export type ProofToReplace = {
+    label: string;
+    start: number;
+    end: number;
+    dollarsEquals: SpecialToken;
+    closeBracket: SpecialToken | undefined;
+};
 
 export const parseForCompressOrDecompressProofs = (
     mmParser: MmParser,
@@ -38,7 +44,23 @@ export const parseForCompressOrDecompressProofs = (
                     tokenReader.advanceToAndGetLastTokenIndex() +
                     tokenReader.lastTokenLength;
 
-                proofsToReplace.push({ label, start, end });
+                const dollarsEquals = tokenReader.lastDollarsEquals;
+                const closeBracket = tokenReader.lastCloseBracket;
+
+                if (!dollarsEquals) {
+                    throw new Error(
+                        `token $= not found in ${label}`,
+                    );
+                }
+
+                proofsToReplace.push({
+                    label,
+                    start,
+                    end,
+                    dollarsEquals,
+                    closeBracket,
+                });
+
                 proofsFound[label] = true;
             }
         },

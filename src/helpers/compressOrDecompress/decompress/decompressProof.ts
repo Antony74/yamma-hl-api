@@ -10,12 +10,9 @@ import {
 } from '../../../../yamma/server/src/mm/Statements';
 import { ProofCompressor } from '../../../../yamma/server/src/mmp/ProofCompressor';
 import { CompressCompleteConfig } from '../../../unifierDefinitions';
-import { getProofHeader } from '../../getProofHeader';
-import { CompressOrDecompressFunction } from '../compressOrDecompressFunction';
 import { formatLabels } from '../formatLabels';
 
-type NormalProofComponents = { header: string; labels: string[] };
-
+// cspell:disable
 /**
  * A minimal Metamath proof decompressor: the converse of compressProof.
  *
@@ -32,35 +29,40 @@ type NormalProofComponents = { header: string; labels: string[] };
  * full, which is what a normal proof requires.
  */
 export const decompressProof = (
+    // cspell:enable
     mmParser: MmParser,
     label: string,
     indent: number,
     { maxLineLength }: CompressCompleteConfig,
 ): string | undefined => {
-    const components = decompressProofToComponents(mmParser, label);
+    const labels = decompressProofToComponents(mmParser, label);
 
-    return components
-        ? formatNormalProof(components, indent, maxLineLength)
+    return labels
+        ? formatNormalProof(labels, indent, maxLineLength)
         : undefined;
 };
 
-decompressProof satisfies CompressOrDecompressFunction;
-
 export const formatNormalProof = (
-    { header, labels }: NormalProofComponents,
+    labels: string[],
     indent: number,
     maxLineLength: number,
 ) => {
-    return [
-        header,
-        ...formatLabels([...labels, '$.'], indent + 2, maxLineLength),
+    const result = [
+        ...formatLabels(
+            [...labels, '$.'],
+            0,
+            indent + 2,
+            maxLineLength,
+        ),
     ].join('\n');
+
+    return result;
 };
 
 export const decompressProofToComponents = (
     mmParser: MmParser,
     label: string,
-): NormalProofComponents | undefined => {
+): string[] | undefined => {
     const theorem = mmParser.labelToStatementMap.get(label);
 
     if (!(theorem instanceof ProvableStatement)) {
@@ -125,7 +127,7 @@ export const decompressProofToComponents = (
         );
     }
 
-    return { header: getProofHeader(theorem), labels: stack[0] };
+    return stack[0];
 };
 
 /**
