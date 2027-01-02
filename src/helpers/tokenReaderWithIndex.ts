@@ -12,8 +12,8 @@ const isMmWs = (ch: string): boolean => {
 export class TokenReaderWithIndex extends TokenReader {
     private _lastToken: MmToken | undefined;
     private _index = 0;
-    private _line = 1;
-    private _column = 1;
+    private _line = 0;
+    private _column = 0;
     private _inComment = false;
     private _scopeDepth = 0;
     private _lastDollarsEqualsIndex: number | undefined;
@@ -31,7 +31,7 @@ export class TokenReaderWithIndex extends TokenReader {
         while (!!(ch = this._mmData.charAt(this._index)) && isMmWs(ch)) {
             if (ch === '\n') {
                 ++this._line;
-                this._column = 1;
+                this._column = 0;
             } else {
                 ++this._column;
             }
@@ -39,6 +39,7 @@ export class TokenReaderWithIndex extends TokenReader {
         }
 
         this._lastTokenIndex = this._index;
+        const tokenColumn = this._column;
 
         // Get token
         while (!!(ch = this._mmData.charAt(this._index)) && !isMmWs(ch)) {
@@ -50,10 +51,16 @@ export class TokenReaderWithIndex extends TokenReader {
             }
 
             token += ch;
+            ++this._column;
             ++this._index;
         }
 
-        return new MmToken(token, this._line, this._column);
+        if (token === '') {
+            // End of file
+            return undefined;
+        }
+
+        return token ? new MmToken(token, this._line, tokenColumn) : undefined;
     }
 
     Read(): MmToken | undefined {
@@ -75,6 +82,10 @@ export class TokenReaderWithIndex extends TokenReader {
                     case '$(':
                         this._inComment = true;
                         break;
+                    case '$[':
+                        throw new Error(
+                            'File inclusion $[ ... $] is not supported',
+                        );
                     case '${':
                         ++this._scopeDepth;
                         break;

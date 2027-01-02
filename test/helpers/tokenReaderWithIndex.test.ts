@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { MmToken } from '../../yamma/server/src/grammar/MmLexer';
+import { TokensCreator } from '../../yamma/server/src/mm/TokensCreator';
+import { exampleFiles } from '../examples';
 
 import {
     logToken,
@@ -27,6 +29,59 @@ describe('TokenReaderWithIndex', () => {
             const tr = new TokenReaderWithIndex(mmData);
             expect(() => tr.Read()).toThrow('$} without corresponding ${');
         });
+
+        it('throws on file inclusion', () => {
+            const tr = new TokenReaderWithIndex('$[ other.mm $]');
+            expect(() => tr.Read()).toThrow(
+                'File inclusion $[ ... $] is not supported',
+            );
+        });
+
+        it('ignores file inclusion within a comment', () => {
+            const tr = new TokenReaderWithIndex('$( $[ other.mm $] $)');
+            const values: string[] = [];
+            let token: MmToken | undefined;
+            while ((token = tr.Read())) {
+                values.push(token.value);
+            }
+            expect(values).toEqual(['$(', '$[', 'other.mm', '$]', '$)']);
+        });
+
+        it('returns undefined at the end of the file', () => {
+            const tr = new TokenReaderWithIndex('$c \n');
+            expect(tr.Read()?.value).toEqual('$c');
+            expect(tr.Read()).toEqual(undefined);
+            expect(tr.Read()).toEqual(undefined);
+        });
+
+        const positionExamples = Object.entries({
+            ...exampleFiles,
+            'mixed whitespace': ' $c  a\tb $.\r\n\r\n  $v x $.\n',
+        }).filter(([name]) => !name.endsWith('.mmp'));
+
+        it.each(positionExamples)(
+            'gives the same tokens and positions as TokensCreator for %s',
+            (_name, mmData) => {
+                const tr = new TokenReaderWithIndex(mmData);
+                const tokens: MmToken[] = [];
+                let token: MmToken | undefined;
+                while ((token = tr.Read())) {
+                    tokens.push(token);
+                }
+
+                const position = ({ value, line, column }: MmToken) => ({
+                    value,
+                    line,
+                    column,
+                });
+
+                expect(tokens.map(position)).toEqual(
+                    new TokensCreator()
+                        .createTokensFromText(mmData)
+                        .map(position),
+                );
+            },
+        );
     });
 
     describe('lastTokenLength', () => {
