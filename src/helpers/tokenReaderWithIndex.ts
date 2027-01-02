@@ -55,11 +55,6 @@ export class TokenReaderWithIndex extends TokenReader {
             ++this._index;
         }
 
-        if (token === '') {
-            // End of file
-            return undefined;
-        }
-
         return token ? new MmToken(token, this._line, tokenColumn) : undefined;
     }
 

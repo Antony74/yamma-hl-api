@@ -37,6 +37,13 @@ describe('TokenReaderWithIndex', () => {
             );
         });
 
+        it('throws on invalid character', () => {
+            const tr = new TokenReaderWithIndex('\u2122');
+            expect(() => tr.Read()).toThrow(
+                'Invalid character read with code 0x2122',
+            );
+        });
+
         it('ignores file inclusion within a comment', () => {
             const tr = new TokenReaderWithIndex('$( $[ other.mm $] $)');
             const values: string[] = [];
