@@ -30,13 +30,11 @@ export const truncateBefore = (
         MmParserEvents.newProvableStatement,
         (parsedArgs: AssertionParsedArgs) => {
             if (found === true) {
-                // We've already found our trunaction point in the file
+                // We've already found our truncation point in the file
             } else if (parsedArgs.labeledStatement.Label === proofId) {
                 found = true;
             } else {
-                end =
-                    tokenReader.advanceToAndGetLastTokenIndex() +
-                    tokenReader.lastTokenLength;
+                end = tokenReader.lastTokenIndex + tokenReader.lastTokenLength;
 
                 closingString = tokenReader.getClosingString();
             }

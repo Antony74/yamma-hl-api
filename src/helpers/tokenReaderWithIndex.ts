@@ -1,24 +1,63 @@
 import { MmToken } from '../../yamma/server/src/grammar/MmLexer';
 import { TokenReader } from '../../yamma/server/src/mm/TokenReader';
 
+// Determine if a character is white space in Metamath.
+const isMmWs = (ch: string): boolean => {
+    // This doesn't include \v ("vertical tab"), as the spec omits it.
+    return (
+        ch === ' ' || ch === '\n' || ch === '\t' || ch === '\f' || ch === '\r'
+    );
+};
+
 export class TokenReaderWithIndex extends TokenReader {
     private _lastToken: MmToken | undefined;
     private _index = 0;
-    private _line = 0;
-    private _column = 0;
+    private _line = 1;
+    private _column = 1;
     private _inComment = false;
     private _scopeDepth = 0;
     private _lastDollarsEqualsIndex: number | undefined;
+    private _lastTokenIndex = 0;
 
-    constructor(
-        public readonly _mmData: string,
-        tokens: MmToken[],
-    ) {
-        super(tokens);
+    constructor(public readonly _mmData: string) {
+        super([]);
+    }
+
+    private nextToken(): MmToken | undefined {
+        let ch: string;
+        let token = '';
+
+        // Skip whitespace
+        while (!!(ch = this._mmData.charAt(this._index)) && isMmWs(ch)) {
+            if (ch === '\n') {
+                ++this._line;
+                this._column = 1;
+            } else {
+                ++this._column;
+            }
+            ++this._index;
+        }
+
+        this._lastTokenIndex = this._index;
+
+        // Get token
+        while (!!(ch = this._mmData.charAt(this._index)) && !isMmWs(ch)) {
+            if (ch < '!' || ch > '~') {
+                throw new Error(
+                    'Invalid character read with code 0x' +
+                        ch.charCodeAt(0).toString(16),
+                );
+            }
+
+            token += ch;
+            ++this._index;
+        }
+
+        return new MmToken(token, this._line, this._column);
     }
 
     Read(): MmToken | undefined {
-        this._lastToken = super.Read();
+        this._lastToken = this.nextToken();
 
         if (this._lastToken) {
             const value = this._lastToken.value;
@@ -46,8 +85,7 @@ export class TokenReaderWithIndex extends TokenReader {
                         }
                         break;
                     case '$=':
-                        this._lastDollarsEqualsIndex =
-                            this.advanceToAndGetLastTokenIndex();
+                        this._lastDollarsEqualsIndex = this._lastTokenIndex;
                         break;
                 }
             }
@@ -56,30 +94,8 @@ export class TokenReaderWithIndex extends TokenReader {
         return this._lastToken;
     }
 
-    advanceToAndGetLastTokenIndex(): number {
-        const lastTokenLine = this._lastToken?.line ?? 0;
-        const lastTokenColumn = this._lastToken?.column ?? 0;
-
-        while (
-            this._line < lastTokenLine ||
-            (this._line === lastTokenLine && this._column < lastTokenColumn)
-        ) {
-            switch (this._mmData[this._index]) {
-                case '\r':
-                    break;
-
-                case '\n':
-                    ++this._line;
-                    this._column = 0;
-                    break;
-
-                default:
-                    ++this._column;
-            }
-            ++this._index;
-        }
-
-        return this._index;
+    get lastTokenIndex(): number {
+        return this._lastTokenIndex;
     }
 
     get lastTokenLength(): number {

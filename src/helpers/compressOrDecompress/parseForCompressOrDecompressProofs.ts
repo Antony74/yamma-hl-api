@@ -30,7 +30,7 @@ export const parseForCompressOrDecompressProofs = (
     let lastLabelStart: number;
 
     mmParser.on(MmParserEvents.newLabel, () => {
-        lastLabelStart = tokenReader.advanceToAndGetLastTokenIndex();
+        lastLabelStart = tokenReader.lastTokenIndex;
     });
 
     mmParser.on(
@@ -40,8 +40,7 @@ export const parseForCompressOrDecompressProofs = (
             if (all || proofsFound[label] !== undefined) {
                 const start = lastLabelStart;
                 const end =
-                    tokenReader.advanceToAndGetLastTokenIndex() +
-                    tokenReader.lastTokenLength;
+                    tokenReader.lastTokenIndex + tokenReader.lastTokenLength;
 
                 const dollarsEqualsIndex = tokenReader.lastDollarsEqualsIndex!;
 

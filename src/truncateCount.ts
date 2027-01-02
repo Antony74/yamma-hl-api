@@ -24,9 +24,7 @@ export const truncateCount = (
     mmParser.on(MmParserEvents.newProvableStatement, () => {
         --count;
         if (count === 0) {
-            end =
-                tokenReader.advanceToAndGetLastTokenIndex() +
-                tokenReader.lastTokenLength;
+            end = tokenReader.lastTokenIndex + tokenReader.lastTokenLength;
 
             closingString = tokenReader.getClosingString();
         }
